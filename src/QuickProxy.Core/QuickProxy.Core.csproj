@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <RootNamespace>QuickProxy.Core</RootNamespace>
+    <AssemblyName>QuickProxy.Core</AssemblyName>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="QuickProxy.Core.Tests" />
+  </ItemGroup>
+
+</Project>

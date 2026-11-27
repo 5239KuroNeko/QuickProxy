@@ -1,0 +1,64 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ApplicationHighDpiMode>PerMonitorV2</ApplicationHighDpiMode>
+    <RootNamespace>QuickProxy.App</RootNamespace>
+    <AssemblyName>QuickProxy.App</AssemblyName>
+    <ApplicationIcon>Assets\quickproxy-enabled.ico</ApplicationIcon>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <!-- WFO0003 points WinForms apps at ApplicationHighDpiMode; this WPF process
+         needs the manifest's PerMonitorV2 opt-in for exact tray DPI math. -->
+    <NoWarn>$(NoWarn);WFO0003</NoWarn>
+  </PropertyGroup>
+
+  <!--
+    Defaults when a RuntimeIdentifier is set (e.g. by publish scripts).
+    scripts/publish-singlefile.ps1 overrides PublishSingleFile=true on the CLI.
+    Do not enable trimming/AOT without re-validating WPF/NotifyIcon.
+  -->
+  <PropertyGroup Condition="'$(RuntimeIdentifier)' != ''">
+    <SelfContained>true</SelfContained>
+    <PublishTrimmed>false</PublishTrimmed>
+    <PublishReadyToRun>false</PublishReadyToRun>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="QuickProxy.App.Tests" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Pinned after restore-probing: WPF-UI 4.3.0 ships a net10.0-windows7.0 target. -->
+    <PackageReference Include="WPF-UI" Version="4.3.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\QuickProxy.Core\QuickProxy.Core.csproj" />
+    <ProjectReference Include="..\QuickProxy.Windows\QuickProxy.Windows.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Resource Include="Assets\*.ico" />
+    <Resource Include="Assets\*.png" />
+  </ItemGroup>
+
+  <!-- Neutral zh-CN strings plus en/ja satellite resources. The designer is
+       committed (Properties/Resources.Designer.cs) because XAML resolves
+       x:Static QuickProxy.App.Properties.Resources.Key at BAML load time; the
+       public class is what both XAML and C# bind to. -->
+  <ItemGroup>
+    <EmbeddedResource Update="Properties\Resources.resx">
+      <Generator>PublicResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <Compile Update="Properties\Resources.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Resources.resx</DependentUpon>
+    </Compile>
+  </ItemGroup>
+
+</Project>

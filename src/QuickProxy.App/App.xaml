@@ -1,0 +1,22 @@
+﻿<Application x:Class="QuickProxy.App.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+             ShutdownMode="OnExplicitShutdown">
+    <Application.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ui:ThemesDictionary Theme="Dark" />
+                <ui:ControlsDictionary />
+                <!--
+                    QuickProxy's own design tokens and control styles, merged last
+                    so the shell's keys win over WPF-UI defaults. They are plain
+                    ResourceDictionaries so a resource-only test host can merge the
+                    same two files without WPF-UI.
+                -->
+                <ResourceDictionary Source="Themes/Tokens.Light.xaml" />
+                <ResourceDictionary Source="Themes/Controls.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </Application.Resources>
+</Application>

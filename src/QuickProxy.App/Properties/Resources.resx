@@ -1,0 +1,1084 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="AppTitle" xml:space="preserve">
+    <value>QuickProxy</value>
+  </data>
+  <data name="StartupFailed" xml:space="preserve">
+    <value>QuickProxy 无法启动：{0}</value>
+  </data>
+  <data name="SettingsWindowTitle" xml:space="preserve">
+    <value>QuickProxy 设置</value>
+  </data>
+  <data name="SettingsProxySectionTitle" xml:space="preserve">
+    <value>代理设置</value>
+  </data>
+  <data name="SettingsProxySectionDescription" xml:space="preserve">
+    <value>保存的地址用于环境变量命令和启动的软件；系统代理开关只在本工具中单独确认。</value>
+  </data>
+  <data name="ProxyAddressLabel" xml:space="preserve">
+    <value>HTTP 代理地址</value>
+  </data>
+  <data name="ProxyAddressPlaceholder" xml:space="preserve">
+    <value>http://127.0.0.1:7890</value>
+  </data>
+  <data name="ProxyAddressHint" xml:space="preserve">
+    <value>仅接受无凭证、无路径的 HTTP 地址或 host:port；HTTPS 目标也使用这个 HTTP 代理。</value>
+  </data>
+  <data name="NoProxyLabel" xml:space="preserve">
+    <value>直连地址列表</value>
+  </data>
+  <data name="NoProxyPlaceholder" xml:space="preserve">
+    <value>localhost,127.0.0.1,::1</value>
+  </data>
+  <data name="NoProxyHint" xml:space="preserve">
+    <value>逗号分隔的直连地址，用于绕过代理；已默认包含 localhost、127.0.0.1、::1。</value>
+  </data>
+  <data name="ApplicationsSectionTitle" xml:space="preserve">
+    <value>常用软件</value>
+  </data>
+  <data name="ApplicationsSectionDescription" xml:space="preserve">
+    <value>仅支持读取环境变量的程序；不支持系统代理方式。</value>
+  </data>
+  <data name="AddButton" xml:space="preserve">
+    <value>添加</value>
+  </data>
+  <data name="DeleteButton" xml:space="preserve">
+    <value>删除</value>
+  </data>
+  <data name="MoveUpButton" xml:space="preserve">
+    <value>上移</value>
+  </data>
+  <data name="MoveDownButton" xml:space="preserve">
+    <value>下移</value>
+  </data>
+  <data name="BrowseButton" xml:space="preserve">
+    <value>浏览...</value>
+  </data>
+  <data name="NoApplicationSelected" xml:space="preserve">
+    <value>未选择软件：请点击“添加”新建，或在左侧列表中选择一项后再编辑。</value>
+  </data>
+  <data name="AppNameLabel" xml:space="preserve">
+    <value>显示名称</value>
+  </data>
+  <data name="AppNamePlaceholder" xml:space="preserve">
+    <value>例如：Visual Studio Code</value>
+  </data>
+  <data name="ExecutableLabel" xml:space="preserve">
+    <value>可执行文件 (.exe)</value>
+  </data>
+  <data name="ExecutablePlaceholder" xml:space="preserve">
+    <value>C:\Apps\your-app.exe</value>
+  </data>
+  <data name="ArgumentsLabel" xml:space="preserve">
+    <value>启动参数（Windows 原始字符串，不经 CMD）</value>
+  </data>
+  <data name="ArgumentsPlaceholder" xml:space="preserve">
+    <value>可为空</value>
+  </data>
+  <data name="WorkingDirectoryLabel" xml:space="preserve">
+    <value>工作目录（可留空，默认程序所在目录）</value>
+  </data>
+  <data name="OptionalPlaceholder" xml:space="preserve">
+    <value>可为空</value>
+  </data>
+  <data name="SaveButton" xml:space="preserve">
+    <value>保存配置</value>
+  </data>
+  <data name="FirstUseSectionTitle" xml:space="preserve">
+    <value>首次使用与限制</value>
+  </data>
+  <data name="FirstUseSingleInstance" xml:space="preserve">
+    <value>• 单实例：重复启动只会唤起现有设置窗口，不会创建第二个托盘图标，也不会在退出时重复关闭代理。</value>
+  </data>
+  <data name="FirstUseEnvironmentVariables" xml:space="preserve">
+    <value>• 环境变量命令和启动的软件使用已保存地址，与系统代理开关相互独立；本工具不修改全局环境变量，也不会清除继承的 ALL_PROXY/NO_PROXY。</value>
+  </data>
+  <data name="FirstUseLaunchInjection" xml:space="preserve">
+    <value>• 启动软件时仅注入 HTTP_PROXY/HTTPS_PROXY/NO_PROXY 环境变量；已在运行的软件可能复用旧进程而忽略新环境变量。</value>
+  </data>
+  <data name="FirstUseExitVerification" xml:space="preserve">
+    <value>• 正常退出会先验证关闭当前用户系统代理，失败则保留工具以便重试；强杀、崩溃或断电无法保证清理。</value>
+  </data>
+  <data name="FirstUseManualProxyOnly" xml:space="preserve">
+    <value>• 只管理手动代理（ProxyEnable/ProxyServer）；PAC、自动检测、WinHTTP 和按连接设置不在范围内，开关不代表所有系统流量都经过此代理。</value>
+  </data>
+  <data name="FirstUseConfigurationRecovery" xml:space="preserve">
+    <value>• 配置损坏时不会静默重置：可选择恢复最近备份、明确重置（重置前保留损坏副本）或取消退出；不可写时不会偷偷改存别处。</value>
+  </data>
+  <data name="WindowThemeLabel" xml:space="preserve">
+    <value>窗口主题</value>
+  </data>
+  <data name="ThemeSystemOption" xml:space="preserve">
+    <value>使用当前系统主题</value>
+  </data>
+  <data name="ThemeLightOption" xml:space="preserve">
+    <value>浅色</value>
+  </data>
+  <data name="ThemeDarkOption" xml:space="preserve">
+    <value>深色</value>
+  </data>
+  <data name="LanguageLabel" xml:space="preserve">
+    <value>界面语言</value>
+  </data>
+  <data name="LanguageSystemOption" xml:space="preserve">
+    <value>跟随系统</value>
+  </data>
+  <data name="LanguageChineseOption" xml:space="preserve">
+    <value>中文</value>
+  </data>
+  <data name="LanguageEnglishOption" xml:space="preserve">
+    <value>English</value>
+  </data>
+  <data name="LanguageJapaneseOption" xml:space="preserve">
+    <value>日本語</value>
+  </data>
+  <data name="LanguageRestartHint" xml:space="preserve">
+    <value>更改界面语言后需重启 QuickProxy 才会生效。</value>
+  </data>
+  <data name="SavedLanguageRestartRequired" xml:space="preserve">
+    <value>界面语言已更改，重启 QuickProxy 后生效。</value>
+  </data>
+  <data name="SettingsFooter" xml:space="preserve">
+    <value>QuickProxy · 便携托盘工具 · 配置文件保存在程序目录</value>
+  </data>
+  <data name="UnnamedApplication" xml:space="preserve">
+    <value>新软件（未命名）</value>
+  </data>
+  <data name="ExecutableNotSelected" xml:space="preserve">
+    <value>尚未选择可执行文件</value>
+  </data>
+  <data name="SelectApplicationFirstExecutable" xml:space="preserve">
+    <value>请先添加或选择软件，再选择可执行文件。</value>
+  </data>
+  <data name="ExecutablePickerUnavailable" xml:space="preserve">
+    <value>文件选择服务不可用，请手动填写可执行文件路径。</value>
+  </data>
+  <data name="ExecutablePickerFailed" xml:space="preserve">
+    <value>无法打开文件选择窗口：{0}</value>
+  </data>
+  <data name="SelectApplicationFirstDirectory" xml:space="preserve">
+    <value>请先添加或选择软件，再选择工作目录。</value>
+  </data>
+  <data name="DirectoryPickerUnavailable" xml:space="preserve">
+    <value>目录选择服务不可用，请手动填写工作目录。</value>
+  </data>
+  <data name="DirectoryPickerFailed" xml:space="preserve">
+    <value>无法打开目录选择窗口：{0}</value>
+  </data>
+  <data name="SaveCancelled" xml:space="preserve">
+    <value>保存已取消。</value>
+  </data>
+  <data name="SaveFailed" xml:space="preserve">
+    <value>保存配置失败：{0}</value>
+  </data>
+  <data name="SavedButRefreshCancelled" xml:space="preserve">
+    <value>配置已保存，但刷新系统代理状态已取消；旧确认已失效。</value>
+  </data>
+  <data name="SavedButRefreshFailed" xml:space="preserve">
+    <value>配置已保存，但刷新系统代理状态失败：{0}</value>
+  </data>
+  <data name="SaveSucceeded" xml:space="preserve">
+    <value>配置已保存。</value>
+  </data>
+  <data name="InvalidProxyAddress" xml:space="preserve">
+    <value>代理地址无效：{0}</value>
+  </data>
+  <data name="ApplicationNumber" xml:space="preserve">
+    <value>第 {0} 个软件</value>
+  </data>
+  <data name="ApplicationNameRequired" xml:space="preserve">
+    <value>第 {0} 个软件名称不能为空。</value>
+  </data>
+  <data name="ExecutableRequired" xml:space="preserve">
+    <value>请为{0}选择可执行文件。</value>
+  </data>
+  <data name="ExecutablePathInvalid" xml:space="preserve">
+    <value>{0}的可执行文件路径无效：{1}</value>
+  </data>
+  <data name="ExecutableMustBeExe" xml:space="preserve">
+    <value>{0}必须是 .exe 程序（首版不支持脚本、快捷方式或协议链接）。</value>
+  </data>
+  <data name="ProxyStateEnabled" xml:space="preserve">
+    <value>系统代理已启用</value>
+  </data>
+  <data name="ProxyStateDisabled" xml:space="preserve">
+    <value>系统代理已关闭</value>
+  </data>
+  <data name="ProxyStateUnknown" xml:space="preserve">
+    <value>系统代理状态未知</value>
+  </data>
+  <data name="AddressTextUnknown" xml:space="preserve">
+    <value>地址：未知（读取失败）</value>
+  </data>
+  <data name="AddressTextEmpty" xml:space="preserve">
+    <value>地址：（未设置）</value>
+  </data>
+  <data name="AddressText" xml:space="preserve">
+    <value>地址：{0}</value>
+  </data>
+  <data name="ToggleDisableProxy" xml:space="preserve">
+    <value>关闭系统代理</value>
+  </data>
+  <data name="ToggleEnableProxy" xml:space="preserve">
+    <value>启用系统代理</value>
+  </data>
+  <data name="ToggleRetryUnknown" xml:space="preserve">
+    <value>系统代理状态未知（重试）</value>
+  </data>
+  <data name="AddressPartUnknown" xml:space="preserve">
+    <value>地址未知</value>
+  </data>
+  <data name="AddressPartEmpty" xml:space="preserve">
+    <value>地址为空</value>
+  </data>
+  <data name="AddressPartCurrent" xml:space="preserve">
+    <value>当前地址 {0}</value>
+  </data>
+  <data name="StatusHeaderFormat" xml:space="preserve">
+    <value>{0}；{1}</value>
+  </data>
+  <data name="TooltipUnknown" xml:space="preserve">
+    <value>QuickProxy：系统代理状态未知，点击重试</value>
+  </data>
+  <data name="Tooltip" xml:space="preserve">
+    <value>QuickProxy：{0}，{1}</value>
+  </data>
+  <data name="TooltipAutoConfiguration" xml:space="preserve">
+    <value>；检测到自动配置/PAC，手动代理开关不代表所有流量</value>
+  </data>
+  <data name="TrayRestoringStatus" xml:space="preserve">
+    <value>QuickProxy：系统代理状态未知</value>
+  </data>
+  <data name="MenuLaunchCmd" xml:space="preserve">
+    <value>启动 CMD（带代理）</value>
+  </data>
+  <data name="MenuManageApplications" xml:space="preserve">
+    <value>管理常用软件</value>
+  </data>
+  <data name="MenuProxySettings" xml:space="preserve">
+    <value>代理设置</value>
+  </data>
+  <data name="MenuExit" xml:space="preserve">
+    <value>退出</value>
+  </data>
+  <data name="MenuCopyProxyCommand" xml:space="preserve">
+    <value>复制代理环境变量命令</value>
+  </data>
+  <data name="ErrorToggleProxyFailed" xml:space="preserve">
+    <value>切换系统代理失败：{0}</value>
+  </data>
+  <data name="InfoCommandCopied" xml:space="preserve">
+    <value>已复制 {0} 代理环境变量命令。</value>
+  </data>
+  <data name="ErrorCopyCommandFailed" xml:space="preserve">
+    <value>复制代理环境变量命令失败：{0}</value>
+  </data>
+  <data name="ErrorLaunchCmdFailed" xml:space="preserve">
+    <value>启动 CMD 失败：{0}</value>
+  </data>
+  <data name="ErrorLaunchApplicationFailed" xml:space="preserve">
+    <value>启动 {0} 失败：{1}</value>
+  </data>
+  <data name="ErrorExitFailed" xml:space="preserve">
+    <value>退出失败，应用保持运行，请重试：{0}</value>
+  </data>
+  <data name="ErrorExitProxyVerificationFailed" xml:space="preserve">
+    <value>无法验证系统代理已关闭，应用保持运行，请重试。</value>
+  </data>
+  <data name="ErrorProxyReadFailed" xml:space="preserve">
+    <value>无法读取系统代理状态，当前状态未知：{0}</value>
+  </data>
+  <data name="WarningSavedButRefreshFailed" xml:space="preserve">
+    <value>配置已保存，但刷新系统代理状态失败：{0}</value>
+  </data>
+  <data name="ErrorProxyOperationFailed" xml:space="preserve">
+    <value>后台系统代理操作失败：{0}</value>
+  </data>
+  <data name="WarningMonitorDegraded" xml:space="preserve">
+    <value>系统代理变化通知降级，已启用低频轮询；切换仍会校验实际状态。{0}</value>
+  </data>
+  <data name="ErrorConfigurationRecoveryFailed" xml:space="preserve">
+    <value>恢复配置失败：{0}</value>
+  </data>
+  <data name="DialogSelectExecutableTitle" xml:space="preserve">
+    <value>选择要启动的可执行文件</value>
+  </data>
+  <data name="DialogExecutableFilter" xml:space="preserve">
+    <value>可执行文件 (*.exe)|*.exe</value>
+  </data>
+  <data name="DialogSelectFolderTitle" xml:space="preserve">
+    <value>选择工作目录</value>
+  </data>
+  <data name="RecoveryWindowTitle" xml:space="preserve">
+    <value>配置文件恢复</value>
+  </data>
+  <data name="RecoveryExplainNoSilentReset" xml:space="preserve">
+    <value>QuickProxy 不会静默重置或覆盖现有软件列表。请明确选择下面一项：</value>
+  </data>
+  <data name="RecoveryRestoreDescription" xml:space="preserve">
+    <value>• 恢复最近备份：先校验备份，再替换当前配置；损坏原件会保留副本。</value>
+  </data>
+  <data name="RecoveryResetDescription" xml:space="preserve">
+    <value>• 重置为默认配置：清空软件列表并使用默认地址；重置前保留损坏原件副本。</value>
+  </data>
+  <data name="RecoveryCancelDescription" xml:space="preserve">
+    <value>• 取消并退出：不写配置、不创建代理协调器、不修改系统代理。</value>
+  </data>
+  <data name="RecoveryRestoreButton" xml:space="preserve">
+    <value>恢复最近备份</value>
+  </data>
+  <data name="RecoveryResetButton" xml:space="preserve">
+    <value>重置为默认配置</value>
+  </data>
+  <data name="RecoveryCancelButton" xml:space="preserve">
+    <value>取消并退出</value>
+  </data>
+  <data name="RecoveryHeadingCorrupt" xml:space="preserve">
+    <value>配置文件内容损坏</value>
+  </data>
+  <data name="RecoveryHeadingUnsupportedVersion" xml:space="preserve">
+    <value>配置文件版本不受支持</value>
+  </data>
+  <data name="RecoveryHeadingUnreadable" xml:space="preserve">
+    <value>配置文件无法读取</value>
+  </data>
+  <data name="RecoveryHeadingUnwritable" xml:space="preserve">
+    <value>配置文件无法写入</value>
+  </data>
+  <data name="RecoveryHeadingBackupUnavailable" xml:space="preserve">
+    <value>备份配置不可用</value>
+  </data>
+  <data name="RecoveryHeadingGeneric" xml:space="preserve">
+    <value>配置文件发生错误</value>
+  </data>
+  <data name="PromptWindowTitle" xml:space="preserve">
+    <value>系统代理地址确认</value>
+  </data>
+  <data name="PromptHeadingEnable" xml:space="preserve">
+    <value>要启用系统代理，但当前地址与工具保存地址不同</value>
+  </data>
+  <data name="PromptExplanationEnable" xml:space="preserve">
+    <value>可改用工具保存的地址并启用，或保留当前外部地址并启用。取消则不会修改系统代理。</value>
+  </data>
+  <data name="PromptUseSavedEnableButton" xml:space="preserve">
+    <value>使用工具地址并启用</value>
+  </data>
+  <data name="PromptHeadingEnabled" xml:space="preserve">
+    <value>系统代理已启用，但地址与工具保存地址不同</value>
+  </data>
+  <data name="PromptExplanationEnabled" xml:space="preserve">
+    <value>可恢复为工具保存的地址（不改变启用状态），或保留当前外部地址。保留不会修改工具配置。</value>
+  </data>
+  <data name="PromptUseSavedButton" xml:space="preserve">
+    <value>恢复工具地址</value>
+  </data>
+  <data name="PromptObservedLabel" xml:space="preserve">
+    <value>系统实际地址</value>
+  </data>
+  <data name="PromptDesiredLabel" xml:space="preserve">
+    <value>工具保存地址</value>
+  </data>
+  <data name="PromptEmptyAddress" xml:space="preserve">
+    <value>（空）</value>
+  </data>
+  <data name="PromptCancelButton" xml:space="preserve">
+    <value>取消</value>
+  </data>
+  <data name="PromptFootnote" xml:space="preserve">
+    <value>只有明确选择才会写入系统代理；关闭此窗口或按 Esc 等同于取消，不会恢复地址。</value>
+  </data>
+  <data name="MenuAutoStart" xml:space="preserve">
+    <value>开机自启动</value>
+  </data>
+  <data name="AutoStartLabel" xml:space="preserve">
+    <value>开机自启动</value>
+  </data>
+  <data name="AutoStartDelayLabel" xml:space="preserve">
+    <value>延迟</value>
+  </data>
+  <data name="AutoStartDelayUnit" xml:space="preserve">
+    <value>秒后启动</value>
+  </data>
+  <data name="AutoStartEnabled" xml:space="preserve">
+    <value>已启用开机自启动。</value>
+  </data>
+  <data name="AutoStartDisabled" xml:space="preserve">
+    <value>已禁用开机自启动。</value>
+  </data>
+  <data name="AutoStartError" xml:space="preserve">
+    <value>设置开机自启动失败：{0}</value>
+  </data>
+  <data name="ApplicationsAddAnotherHint" xml:space="preserve">
+    <value>仅支持可直接启动的 .exe 文件</value>
+  </data>
+  <data name="ApplicationsAddAnotherTitle" xml:space="preserve">
+    <value>添加另一个程序</value>
+  </data>
+  <data name="ApplicationsAddButton" xml:space="preserve">
+    <value>添加软件</value>
+  </data>
+  <data name="ApplicationsArgumentsPlaceholder" xml:space="preserve">
+    <value>可选，按原始 Windows 参数传入</value>
+  </data>
+  <data name="ApplicationsCountFormat" xml:space="preserve">
+    <value>{0} 个</value>
+  </data>
+  <data name="ApplicationsDetailSubtitle" xml:space="preserve">
+    <value>编辑启动方式和代理环境</value>
+  </data>
+  <data name="ApplicationsEmptyList" xml:space="preserve">
+    <value>还没有配置软件。点击“添加软件”开始。</value>
+  </data>
+  <data name="ApplicationsExecutableHint" xml:space="preserve">
+    <value>启动器会直接执行该文件，不经过命令解释器。</value>
+  </data>
+  <data name="ApplicationsInjectProxyServerDescription" xml:space="preserve">
+    <value>勾选后启动时按当前代理地址追加 Chromium 参数（如 --proxy-server=host:port），不改写上方启动参数。</value>
+  </data>
+  <data name="ApplicationsInjectProxyServerTitle" xml:space="preserve">
+    <value>启动时追加 --proxy-server</value>
+  </data>
+  <data name="ApplicationsListTitle" xml:space="preserve">
+    <value>已配置的软件</value>
+  </data>
+  <data name="ApplicationsPageSubtitle" xml:space="preserve">
+    <value>管理从 QuickProxy 启动时要注入代理环境的程序。</value>
+  </data>
+  <data name="ApplicationsPageTitle" xml:space="preserve">
+    <value>常用软件</value>
+  </data>
+  <data name="ApplicationsRemoveButton" xml:space="preserve">
+    <value>移除</value>
+  </data>
+  <data name="ApplicationsRemoveConfirmBody" xml:space="preserve">
+    <value>确定要移除“{0}”吗？保存配置后才会生效。</value>
+  </data>
+  <data name="ApplicationsRemoveConfirmTitle" xml:space="preserve">
+    <value>移除常用软件</value>
+  </data>
+  <data name="ApplicationsStatusConfigured" xml:space="preserve">
+    <value>已配置</value>
+  </data>
+  <data name="ApplicationsStatusNeedsCheck" xml:space="preserve">
+    <value>需检查</value>
+  </data>
+  <data name="ApplicationsVerifyMissing" xml:space="preserve">
+    <value>找不到这个可执行文件，请重新选择路径。</value>
+  </data>
+  <data name="ApplicationsVerifyOk" xml:space="preserve">
+    <value>路径有效，可以启动。</value>
+  </data>
+  <data name="ApplicationsVerifyPathButton" xml:space="preserve">
+    <value>验证路径</value>
+  </data>
+  <data name="ApplicationsWorkingDirectoryPlaceholder" xml:space="preserve">
+    <value>默认使用程序所在目录</value>
+  </data>
+  <data name="BrowseDirectoryButton" xml:space="preserve">
+    <value>选择目录</value>
+  </data>
+  <data name="BrowseExecutableButton" xml:space="preserve">
+    <value>浏览</value>
+  </data>
+  <data name="HelpBannerBody" xml:space="preserve">
+    <value>开启系统代理不代表所有流量都会经过它。请结合 PAC、WinHTTP 和已运行进程的实际情况判断。</value>
+  </data>
+  <data name="HelpBannerTitle" xml:space="preserve">
+    <value>QuickProxy 只管理手动 HTTP 代理状态</value>
+  </data>
+  <data name="HelpConfigBackupLabel" xml:space="preserve">
+    <value>备份文件</value>
+  </data>
+  <data name="HelpConfigDescription" xml:space="preserve">
+    <value>保存在可写配置目录，不会改存到其他位置</value>
+  </data>
+  <data name="HelpConfigPathLabel" xml:space="preserve">
+    <value>路径</value>
+  </data>
+  <data name="HelpConfigSensitiveLabel" xml:space="preserve">
+    <value>敏感信息</value>
+  </data>
+  <data name="HelpConfigSensitiveValue" xml:space="preserve">
+    <value>不保存密码</value>
+  </data>
+  <data name="HelpConfigTitle" xml:space="preserve">
+    <value>配置文件</value>
+  </data>
+  <data name="HelpConfigUnwritableHint" xml:space="preserve">
+    <value>配置不可写时不会改存到别处。请把整个便携目录放在当前用户可写的位置。</value>
+  </data>
+  <data name="HelpConfigVersionLabel" xml:space="preserve">
+    <value>版本</value>
+  </data>
+  <data name="HelpConfigWriteLabel" xml:space="preserve">
+    <value>保存方式</value>
+  </data>
+  <data name="HelpConfigWriteValue" xml:space="preserve">
+    <value>临时文件 + 原子替换</value>
+  </data>
+  <data name="HelpFaqDescription" xml:space="preserve">
+    <value>高频问题的完整解释</value>
+  </data>
+  <data name="HelpFaqEnvironmentTitle" xml:space="preserve">
+    <value>环境变量命令会修改全局环境吗？</value>
+  </data>
+  <data name="HelpFaqExitTitle" xml:space="preserve">
+    <value>退出 QuickProxy 时会做什么？</value>
+  </data>
+  <data name="HelpFaqRunningTitle" xml:space="preserve">
+    <value>启动的软件为什么会忽略代理设置？</value>
+  </data>
+  <data name="HelpFaqSingleTitle" xml:space="preserve">
+    <value>重复启动 QuickProxy 会发生什么？</value>
+  </data>
+  <data name="HelpFaqTitle" xml:space="preserve">
+    <value>常见问题</value>
+  </data>
+  <data name="HelpFaqTrafficTitle" xml:space="preserve">
+    <value>为什么开启系统代理后仍有流量不经过它？</value>
+  </data>
+  <data name="HelpLimitExitBody" xml:space="preserve">
+    <value>正常退出会验证关闭代理；强杀、崩溃和断电无法保证清理。</value>
+  </data>
+  <data name="HelpLimitExitTitle" xml:space="preserve">
+    <value>退出与清理</value>
+  </data>
+  <data name="HelpLimitManualBody" xml:space="preserve">
+    <value>不管理 PAC、自动检测、WinHTTP 或按连接代理。</value>
+  </data>
+  <data name="HelpLimitManualTitle" xml:space="preserve">
+    <value>手动代理范围</value>
+  </data>
+  <data name="HelpLimitRunningBody" xml:space="preserve">
+    <value>单实例程序可能复用旧进程，忽略新注入的环境变量。</value>
+  </data>
+  <data name="HelpLimitRunningTitle" xml:space="preserve">
+    <value>已运行软件</value>
+  </data>
+  <data name="HelpLimitTerminalBody" xml:space="preserve">
+    <value>只影响当前粘贴命令的终端及其子进程。</value>
+  </data>
+  <data name="HelpLimitTerminalTitle" xml:space="preserve">
+    <value>终端环境</value>
+  </data>
+  <data name="HelpLimitsDescription" xml:space="preserve">
+    <value>这些说明只保留必要结论，点击问题可展开完整内容。</value>
+  </data>
+  <data name="HelpLimitsTitle" xml:space="preserve">
+    <value>已知限制</value>
+  </data>
+  <data name="HelpPageSubtitle" xml:space="preserve">
+    <value>了解 QuickProxy 管理哪些设置，以及哪些情况仍需要你手动处理。</value>
+  </data>
+  <data name="HelpPageTitle" xml:space="preserve">
+    <value>帮助与限制</value>
+  </data>
+  <data name="HelpRecoveryDescription" xml:space="preserve">
+    <value>配置损坏时不会静默重置</value>
+  </data>
+  <data name="HelpRecoveryStep1" xml:space="preserve">
+    <value>优先恢复最近一次有效备份。</value>
+  </data>
+  <data name="HelpRecoveryStep2" xml:space="preserve">
+    <value>选择重置前，保留损坏原件的独立副本。</value>
+  </data>
+  <data name="HelpRecoveryStep3" xml:space="preserve">
+    <value>无法恢复时可取消并保留现有文件。</value>
+  </data>
+  <data name="HelpRecoveryTitle" xml:space="preserve">
+    <value>恢复策略</value>
+  </data>
+  <data name="LanguageCurrentLabel" xml:space="preserve">
+    <value>当前选择</value>
+  </data>
+  <data name="LanguageDisplayLabel" xml:space="preserve">
+    <value>显示语言</value>
+  </data>
+  <data name="LanguageRestartNotice" xml:space="preserve">
+    <value>更改语言并保存后，需要重启 QuickProxy 才会生效。</value>
+  </data>
+  <data name="LanguageSectionDescription" xml:space="preserve">
+    <value>语言资源随便携包一起提供。</value>
+  </data>
+  <data name="LanguageSectionTitle" xml:space="preserve">
+    <value>界面语言</value>
+  </data>
+  <data name="MenuQuickPanel" xml:space="preserve">
+    <value>打开快速面板</value>
+  </data>
+  <data name="MenuSettings" xml:space="preserve">
+    <value>设置</value>
+  </data>
+  <data name="NavApplications" xml:space="preserve">
+    <value>常用软件</value>
+  </data>
+  <data name="NavHelp" xml:space="preserve">
+    <value>帮助与限制</value>
+  </data>
+  <data name="NavOverview" xml:space="preserve">
+    <value>概览</value>
+  </data>
+  <data name="NavProxy" xml:space="preserve">
+    <value>代理与直连</value>
+  </data>
+  <data name="NavStartup" xml:space="preserve">
+    <value>启动与外观</value>
+  </data>
+  <data name="OverviewAddApplicationButton" xml:space="preserve">
+    <value>添加常用软件</value>
+  </data>
+  <data name="OverviewAddressMismatchHint" xml:space="preserve">
+    <value>系统代理的实际地址与保存地址不同。</value>
+  </data>
+  <data name="OverviewAutoConfigDetected" xml:space="preserve">
+    <value>已检测到</value>
+  </data>
+  <data name="OverviewAutoConfigLabel" xml:space="preserve">
+    <value>自动配置</value>
+  </data>
+  <data name="OverviewAutoConfigNotDetected" xml:space="preserve">
+    <value>未检测到</value>
+  </data>
+  <data name="OverviewBadgeClosed" xml:space="preserve">
+    <value>未开启</value>
+  </data>
+  <data name="OverviewBadgeHealthy" xml:space="preserve">
+    <value>运行正常</value>
+  </data>
+  <data name="OverviewBadgeUnknown" xml:space="preserve">
+    <value>状态未知</value>
+  </data>
+  <data name="OverviewCommandHint" xml:space="preserve">
+    <value>命令只影响粘贴它的终端及新启动进程，不修改全局环境变量。</value>
+  </data>
+  <data name="OverviewCommandsTitle" xml:space="preserve">
+    <value>代理命令</value>
+  </data>
+  <data name="OverviewEditButton" xml:space="preserve">
+    <value>编辑</value>
+  </data>
+  <data name="OverviewGoToProxyButton" xml:space="preserve">
+    <value>选择要使用的地址</value>
+  </data>
+  <data name="OverviewLaunchButton" xml:space="preserve">
+    <value>启动</value>
+  </data>
+  <data name="OverviewLaunchInjectionHint" xml:space="preserve">
+    <value>启动时注入 HTTP_PROXY / HTTPS_PROXY / NO_PROXY</value>
+  </data>
+  <data name="OverviewManageApplicationsButton" xml:space="preserve">
+    <value>管理软件</value>
+  </data>
+  <data name="OverviewNoApplicationsHint" xml:space="preserve">
+    <value>还没有配置常用软件。添加后可以从这里和托盘面板直接启动。</value>
+  </data>
+  <data name="OverviewNoProxyCountFormat" xml:space="preserve">
+    <value>{0} 项</value>
+  </data>
+  <data name="OverviewNoProxyHint" xml:space="preserve">
+    <value>这些目标不会通过已保存的 HTTP 代理。</value>
+  </data>
+  <data name="OverviewNoProxyTitle" xml:space="preserve">
+    <value>直连例外</value>
+  </data>
+  <data name="OverviewProxyAddressLabel" xml:space="preserve">
+    <value>HTTP 代理地址</value>
+  </data>
+  <data name="OverviewProxyModeLabel" xml:space="preserve">
+    <value>代理模式</value>
+  </data>
+  <data name="OverviewProxyModeManual" xml:space="preserve">
+    <value>手动 HTTP</value>
+  </data>
+  <data name="OverviewQuickLaunchTitle" xml:space="preserve">
+    <value>快速启动</value>
+  </data>
+  <data name="OverviewSavedAddressHint" xml:space="preserve">
+    <value>系统代理和启动软件使用同一个保存地址。</value>
+  </data>
+  <data name="OverviewSavedConfigTitle" xml:space="preserve">
+    <value>保存的配置</value>
+  </data>
+  <data name="OverviewStatusLabel" xml:space="preserve">
+    <value>系统代理</value>
+  </data>
+  <data name="OverviewSubtitle" xml:space="preserve">
+    <value>确认当前代理状态，启动已经配置好的工具。</value>
+  </data>
+  <data name="OverviewTitle" xml:space="preserve">
+    <value>概览</value>
+  </data>
+  <data name="PageEyebrowConfig" xml:space="preserve">
+    <value>配置</value>
+  </data>
+  <data name="PageEyebrowHelp" xml:space="preserve">
+    <value>说明</value>
+  </data>
+  <data name="PageEyebrowOverview" xml:space="preserve">
+    <value>QUICKPROXY</value>
+  </data>
+  <data name="PageEyebrowPreferences" xml:space="preserve">
+    <value>偏好</value>
+  </data>
+  <data name="PanelBadgeClosed" xml:space="preserve">
+    <value>已关闭</value>
+  </data>
+  <data name="PanelBadgeConnected" xml:space="preserve">
+    <value>已连接</value>
+  </data>
+  <data name="PanelBadgeUnknown" xml:space="preserve">
+    <value>状态未知</value>
+  </data>
+  <data name="PanelCopyCommands" xml:space="preserve">
+    <value>复制代理命令</value>
+  </data>
+  <data name="PanelCurrentStatus" xml:space="preserve">
+    <value>当前状态</value>
+  </data>
+  <data name="PanelFrequentApplications" xml:space="preserve">
+    <value>常用软件</value>
+  </data>
+  <data name="PanelLaunchInjectionHint" xml:space="preserve">
+    <value>带代理环境启动</value>
+  </data>
+  <data name="PanelManageButton" xml:space="preserve">
+    <value>管理</value>
+  </data>
+  <data name="PanelMoreTooltip" xml:space="preserve">
+    <value>更多操作</value>
+  </data>
+  <data name="PanelNoApplicationsHint" xml:space="preserve">
+    <value>还没有配置常用软件，可在设置中添加。</value>
+  </data>
+  <data name="PanelOpenSettingsTooltip" xml:space="preserve">
+    <value>打开设置窗口</value>
+  </data>
+  <data name="PanelPacNotice" xml:space="preserve">
+    <value>检测到自动配置/PAC，手动代理开关不代表所有流量。</value>
+  </data>
+  <data name="PanelRefreshButton" xml:space="preserve">
+    <value>刷新状态</value>
+  </data>
+  <data name="PanelSubtitleMac" xml:space="preserve">
+    <value>系统代理 · 运行中</value>
+  </data>
+  <data name="PromptExplanationTwoAddresses" xml:space="preserve">
+    <value>你的系统代理与 QuickProxy 保存的地址不一致。选择要使用的地址后，系统代理才会被启用。</value>
+  </data>
+  <data name="PromptFootnoteTwoAddresses" xml:space="preserve">
+    <value>在你选择之前不会写入系统设置。关闭窗口或按 Esc 等同于取消。</value>
+  </data>
+  <data name="PromptHeadingTwoAddresses" xml:space="preserve">
+    <value>检测到两个不同的代理地址</value>
+  </data>
+  <data name="PromptKeepCurrentChoiceBody" xml:space="preserve">
+    <value>不修改现有地址，只打开系统代理。QuickProxy 保存的配置保持不变。</value>
+  </data>
+  <data name="PromptKeepCurrentChoiceTitle" xml:space="preserve">
+    <value>保留系统当前地址并启用</value>
+  </data>
+  <data name="PromptKeepCurrentRetainBody" xml:space="preserve">
+    <value>不修改现有地址，也不修改 QuickProxy 配置。</value>
+  </data>
+  <data name="PromptSavedAddressLabel" xml:space="preserve">
+    <value>QuickProxy 保存地址</value>
+  </data>
+  <data name="PromptSystemAddressLabel" xml:space="preserve">
+    <value>系统当前地址</value>
+  </data>
+  <data name="PromptUseSavedChoiceBodyFormat" xml:space="preserve">
+    <value>将系统代理地址改为 {0}，然后开启手动 HTTP 代理。</value>
+  </data>
+  <data name="PromptUseSavedChoiceTitle" xml:space="preserve">
+    <value>使用 QuickProxy 保存的地址并启用</value>
+  </data>
+  <data name="PromptUseSavedRestoreBodyFormat" xml:space="preserve">
+    <value>将系统代理地址改回 {0}，启用状态保持不变。</value>
+  </data>
+  <data name="PromptUseSavedRestoreTitle" xml:space="preserve">
+    <value>恢复 QuickProxy 保存的地址</value>
+  </data>
+  <data name="ProxyAddAddressButton" xml:space="preserve">
+    <value>添加地址</value>
+  </data>
+  <data name="ProxyAddAddressPlaceholder" xml:space="preserve">
+    <value>host 或 IP</value>
+  </data>
+  <data name="ProxyAddressInvalidFormat" xml:space="preserve">
+    <value>格式无效</value>
+  </data>
+  <data name="ProxyAddressValidFormat" xml:space="preserve">
+    <value>格式有效</value>
+  </data>
+  <data name="ProxyConnectionSectionDescription" xml:space="preserve">
+    <value>保存后会用于复制命令与启动软件，不会在这里自动切换系统代理。</value>
+  </data>
+  <data name="ProxyConnectionSectionTitle" xml:space="preserve">
+    <value>连接参数</value>
+  </data>
+  <data name="ProxyImpactLaunch" xml:space="preserve">
+    <value>启动软件只注入 HTTP_PROXY、HTTPS_PROXY 和 NO_PROXY。</value>
+  </data>
+  <data name="ProxyImpactNotManaged" xml:space="preserve">
+    <value>不管理 PAC、自动检测、WinHTTP 或按连接设置的代理。</value>
+  </data>
+  <data name="ProxyImpactSubtitle" xml:space="preserve">
+    <value>保存配置前请确认这些边界</value>
+  </data>
+  <data name="ProxyImpactTerminal" xml:space="preserve">
+    <value>终端命令只修改当前粘贴命令的终端及其子进程。</value>
+  </data>
+  <data name="ProxyImpactTitle" xml:space="preserve">
+    <value>影响范围</value>
+  </data>
+  <data name="ProxyMismatchHint" xml:space="preserve">
+    <value>系统代理的实际地址可能与这里保存的地址不同。出现差异时，QuickProxy 会单独询问采用哪一个。</value>
+  </data>
+  <data name="ProxyNoProxyEmpty" xml:space="preserve">
+    <value>尚未添加直连地址。所有目标都会走代理。</value>
+  </data>
+  <data name="ProxyNoProxyHint" xml:space="preserve">
+    <value>命中这些主机时不注入代理环境变量。空白会被忽略，重复项会自动合并。</value>
+  </data>
+  <data name="ProxyNoProxySectionTitle" xml:space="preserve">
+    <value>直连地址</value>
+  </data>
+  <data name="ProxyPageSubtitle" xml:space="preserve">
+    <value>设置保存给终端命令和启动软件使用的代理地址与绕过范围。</value>
+  </data>
+  <data name="ProxyPageTitle" xml:space="preserve">
+    <value>代理与直连</value>
+  </data>
+  <data name="ProxyRefreshButton" xml:space="preserve">
+    <value>刷新</value>
+  </data>
+  <data name="ProxyRemoveAddressTooltip" xml:space="preserve">
+    <value>移除这个直连地址</value>
+  </data>
+  <data name="ProxyRequiredBadge" xml:space="preserve">
+    <value>必填</value>
+  </data>
+  <data name="ProxySystemCurrentSubtitle" xml:space="preserve">
+    <value>来自最近一次实际读取</value>
+  </data>
+  <data name="ProxySystemCurrentTitle" xml:space="preserve">
+    <value>系统当前</value>
+  </data>
+  <data name="SaveBarDirty" xml:space="preserve">
+    <value>有未保存的更改</value>
+  </data>
+  <data name="SaveBarDiscardBody" xml:space="preserve">
+    <value>当前页面有尚未保存的修改。可以保存后关闭，或放弃更改。</value>
+  </data>
+  <data name="SaveBarDiscardChanges" xml:space="preserve">
+    <value>放弃更改</value>
+  </data>
+  <data name="SaveBarDiscardSaveAndClose" xml:space="preserve">
+    <value>保存并关闭</value>
+  </data>
+  <data name="SaveBarDiscardTitle" xml:space="preserve">
+    <value>放弃未保存的更改？</value>
+  </data>
+  <data name="SaveBarRevertButton" xml:space="preserve">
+    <value>撤销更改</value>
+  </data>
+  <data name="SaveBarSaveButton" xml:space="preserve">
+    <value>保存配置</value>
+  </data>
+  <data name="SaveBarSaved" xml:space="preserve">
+    <value>配置已保存</value>
+  </data>
+  <data name="SaveBarSaving" xml:space="preserve">
+    <value>正在保存配置…</value>
+  </data>
+  <data name="ShellBrandSubtitle" xml:space="preserve">
+    <value>系统代理控制台</value>
+  </data>
+  <data name="ShellFooterHint" xml:space="preserve">
+    <value>托盘工具 · 配置保存在可写目录</value>
+  </data>
+  <data name="ShellRunning" xml:space="preserve">
+    <value>QuickProxy 正在运行</value>
+  </data>
+  <data name="ShellVersionFormat" xml:space="preserve">
+    <value>v{0}</value>
+  </data>
+  <data name="StartupAutoStartDescription" xml:space="preserve">
+    <value>在通知区域常驻，不在启动时写入系统代理。</value>
+  </data>
+  <data name="StartupAutoStartTitle" xml:space="preserve">
+    <value>登录 Windows 后自动启动</value>
+  </data>
+  <data name="StartupCloseHint" xml:space="preserve">
+    <value>关闭设置窗口只会隐藏它。需要终止 QuickProxy 时，请使用托盘菜单中的“退出”。</value>
+  </data>
+  <data name="StartupDelayDescription" xml:space="preserve">
+    <value>给系统托盘和登录项留出初始化时间。</value>
+  </data>
+  <data name="StartupDelayTitle" xml:space="preserve">
+    <value>启动延迟</value>
+  </data>
+  <data name="StartupDelayUnit" xml:space="preserve">
+    <value>秒</value>
+  </data>
+  <data name="StartupPageSubtitle" xml:space="preserve">
+    <value>控制登录 Windows 后何时启动 QuickProxy，以及界面使用哪种主题和语言。</value>
+  </data>
+  <data name="StartupPageTitle" xml:space="preserve">
+    <value>启动与外观</value>
+  </data>
+  <data name="StartupSectionDescription" xml:space="preserve">
+    <value>只影响 QuickProxy 自身的启动时机，不自动开启系统代理。</value>
+  </data>
+  <data name="StartupSectionTitle" xml:space="preserve">
+    <value>启动</value>
+  </data>
+  <data name="StartupSummaryAutoStart" xml:space="preserve">
+    <value>自动启动</value>
+  </data>
+  <data name="StartupSummaryDelay" xml:space="preserve">
+    <value>启动等待</value>
+  </data>
+  <data name="StartupSummaryDescription" xml:space="preserve">
+    <value>保存后立即应用，语言除外</value>
+  </data>
+  <data name="StartupSummaryLanguage" xml:space="preserve">
+    <value>界面语言</value>
+  </data>
+  <data name="StartupSummaryOff" xml:space="preserve">
+    <value>已关闭</value>
+  </data>
+  <data name="StartupSummaryOn" xml:space="preserve">
+    <value>已开启</value>
+  </data>
+  <data name="StartupSummaryTheme" xml:space="preserve">
+    <value>窗口主题</value>
+  </data>
+  <data name="StartupSummaryTitle" xml:space="preserve">
+    <value>当前设置</value>
+  </data>
+  <data name="ThemeCardDark" xml:space="preserve">
+    <value>深色</value>
+  </data>
+  <data name="ThemeCardLight" xml:space="preserve">
+    <value>浅色</value>
+  </data>
+  <data name="ThemeCardSystem" xml:space="preserve">
+    <value>跟随系统</value>
+  </data>
+  <data name="ThemeSectionDescription" xml:space="preserve">
+    <value>选“跟随系统”时按当前 Windows 应用主题决定，不会随系统后续切换而实时跟随。</value>
+  </data>
+  <data name="ThemeSectionTitle" xml:space="preserve">
+    <value>窗口主题</value>
+  </data>
+  <data name="TrayFirstRunSingleClickHint" xml:space="preserve">
+    <value>托盘图标：单击打开快速面板，双击打开设置窗口。</value>
+  </data>
+  <data name="ProxyEmptyAddressValue" xml:space="preserve">
+    <value>（未设置）</value>
+  </data>
+  <data name="ProxyModeManualValue" xml:space="preserve">
+    <value>手动 HTTP</value>
+  </data>
+  <data name="AppInitialFallback" xml:space="preserve">
+    <value>•</value>
+  </data>
+  <data name="ProxyModeUnknownValue" xml:space="preserve">
+    <value>未知</value>
+  </data>
+  <data name="OverviewBypassLabel" xml:space="preserve">
+    <value>直连例外</value>
+  </data>
+  <data name="StartupDelayHint" xml:space="preserve">
+    <value>允许 0 到 300 秒。超出范围的值不会被保存。</value>
+  </data>
+  <data name="StartupDelayInvalid" xml:space="preserve">
+    <value>启动延迟需为 0 到 300 之间的整数。</value>
+  </data>
+  <data name="ToggleRetryUnknownAction" xml:space="preserve">
+    <value>重试读取</value>
+  </data>
+  <data name="NavUnsavedBody" xml:space="preserve">
+    <value>当前页有未保存的更改。切换页面前请先决定如何处理。</value>
+  </data>
+  <data name="NavUnsavedDiscard" xml:space="preserve">
+    <value>放弃更改</value>
+  </data>
+  <data name="NavUnsavedSave" xml:space="preserve">
+    <value>保存</value>
+  </data>
+  <data name="NavUnsavedTitle" xml:space="preserve">
+    <value>有未保存的更改</value>
+  </data>
+  <data name="ApplicationsDropIgnored" xml:space="preserve">
+    <value>部分文件不是可执行程序，已跳过；仅支持直接启动的 .exe 文件。</value>
+  </data>
+  <data name="ApplicationsDropDuplicate" xml:space="preserve">
+    <value>该程序已在列表中，未重复添加。</value>
+  </data>
+  <data name="ApplicationsDropHint" xml:space="preserve">
+    <value>也可以直接把 .exe 文件拖到这里，自动完成配置。</value>
+  </data>
+  <data name="ApplicationsEmptyTitle" xml:space="preserve">
+    <value>还没有配置任何软件</value>
+  </data>
+</root>

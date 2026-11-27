@@ -1,0 +1,63 @@
+<ui:FluentWindow x:Class="QuickProxy.App.Views.ConfirmWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+        Width="520"
+        SizeToContent="Height"
+        ResizeMode="NoResize"
+        WindowStartupLocation="CenterOwner"
+        ShowInTaskbar="False"
+        ExtendsContentIntoTitleBar="True"
+        WindowBackdropType="Mica"
+        WindowCornerPreference="Round"
+        Background="{DynamicResource QuickProxy.WindowBrush}"
+        Foreground="{DynamicResource QuickProxy.TextBrush}"
+        FontFamily="{DynamicResource QuickProxy.UiFont}">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <ui:TitleBar x:Name="TitleBar"
+                     Grid.Row="0"
+                     ShowMaximize="False"
+                     ShowMinimize="False" />
+
+        <StackPanel Grid.Row="1" Margin="28,8,28,0">
+            <TextBlock x:Name="HeadingText"
+                       Style="{StaticResource Qp.SectionTitle}"
+                       FontSize="18"
+                       TextWrapping="Wrap" />
+            <TextBlock x:Name="BodyText"
+                       Style="{StaticResource Qp.Secondary}"
+                       Margin="0,10,0,0" />
+        </StackPanel>
+
+        <Grid Grid.Row="2" Margin="28,24,28,24">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+
+            <Button x:Name="CancelButton"
+                    Grid.Column="0"
+                    Style="{StaticResource Qp.SubtleButton}"
+                    Click="CancelButton_Click"
+                    HorizontalAlignment="Left" />
+            <Button x:Name="SecondaryButton"
+                    Grid.Column="2"
+                    Style="{StaticResource Qp.SecondaryButton}"
+                    Click="SecondaryButton_Click"
+                    Margin="0,0,8,0" />
+            <Button x:Name="PrimaryButton"
+                    Grid.Column="3"
+                    Style="{StaticResource Qp.PrimaryButton}"
+                    Click="PrimaryButton_Click"
+                    MinWidth="96" />
+        </Grid>
+    </Grid>
+</ui:FluentWindow>

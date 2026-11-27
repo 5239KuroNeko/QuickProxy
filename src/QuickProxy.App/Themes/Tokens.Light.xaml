@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!--
+    QuickProxy design tokens - light theme.
+
+    Every page and control in the redesigned shell resolves colour, radius,
+    spacing and typography through these keys with DynamicResource, so a theme
+    swap only replaces this dictionary. Key names are shared 1:1 with
+    Tokens.Dark.xaml; nothing here may reference a WPF-UI internal key, because
+    the WPF UI regression tests host these windows in a resource-only
+    Application that only merges the QuickProxy dictionaries.
+-->
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=System.Runtime">
+
+    <!--  Surface ramp: window -> page -> card -> raised  -->
+    <Color x:Key="QuickProxy.WindowColor">#EDF1F1</Color>
+    <Color x:Key="QuickProxy.SurfaceColor">#FFFFFF</Color>
+    <Color x:Key="QuickProxy.SurfaceSoftColor">#F7F9F9</Color>
+    <Color x:Key="QuickProxy.SidebarColor">#F2F6F5</Color>
+    <Color x:Key="QuickProxy.TextColor">#182020</Color>
+    <Color x:Key="QuickProxy.TextSecondaryColor">#465252</Color>
+    <Color x:Key="QuickProxy.TextTertiaryColor">#718080</Color>
+    <Color x:Key="QuickProxy.DividerColor">#DCE3E2</Color>
+    <Color x:Key="QuickProxy.AccentColor">#0F766E</Color>
+    <Color x:Key="QuickProxy.AccentHoverColor">#115E59</Color>
+    <Color x:Key="QuickProxy.AccentSoftColor">#E5F4F1</Color>
+    <Color x:Key="QuickProxy.SuccessColor">#157347</Color>
+    <Color x:Key="QuickProxy.WarningColor">#A45B06</Color>
+    <Color x:Key="QuickProxy.DangerColor">#B42318</Color>
+
+    <SolidColorBrush x:Key="QuickProxy.WindowBrush" Color="{StaticResource QuickProxy.WindowColor}" />
+    <SolidColorBrush x:Key="QuickProxy.SurfaceBrush" Color="{StaticResource QuickProxy.SurfaceColor}" />
+    <SolidColorBrush x:Key="QuickProxy.SurfaceSoftBrush" Color="{StaticResource QuickProxy.SurfaceSoftColor}" />
+    <SolidColorBrush x:Key="QuickProxy.SidebarBrush" Color="{StaticResource QuickProxy.SidebarColor}" />
+    <SolidColorBrush x:Key="QuickProxy.TextBrush" Color="{StaticResource QuickProxy.TextColor}" />
+    <SolidColorBrush x:Key="QuickProxy.TextSecondaryBrush" Color="{StaticResource QuickProxy.TextSecondaryColor}" />
+    <SolidColorBrush x:Key="QuickProxy.TextTertiaryBrush" Color="{StaticResource QuickProxy.TextTertiaryColor}" />
+    <SolidColorBrush x:Key="QuickProxy.DividerBrush" Color="{StaticResource QuickProxy.DividerColor}" />
+    <SolidColorBrush x:Key="QuickProxy.AccentBrush" Color="{StaticResource QuickProxy.AccentColor}" />
+    <SolidColorBrush x:Key="QuickProxy.AccentHoverBrush" Color="{StaticResource QuickProxy.AccentHoverColor}" />
+    <SolidColorBrush x:Key="QuickProxy.AccentSoftBrush" Color="{StaticResource QuickProxy.AccentSoftColor}" />
+    <SolidColorBrush x:Key="QuickProxy.SuccessBrush" Color="{StaticResource QuickProxy.SuccessColor}" />
+    <SolidColorBrush x:Key="QuickProxy.WarningBrush" Color="{StaticResource QuickProxy.WarningColor}" />
+    <SolidColorBrush x:Key="QuickProxy.DangerBrush" Color="{StaticResource QuickProxy.DangerColor}" />
+
+    <!--  Tinted information surfaces  -->
+    <SolidColorBrush x:Key="QuickProxy.SuccessSoftBrush" Color="#E8F5EE" />
+    <SolidColorBrush x:Key="QuickProxy.WarningSoftBrush" Color="#FFF3DF" />
+    <SolidColorBrush x:Key="QuickProxy.DangerSoftBrush" Color="#FDE7E9" />
+
+    <!--
+        The status card is the one high-salience surface. It carries its own
+        foreground/background pair per proxy state so the same template can be
+        reused for enabled, disabled and unknown without recolouring text.
+    -->
+    <LinearGradientBrush x:Key="QuickProxy.StatusEnabledBrush" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Offset="0" Color="#12867C" />
+        <GradientStop Offset="1" Color="#0B6159" />
+    </LinearGradientBrush>
+    <SolidColorBrush x:Key="QuickProxy.StatusEnabledForegroundBrush" Color="#FFFFFF" />
+    <SolidColorBrush x:Key="QuickProxy.StatusEnabledMutedBrush" Color="#C8E8E4" />
+    <LinearGradientBrush x:Key="QuickProxy.StatusDisabledBrush" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Offset="0" Color="#5C6B6A" />
+        <GradientStop Offset="1" Color="#45514F" />
+    </LinearGradientBrush>
+    <SolidColorBrush x:Key="QuickProxy.StatusDisabledForegroundBrush" Color="#FFFFFF" />
+    <SolidColorBrush x:Key="QuickProxy.StatusDisabledMutedBrush" Color="#D2DAD9" />
+    <LinearGradientBrush x:Key="QuickProxy.StatusUnknownBrush" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Offset="0" Color="#B8760E" />
+        <GradientStop Offset="1" Color="#95590A" />
+    </LinearGradientBrush>
+    <SolidColorBrush x:Key="QuickProxy.StatusUnknownForegroundBrush" Color="#FFFFFF" />
+    <SolidColorBrush x:Key="QuickProxy.StatusUnknownMutedBrush" Color="#FBE6C6" />
+
+    <!--  Availability swatches used by status dots and list rows  -->
+    <SolidColorBrush x:Key="QuickProxy.StateEnabledDotBrush" Color="#3DD68C" />
+    <SolidColorBrush x:Key="QuickProxy.StateDisabledDotBrush" Color="#93A09F" />
+    <SolidColorBrush x:Key="QuickProxy.StateUnknownDotBrush" Color="#F0B655" />
+
+    <!--  Radius: inputs/buttons 8-9, cards 14-16, floating panels 16-18  -->
+    <CornerRadius x:Key="QuickProxy.ControlCornerRadius">8</CornerRadius>
+    <CornerRadius x:Key="QuickProxy.CardCornerRadius">14</CornerRadius>
+    <CornerRadius x:Key="QuickProxy.PanelCornerRadius">16</CornerRadius>
+    <CornerRadius x:Key="QuickProxy.PillCornerRadius">6</CornerRadius>
+
+    <!--  Spacing scale 4 / 8 / 12 / 16 / 24 / 32  -->
+    <Thickness x:Key="QuickProxy.CardPadding">20</Thickness>
+    <Thickness x:Key="QuickProxy.PagePadding">32,20,32,24</Thickness>
+    <Thickness x:Key="QuickProxy.RowPadding">16,12</Thickness>
+    <Thickness x:Key="QuickProxy.PanelPadding">20</Thickness>
+
+    <!--  Typography  -->
+    <FontFamily x:Key="QuickProxy.UiFont">Segoe UI Variable Text, Microsoft YaHei UI, Segoe UI</FontFamily>
+    <FontFamily x:Key="QuickProxy.MonoFont">Cascadia Mono, Consolas, Courier New</FontFamily>
+    <sys:Double x:Key="QuickProxy.PageTitleFontSize">28</sys:Double>
+    <sys:Double x:Key="QuickProxy.SectionTitleFontSize">16</sys:Double>
+    <sys:Double x:Key="QuickProxy.BodyFontSize">13</sys:Double>
+    <sys:Double x:Key="QuickProxy.CaptionFontSize">11</sys:Double>
+
+    <!--  Elevation: a single soft card shadow, never a hard border+shadow pair  -->
+    <DropShadowEffect x:Key="QuickProxy.CardShadow"
+                      BlurRadius="26"
+                      ShadowDepth="0"
+                      Opacity="0.07"
+                      Color="#213433" />
+
+</ResourceDictionary>
