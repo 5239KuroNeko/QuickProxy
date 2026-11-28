@@ -226,8 +226,6 @@ public partial class QuickPanelWindow : FluentWindow
         PanelDismissed?.Invoke(this, EventArgs.Empty);
     }
 
-    private void CloseButton_Click(object sender, RoutedEventArgs e) => Dismiss();
-
     private void HeaderArea_MouseLeftButtonDown(object sender, System.Windows.Input.MouseButtonEventArgs e)
     {
         // Drag by the header, like a real flyout. A failed drag is harmless.

@@ -2,6 +2,7 @@ using System.Collections.ObjectModel;
 using System.ComponentModel;
 using System.Globalization;
 using System.IO;
+using System.Net.Sockets;
 using System.Runtime.CompilerServices;
 using System.Windows;
 using QuickProxy.App.Models;
@@ -41,6 +42,8 @@ public sealed class SettingsViewModel : INotifyPropertyChanged
     private readonly ISettingsShell? _shell;
     private readonly IFileSystem? _fileSystem;
     private readonly IApplicationIconProvider? _iconProvider;
+    private readonly IProxyReachabilityProbe _reachabilityProbe;
+    private readonly IShortcutResolver _shortcutResolver;
 
     private string _proxyAddress;
     private string? _language;
@@ -55,6 +58,9 @@ public sealed class SettingsViewModel : INotifyPropertyChanged
     private ProxySnapshot? _systemSnapshot;
     private string _newBypassAddress = string.Empty;
     private bool _suppressDirty;
+    private string _proxyProbeMessage = string.Empty;
+    private bool _isProxyProbing;
+    private bool _isProxyProbeSuccess;
 
     public SettingsViewModel(
         AppConfig config,
@@ -65,7 +71,9 @@ public sealed class SettingsViewModel : INotifyPropertyChanged
         IAutoStartService? autoStartService = null,
         ISettingsShell? shell = null,
         IFileSystem? fileSystem = null,
-        IApplicationIconProvider? iconProvider = null)
+        IApplicationIconProvider? iconProvider = null,
+        IProxyReachabilityProbe? reachabilityProbe = null,
+        IShortcutResolver? shortcutResolver = null)
     {
         ArgumentNullException.ThrowIfNull(config);
         ArgumentNullException.ThrowIfNull(store);
@@ -83,6 +91,8 @@ public sealed class SettingsViewModel : INotifyPropertyChanged
         // Icons are decorative, so a missing provider only costs the row its
         // picture; every row still falls back to its monogram.
         _iconProvider = iconProvider ?? new ExecutableIconProvider();
+        _reachabilityProbe = reachabilityProbe ?? new TcpProxyReachabilityProbe();
+        _shortcutResolver = shortcutResolver ?? new WindowsShortcutResolver();
         _proxyAddress = config.ProxyAddress;
         _language = config.Language;
         _theme = config.Theme;
@@ -122,8 +132,108 @@ public sealed class SettingsViewModel : INotifyPropertyChanged
                 OnPropertyChanged(nameof(ProxyAddressValidationMessage));
                 OnPropertyChanged(nameof(HasProxyAddressError));
                 OnPropertyChanged(nameof(IsDirty));
+                // A previous probe result belongs to the old address.
+                ClearProxyProbeResult();
             }
         }
+    }
+
+    /// <summary>Caption from the last TCP reachability probe, or empty.</summary>
+    public string ProxyProbeMessage => _proxyProbeMessage;
+
+    /// <summary>True while a TCP probe is in flight.</summary>
+    public bool IsProxyProbing => _isProxyProbing;
+
+    /// <summary>True when the last finished probe reported a successful connect.</summary>
+    public bool IsProxyProbeSuccess => _isProxyProbeSuccess;
+
+    /// <summary>True when the last finished probe reported failure or invalid input.</summary>
+    public bool HasProxyProbeResult => _proxyProbeMessage.Length > 0;
+
+    /// <summary>
+    /// TCP-connects the current address. Format errors short-circuit without
+    /// touching the network.
+    /// </summary>
+    public async Task ProbeProxyAsync(CancellationToken cancellationToken = default)
+    {
+        if (_isProxyProbing)
+        {
+            return;
+        }
+
+        if (!IsProxyAddressValid)
+        {
+            SetProxyProbeResult(Resources.ProxyProbeNeedValidAddress, success: false);
+            return;
+        }
+
+        ProxyEndpoint endpoint;
+        try
+        {
+            endpoint = ProxyEndpoint.Parse(_proxyAddress);
+        }
+        catch (FormatException)
+        {
+            SetProxyProbeResult(Resources.ProxyProbeNeedValidAddress, success: false);
+            return;
+        }
+
+        _isProxyProbing = true;
+        _proxyProbeMessage = Resources.ProxyProbeChecking;
+        _isProxyProbeSuccess = false;
+        OnPropertyChanged(nameof(IsProxyProbing));
+        OnPropertyChanged(nameof(ProxyProbeMessage));
+        OnPropertyChanged(nameof(IsProxyProbeSuccess));
+        OnPropertyChanged(nameof(HasProxyProbeResult));
+
+        try
+        {
+            var reachable = await _reachabilityProbe
+                .CanConnectAsync(endpoint, cancellationToken)
+                .ConfigureAwait(true);
+            SetProxyProbeResult(
+                reachable ? Resources.ProxyProbeReachable : Resources.ProxyProbeUnreachable,
+                success: reachable);
+        }
+        catch (OperationCanceledException)
+        {
+            ClearProxyProbeResult();
+            throw;
+        }
+        catch (Exception exception) when (exception is IOException or UnauthorizedAccessException or SocketException)
+        {
+            SetProxyProbeResult(Resources.ProxyProbeUnreachable, success: false);
+        }
+        finally
+        {
+            _isProxyProbing = false;
+            OnPropertyChanged(nameof(IsProxyProbing));
+        }
+    }
+
+    private void ClearProxyProbeResult()
+    {
+        if (_proxyProbeMessage.Length == 0 && !_isProxyProbeSuccess && !_isProxyProbing)
+        {
+            return;
+        }
+
+        _proxyProbeMessage = string.Empty;
+        _isProxyProbeSuccess = false;
+        _isProxyProbing = false;
+        OnPropertyChanged(nameof(ProxyProbeMessage));
+        OnPropertyChanged(nameof(IsProxyProbeSuccess));
+        OnPropertyChanged(nameof(HasProxyProbeResult));
+        OnPropertyChanged(nameof(IsProxyProbing));
+    }
+
+    private void SetProxyProbeResult(string message, bool success)
+    {
+        _proxyProbeMessage = message;
+        _isProxyProbeSuccess = success;
+        OnPropertyChanged(nameof(ProxyProbeMessage));
+        OnPropertyChanged(nameof(IsProxyProbeSuccess));
+        OnPropertyChanged(nameof(HasProxyProbeResult));
     }
 
     /// <summary>
@@ -581,13 +691,14 @@ public sealed class SettingsViewModel : INotifyPropertyChanged
 
         foreach (var path in paths)
         {
-            if (string.IsNullOrWhiteSpace(path) || !IsExecutablePath(path))
+            if (string.IsNullOrWhiteSpace(path) ||
+                !_shortcutResolver.TryResolve(path, out var resolved))
             {
                 ignored++;
                 continue;
             }
 
-            var normalized = path.Trim();
+            var normalized = resolved.ExecutablePath.Trim();
             if (!existing.Add(normalized))
             {
                 duplicates++;
@@ -596,9 +707,10 @@ public sealed class SettingsViewModel : INotifyPropertyChanged
 
             var editor = new AppEntryEditor(Guid.NewGuid(), _fileSystem, _iconProvider)
             {
-                Name = Path.GetFileNameWithoutExtension(normalized),
+                Name = resolved.DisplayName,
                 ExecutablePath = normalized,
-                WorkingDirectory = Path.GetDirectoryName(normalized),
+                WorkingDirectory = resolved.WorkingDirectory ?? Path.GetDirectoryName(normalized),
+                Arguments = resolved.Arguments,
             };
             editor.PropertyChanged += OnApplicationEdited;
             Applications.Add(editor);
@@ -621,11 +733,6 @@ public sealed class SettingsViewModel : INotifyPropertyChanged
 
         return added;
     }
-
-    /// <summary>True when the path names a file the launcher can start directly.</summary>
-    private static bool IsExecutablePath(string path) =>
-        path.Trim().EndsWith(".exe", StringComparison.OrdinalIgnoreCase) &&
-        !string.IsNullOrWhiteSpace(Path.GetDirectoryName(path));
 
     public bool DeleteSelected()
     {
@@ -854,11 +961,36 @@ public sealed class SettingsViewModel : INotifyPropertyChanged
             var picked = _filePicker.PickExecutable(
                 string.IsNullOrWhiteSpace(selected.ExecutablePath) ? null : selected.ExecutablePath,
                 owner);
-            if (!string.IsNullOrWhiteSpace(picked))
+            if (string.IsNullOrWhiteSpace(picked))
             {
-                selected.ExecutablePath = picked;
-                selected.ClearVerification();
+                return;
             }
+
+            if (!_shortcutResolver.TryResolve(picked, out var resolved))
+            {
+                ErrorMessage = Resources.ApplicationsDropIgnored;
+                return;
+            }
+
+            selected.ExecutablePath = resolved.ExecutablePath;
+            if (string.IsNullOrWhiteSpace(selected.Name) ||
+                string.Equals(selected.Name, Resources.UnnamedApplication, StringComparison.Ordinal))
+            {
+                selected.Name = resolved.DisplayName;
+            }
+
+            if (string.IsNullOrWhiteSpace(selected.WorkingDirectory))
+            {
+                selected.WorkingDirectory = resolved.WorkingDirectory;
+            }
+
+            if (string.IsNullOrWhiteSpace(selected.Arguments) &&
+                !string.IsNullOrWhiteSpace(resolved.Arguments))
+            {
+                selected.Arguments = resolved.Arguments;
+            }
+
+            selected.ClearVerification();
         }
         catch (Exception exception)
         {

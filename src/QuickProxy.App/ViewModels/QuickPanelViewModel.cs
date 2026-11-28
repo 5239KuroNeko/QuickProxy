@@ -1,5 +1,6 @@
 using System.Collections.ObjectModel;
 using System.ComponentModel;
+using System.IO;
 using System.Runtime.CompilerServices;
 using QuickProxy.App.Models;
 using QuickProxy.App.Properties;
@@ -28,16 +29,20 @@ public sealed class QuickPanelViewModel : INotifyPropertyChanged
     private readonly ISettingsShell? _shell;
     private readonly List<QuickPanelApplication> _applications = [];
 
-    public QuickPanelViewModel(TrayMenuViewModel menu, ISettingsShell? shell = null)
+    public QuickPanelViewModel(
+        TrayMenuViewModel menu,
+        ISettingsShell? shell = null,
+        IApplicationIconProvider? iconProvider = null)
     {
         ArgumentNullException.ThrowIfNull(menu);
 
         _menu = menu;
         _shell = shell;
+        iconProvider ??= new ExecutableIconProvider();
 
         foreach (var application in menu.Applications.Take(MaxQuickApplications))
         {
-            _applications.Add(new QuickPanelApplication(application));
+            _applications.Add(new QuickPanelApplication(application, iconProvider));
         }
     }
 
@@ -140,12 +145,13 @@ public sealed class QuickPanelViewModel : INotifyPropertyChanged
 /// </summary>
 public sealed class QuickPanelApplication
 {
-    public QuickPanelApplication(AppEntry entry)
+    public QuickPanelApplication(AppEntry entry, IApplicationIconProvider? iconProvider = null)
     {
         ArgumentNullException.ThrowIfNull(entry);
 
         Entry = entry;
         Initial = QuickPanelViewModel.FirstTextElement(entry.Name);
+        Icon = TryGetIcon(entry.ExecutablePath, iconProvider);
     }
 
     public AppEntry Entry { get; }
@@ -154,4 +160,31 @@ public sealed class QuickPanelApplication
 
     /// <summary>Single glyph used by the row's avatar tile.</summary>
     public string Initial { get; }
+
+    /// <summary>Program icon when extraction succeeds; otherwise null.</summary>
+    public object? Icon { get; }
+
+    public bool HasIcon => Icon is not null;
+
+    private static object? TryGetIcon(string executablePath, IApplicationIconProvider? iconProvider)
+    {
+        if (iconProvider is null || string.IsNullOrWhiteSpace(executablePath))
+        {
+            return null;
+        }
+
+        try
+        {
+            return iconProvider.GetIcon(executablePath);
+        }
+        catch (Exception exception) when (exception is
+            IOException or
+            UnauthorizedAccessException or
+            ArgumentException or
+            NotSupportedException or
+            System.Runtime.InteropServices.ExternalException)
+        {
+            return null;
+        }
+    }
 }

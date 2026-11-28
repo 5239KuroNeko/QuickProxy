@@ -122,7 +122,7 @@
     <value>例如：Visual Studio Code</value>
   </data>
   <data name="ExecutableLabel" xml:space="preserve">
-    <value>可执行文件 (.exe)</value>
+    <value>可执行文件 / 快捷方式</value>
   </data>
   <data name="ExecutablePlaceholder" xml:space="preserve">
     <value>C:\Apps\your-app.exe</value>
@@ -254,7 +254,7 @@
     <value>{0}的可执行文件路径无效：{1}</value>
   </data>
   <data name="ExecutableMustBeExe" xml:space="preserve">
-    <value>{0}必须是 .exe 程序（首版不支持脚本、快捷方式或协议链接）。</value>
+    <value>{0}必须是 .exe 程序（快捷方式会在添加时解析为目标 .exe；不支持脚本或协议链接）。</value>
   </data>
   <data name="ProxyStateEnabled" xml:space="preserve">
     <value>系统代理已启用</value>
@@ -362,7 +362,7 @@
     <value>选择要启动的可执行文件</value>
   </data>
   <data name="DialogExecutableFilter" xml:space="preserve">
-    <value>可执行文件 (*.exe)|*.exe</value>
+    <value>程序与快捷方式 (*.exe;*.lnk)|*.exe;*.lnk|可执行文件 (*.exe)|*.exe|快捷方式 (*.lnk)|*.lnk</value>
   </data>
   <data name="DialogSelectFolderTitle" xml:space="preserve">
     <value>选择工作目录</value>
@@ -467,7 +467,7 @@
     <value>设置开机自启动失败：{0}</value>
   </data>
   <data name="ApplicationsAddAnotherHint" xml:space="preserve">
-    <value>仅支持可直接启动的 .exe 文件</value>
+    <value>支持 .exe，以及指向 .exe 的 .lnk 快捷方式</value>
   </data>
   <data name="ApplicationsAddAnotherTitle" xml:space="preserve">
     <value>添加另一个程序</value>
@@ -488,7 +488,7 @@
     <value>还没有配置软件。点击“添加软件”开始。</value>
   </data>
   <data name="ApplicationsExecutableHint" xml:space="preserve">
-    <value>启动器会直接执行该文件，不经过命令解释器。</value>
+    <value>可选择 .exe，或指向 .exe 的 .lnk；保存时始终记录解析后的程序路径。</value>
   </data>
   <data name="ApplicationsInjectProxyServerDescription" xml:space="preserve">
     <value>勾选后启动时按当前代理地址追加 Chromium 参数（如 --proxy-server=host:port），不改写上方启动参数。</value>
@@ -868,6 +868,21 @@
   <data name="ProxyAddressValidFormat" xml:space="preserve">
     <value>格式有效</value>
   </data>
+  <data name="ProxyProbeButton" xml:space="preserve">
+    <value>检测可用性</value>
+  </data>
+  <data name="ProxyProbeChecking" xml:space="preserve">
+    <value>正在检测…</value>
+  </data>
+  <data name="ProxyProbeReachable" xml:space="preserve">
+    <value>代理端口可连接</value>
+  </data>
+  <data name="ProxyProbeUnreachable" xml:space="preserve">
+    <value>无法连接代理端口</value>
+  </data>
+  <data name="ProxyProbeNeedValidAddress" xml:space="preserve">
+    <value>请先输入有效的代理地址</value>
+  </data>
   <data name="ProxyConnectionSectionDescription" xml:space="preserve">
     <value>保存后会用于复制命令与启动软件，不会在这里自动切换系统代理。</value>
   </data>
@@ -1070,13 +1085,13 @@
     <value>有未保存的更改</value>
   </data>
   <data name="ApplicationsDropIgnored" xml:space="preserve">
-    <value>部分文件不是可执行程序，已跳过；仅支持直接启动的 .exe 文件。</value>
+    <value>部分项目已跳过；仅支持 .exe，或指向 .exe 的 .lnk 快捷方式。</value>
   </data>
   <data name="ApplicationsDropDuplicate" xml:space="preserve">
     <value>该程序已在列表中，未重复添加。</value>
   </data>
   <data name="ApplicationsDropHint" xml:space="preserve">
-    <value>也可以直接把 .exe 文件拖到这里，自动完成配置。</value>
+    <value>也可以把 .exe 或指向程序的 .lnk 快捷方式拖到这里，自动完成配置。</value>
   </data>
   <data name="ApplicationsEmptyTitle" xml:space="preserve">
     <value>还没有配置任何软件</value>

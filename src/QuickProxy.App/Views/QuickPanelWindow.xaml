@@ -31,7 +31,7 @@
             <RowDefinition Height="Auto" />
         </Grid.RowDefinitions>
 
-        <!--  Header: identity plus a close affordance, draggable like a title bar.  -->
+        <!--  Header: identity, draggable like a title bar. Dismiss via outside click / Esc.  -->
         <Grid Grid.Row="0"
               x:Name="HeaderArea"
               Margin="18,16,14,12"
@@ -53,19 +53,6 @@
                 </StackPanel>
             </StackPanel>
 
-            <Button x:Name="CloseButton"
-                    Content="&#x2715;"
-                    Style="{StaticResource Qp.SubtleButton}"
-                    HorizontalAlignment="Right"
-                    VerticalAlignment="Top"
-                    Width="26"
-                    Height="26"
-                    MinHeight="26"
-                    Padding="0"
-                    FontSize="10"
-                    ToolTip="{x:Static p:Resources.PromptCancelButton}"
-                    AutomationProperties.Name="{x:Static p:Resources.PromptCancelButton}"
-                    Click="CloseButton_Click" />
         </Grid>
 
         <!--  Body  -->
@@ -179,12 +166,44 @@
                                         CornerRadius="8"
                                         Background="{DynamicResource QuickProxy.AccentSoftBrush}"
                                         VerticalAlignment="Center">
-                                    <TextBlock Text="{Binding Initial}"
-                                               FontSize="12"
-                                               FontWeight="Bold"
-                                               Foreground="{DynamicResource QuickProxy.AccentBrush}"
+                                    <Grid>
+                                        <Image Source="{Binding Icon}"
+                                               Width="18"
+                                               Height="18"
+                                               Stretch="Uniform"
+                                               RenderOptions.BitmapScalingMode="HighQuality"
+                                               SnapsToDevicePixels="True"
                                                HorizontalAlignment="Center"
-                                               VerticalAlignment="Center" />
+                                               VerticalAlignment="Center">
+                                            <Image.Style>
+                                                <Style TargetType="Image">
+                                                    <Setter Property="Visibility" Value="Collapsed" />
+                                                    <Style.Triggers>
+                                                        <DataTrigger Binding="{Binding HasIcon}" Value="True">
+                                                            <Setter Property="Visibility" Value="Visible" />
+                                                        </DataTrigger>
+                                                    </Style.Triggers>
+                                                </Style>
+                                            </Image.Style>
+                                        </Image>
+                                        <TextBlock Text="{Binding Initial}"
+                                                   FontSize="12"
+                                                   FontWeight="Bold"
+                                                   Foreground="{DynamicResource QuickProxy.AccentBrush}"
+                                                   HorizontalAlignment="Center"
+                                                   VerticalAlignment="Center">
+                                            <TextBlock.Style>
+                                                <Style TargetType="TextBlock">
+                                                    <Setter Property="Visibility" Value="Visible" />
+                                                    <Style.Triggers>
+                                                        <DataTrigger Binding="{Binding HasIcon}" Value="True">
+                                                            <Setter Property="Visibility" Value="Collapsed" />
+                                                        </DataTrigger>
+                                                    </Style.Triggers>
+                                                </Style>
+                                            </TextBlock.Style>
+                                        </TextBlock>
+                                    </Grid>
                                 </Border>
                                 <StackPanel Grid.Column="1" Margin="10,0,10,0" VerticalAlignment="Center">
                                     <TextBlock Text="{Binding DisplayName}"

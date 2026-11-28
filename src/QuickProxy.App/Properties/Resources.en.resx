@@ -122,7 +122,7 @@
     <value>e.g. Visual Studio Code</value>
   </data>
   <data name="ExecutableLabel" xml:space="preserve">
-    <value>Executable (.exe)</value>
+    <value>Executable / shortcut</value>
   </data>
   <data name="ExecutablePlaceholder" xml:space="preserve">
     <value>C:\Apps\your-app.exe</value>
@@ -254,7 +254,7 @@
     <value>The executable path for {0} is invalid: {1}</value>
   </data>
   <data name="ExecutableMustBeExe" xml:space="preserve">
-    <value>{0} must be an .exe program (scripts, shortcuts and protocol links are not supported yet).</value>
+    <value>{0} must be an .exe program (shortcuts are resolved to their target .exe when added; scripts and protocol links are not supported).</value>
   </data>
   <data name="ProxyStateEnabled" xml:space="preserve">
     <value>System proxy is enabled</value>
@@ -362,7 +362,7 @@
     <value>Select the executable to launch</value>
   </data>
   <data name="DialogExecutableFilter" xml:space="preserve">
-    <value>Executable (*.exe)|*.exe</value>
+    <value>Programs and shortcuts (*.exe;*.lnk)|*.exe;*.lnk|Executables (*.exe)|*.exe|Shortcuts (*.lnk)|*.lnk</value>
   </data>
   <data name="DialogSelectFolderTitle" xml:space="preserve">
     <value>Select a working directory</value>
@@ -467,7 +467,7 @@
     <value>Failed to set auto-start: {0}</value>
   </data>
   <data name="ApplicationsAddAnotherHint" xml:space="preserve">
-    <value>Only direct .exe files are supported</value>
+    <value>Supports .exe files and .lnk shortcuts that point to an .exe</value>
   </data>
   <data name="ApplicationsAddAnotherTitle" xml:space="preserve">
     <value>Add another program</value>
@@ -488,7 +488,7 @@
     <value>No applications configured yet. Choose Add application to begin.</value>
   </data>
   <data name="ApplicationsExecutableHint" xml:space="preserve">
-    <value>The launcher executes this file directly, without a command interpreter.</value>
+    <value>Pick an .exe or a .lnk that points to one; the saved path is always the resolved program.</value>
   </data>
   <data name="ApplicationsInjectProxyServerDescription" xml:space="preserve">
     <value>When checked, launch appends a Chromium-style flag from the current proxy (for example --proxy-server=host:port) without rewriting Arguments above.</value>
@@ -868,6 +868,21 @@
   <data name="ProxyAddressValidFormat" xml:space="preserve">
     <value>Valid format</value>
   </data>
+  <data name="ProxyProbeButton" xml:space="preserve">
+    <value>Test availability</value>
+  </data>
+  <data name="ProxyProbeChecking" xml:space="preserve">
+    <value>Checking…</value>
+  </data>
+  <data name="ProxyProbeReachable" xml:space="preserve">
+    <value>Proxy port is reachable</value>
+  </data>
+  <data name="ProxyProbeUnreachable" xml:space="preserve">
+    <value>Cannot reach proxy port</value>
+  </data>
+  <data name="ProxyProbeNeedValidAddress" xml:space="preserve">
+    <value>Enter a valid proxy address first</value>
+  </data>
   <data name="ProxyConnectionSectionDescription" xml:space="preserve">
     <value>Saved values are used for copied commands and launched applications; the system proxy is never switched from here.</value>
   </data>
@@ -1070,13 +1085,13 @@
     <value>Unsaved changes</value>
   </data>
   <data name="ApplicationsDropIgnored" xml:space="preserve">
-    <value>Some items were skipped: only .exe files that launch directly can be added.</value>
+    <value>Some items were skipped; only .exe files or .lnk shortcuts that point to an .exe can be added.</value>
   </data>
   <data name="ApplicationsDropDuplicate" xml:space="preserve">
     <value>That program is already in the list, so it was not added again.</value>
   </data>
   <data name="ApplicationsDropHint" xml:space="preserve">
-    <value>You can also drag .exe files here to configure them automatically.</value>
+    <value>You can also drag .exe files or .lnk shortcuts that point to a program here to configure them automatically.</value>
   </data>
   <data name="ApplicationsEmptyTitle" xml:space="preserve">
     <value>No programs configured yet</value>

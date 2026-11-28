@@ -479,12 +479,44 @@
                                                                     CornerRadius="9"
                                                                     Background="{DynamicResource QuickProxy.AccentSoftBrush}"
                                                                     VerticalAlignment="Center">
-                                                                <TextBlock Text="{Binding Initial}"
-                                                                           FontSize="14"
-                                                                           FontWeight="Bold"
-                                                                           Foreground="{DynamicResource QuickProxy.AccentBrush}"
+                                                                <Grid>
+                                                                    <Image Source="{Binding Icon}"
+                                                                           Width="22"
+                                                                           Height="22"
+                                                                           Stretch="Uniform"
+                                                                           RenderOptions.BitmapScalingMode="HighQuality"
+                                                                           SnapsToDevicePixels="True"
                                                                            HorizontalAlignment="Center"
-                                                                           VerticalAlignment="Center" />
+                                                                           VerticalAlignment="Center">
+                                                                        <Image.Style>
+                                                                            <Style TargetType="Image">
+                                                                                <Setter Property="Visibility" Value="Collapsed" />
+                                                                                <Style.Triggers>
+                                                                                    <DataTrigger Binding="{Binding HasIcon}" Value="True">
+                                                                                        <Setter Property="Visibility" Value="Visible" />
+                                                                                    </DataTrigger>
+                                                                                </Style.Triggers>
+                                                                            </Style>
+                                                                        </Image.Style>
+                                                                    </Image>
+                                                                    <TextBlock Text="{Binding Initial}"
+                                                                               FontSize="14"
+                                                                               FontWeight="Bold"
+                                                                               Foreground="{DynamicResource QuickProxy.AccentBrush}"
+                                                                               HorizontalAlignment="Center"
+                                                                               VerticalAlignment="Center">
+                                                                        <TextBlock.Style>
+                                                                            <Style TargetType="TextBlock">
+                                                                                <Setter Property="Visibility" Value="Visible" />
+                                                                                <Style.Triggers>
+                                                                                    <DataTrigger Binding="{Binding HasIcon}" Value="True">
+                                                                                        <Setter Property="Visibility" Value="Collapsed" />
+                                                                                    </DataTrigger>
+                                                                                </Style.Triggers>
+                                                                            </Style>
+                                                                        </TextBlock.Style>
+                                                                    </TextBlock>
+                                                                </Grid>
                                                             </Border>
                                                             <StackPanel Grid.Column="1" Margin="12,0,12,0" VerticalAlignment="Center">
                                                                 <TextBlock Text="{Binding DisplayName}"
@@ -658,35 +690,82 @@
                                                            Foreground="{DynamicResource QuickProxy.TextTertiaryBrush}" />
                                         </Grid>
 
-                                        <StackPanel Orientation="Horizontal" Margin="0,6,0,0">
-                                            <ui:SymbolIcon Symbol="CheckmarkCircle16" FontSize="13"
-                                                           Margin="0,0,6,0" VerticalAlignment="Center">
-                                                <ui:SymbolIcon.Style>
-                                                    <Style TargetType="ui:SymbolIcon">
-                                                        <Setter Property="Foreground" Value="{DynamicResource QuickProxy.SuccessBrush}" />
+                                        <Grid Margin="0,6,0,0">
+                                            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                                <ui:SymbolIcon Symbol="CheckmarkCircle16" FontSize="13"
+                                                               Margin="0,0,6,0" VerticalAlignment="Center">
+                                                    <ui:SymbolIcon.Style>
+                                                        <Style TargetType="ui:SymbolIcon">
+                                                            <Setter Property="Foreground" Value="{DynamicResource QuickProxy.SuccessBrush}" />
+                                                            <Style.Triggers>
+                                                                <DataTrigger Binding="{Binding HasProxyAddressError}" Value="True">
+                                                                    <Setter Property="Symbol" Value="DismissCircle16" />
+                                                                    <Setter Property="Foreground" Value="{DynamicResource QuickProxy.DangerBrush}" />
+                                                                </DataTrigger>
+                                                            </Style.Triggers>
+                                                        </Style>
+                                                    </ui:SymbolIcon.Style>
+                                                </ui:SymbolIcon>
+                                                <TextBlock Text="{Binding ProxyAddressValidationMessage}" FontSize="11"
+                                                           VerticalAlignment="Center">
+                                                    <TextBlock.Style>
+                                                        <Style TargetType="TextBlock">
+                                                            <Setter Property="Foreground" Value="{DynamicResource QuickProxy.SuccessBrush}" />
+                                                            <Style.Triggers>
+                                                                <DataTrigger Binding="{Binding HasProxyAddressError}" Value="True">
+                                                                    <Setter Property="Foreground" Value="{DynamicResource QuickProxy.DangerBrush}" />
+                                                                    <Setter Property="FontWeight" Value="SemiBold" />
+                                                                </DataTrigger>
+                                                            </Style.Triggers>
+                                                        </Style>
+                                                    </TextBlock.Style>
+                                                </TextBlock>
+                                            </StackPanel>
+                                            <Button HorizontalAlignment="Right"
+                                                    Padding="12,4"
+                                                    MinHeight="28"
+                                                    Click="ProbeProxy_Click">
+                                                <Button.Style>
+                                                    <Style TargetType="Button" BasedOn="{StaticResource Qp.SecondaryButton}">
+                                                        <Setter Property="Content" Value="{x:Static p:Resources.ProxyProbeButton}" />
                                                         <Style.Triggers>
-                                                            <DataTrigger Binding="{Binding HasProxyAddressError}" Value="True">
-                                                                <Setter Property="Symbol" Value="DismissCircle16" />
-                                                                <Setter Property="Foreground" Value="{DynamicResource QuickProxy.DangerBrush}" />
+                                                            <DataTrigger Binding="{Binding IsProxyProbing}" Value="True">
+                                                                <Setter Property="IsEnabled" Value="False" />
                                                             </DataTrigger>
                                                         </Style.Triggers>
                                                     </Style>
-                                                </ui:SymbolIcon.Style>
-                                            </ui:SymbolIcon>
-                                            <TextBlock Text="{Binding ProxyAddressValidationMessage}" FontSize="11">
-                                                <TextBlock.Style>
-                                                    <Style TargetType="TextBlock">
-                                                        <Setter Property="Foreground" Value="{DynamicResource QuickProxy.SuccessBrush}" />
-                                                        <Style.Triggers>
-                                                            <DataTrigger Binding="{Binding HasProxyAddressError}" Value="True">
-                                                                <Setter Property="Foreground" Value="{DynamicResource QuickProxy.DangerBrush}" />
-                                                                <Setter Property="FontWeight" Value="SemiBold" />
-                                                            </DataTrigger>
-                                                        </Style.Triggers>
-                                                    </Style>
-                                                </TextBlock.Style>
-                                            </TextBlock>
-                                        </StackPanel>
+                                                </Button.Style>
+                                            </Button>
+                                        </Grid>
+                                        <TextBlock Text="{Binding ProxyProbeMessage}"
+                                                   FontSize="11"
+                                                   Margin="0,6,0,0">
+                                            <TextBlock.Style>
+                                                <Style TargetType="TextBlock">
+                                                    <Setter Property="Visibility" Value="Collapsed" />
+                                                    <Setter Property="Foreground" Value="{DynamicResource QuickProxy.TextSecondaryBrush}" />
+                                                    <Style.Triggers>
+                                                        <DataTrigger Binding="{Binding HasProxyProbeResult}" Value="True">
+                                                            <Setter Property="Visibility" Value="Visible" />
+                                                        </DataTrigger>
+                                                        <DataTrigger Binding="{Binding IsProxyProbing}" Value="True">
+                                                            <Setter Property="Foreground" Value="{DynamicResource QuickProxy.TextSecondaryBrush}" />
+                                                        </DataTrigger>
+                                                        <DataTrigger Binding="{Binding IsProxyProbeSuccess}" Value="True">
+                                                            <Setter Property="Foreground" Value="{DynamicResource QuickProxy.SuccessBrush}" />
+                                                        </DataTrigger>
+                                                        <MultiDataTrigger>
+                                                            <MultiDataTrigger.Conditions>
+                                                                <Condition Binding="{Binding HasProxyProbeResult}" Value="True" />
+                                                                <Condition Binding="{Binding IsProxyProbeSuccess}" Value="False" />
+                                                                <Condition Binding="{Binding IsProxyProbing}" Value="False" />
+                                                            </MultiDataTrigger.Conditions>
+                                                            <Setter Property="Foreground" Value="{DynamicResource QuickProxy.DangerBrush}" />
+                                                        </MultiDataTrigger>
+                                                    </Style.Triggers>
+                                                </Style>
+                                            </TextBlock.Style>
+                                        </TextBlock>
                                         <TextBlock Text="{x:Static p:Resources.ProxyAddressHint}"
                                                    Style="{StaticResource Qp.Caption}"
                                                    Margin="0,6,0,0" />

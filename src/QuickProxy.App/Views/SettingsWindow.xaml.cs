@@ -451,6 +451,16 @@ public partial class SettingsWindow : FluentWindow
         SyncStatusCard();
     }
 
+    private async void ProbeProxy_Click(object sender, RoutedEventArgs e)
+    {
+        if (ViewModel is not { } viewModel)
+        {
+            return;
+        }
+
+        await viewModel.ProbeProxyAsync(CancellationToken.None);
+    }
+
     private async void CopyPowerShell_Click(object sender, RoutedEventArgs e)
     {
         if (ViewModel is { } viewModel)

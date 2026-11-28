@@ -122,7 +122,7 @@
     <value>例：Visual Studio Code</value>
   </data>
   <data name="ExecutableLabel" xml:space="preserve">
-    <value>実行ファイル (.exe)</value>
+    <value>実行ファイル / ショートカット</value>
   </data>
   <data name="ExecutablePlaceholder" xml:space="preserve">
     <value>C:\Apps\your-app.exe</value>
@@ -254,7 +254,7 @@
     <value>{0} の実行ファイルのパスが正しくありません：{1}</value>
   </data>
   <data name="ExecutableMustBeExe" xml:space="preserve">
-    <value>{0} は .exe プログラムである必要があります（現行版はスクリプト、ショートカット、プロトコルリンクに対応していません）。</value>
+    <value>{0} は .exe プログラムである必要があります（ショートカットは追加時に対象の .exe へ解決します。スクリプトやプロトコルリンクには対応していません）。</value>
   </data>
   <data name="ProxyStateEnabled" xml:space="preserve">
     <value>システムプロキシは有効です</value>
@@ -362,7 +362,7 @@
     <value>起動する実行ファイルを選択</value>
   </data>
   <data name="DialogExecutableFilter" xml:space="preserve">
-    <value>実行ファイル (*.exe)|*.exe</value>
+    <value>プログラムとショートカット (*.exe;*.lnk)|*.exe;*.lnk|実行ファイル (*.exe)|*.exe|ショートカット (*.lnk)|*.lnk</value>
   </data>
   <data name="DialogSelectFolderTitle" xml:space="preserve">
     <value>作業ディレクトリを選択</value>
@@ -467,7 +467,7 @@
     <value>自動起動の設定に失敗しました：{0}</value>
   </data>
   <data name="ApplicationsAddAnotherHint" xml:space="preserve">
-    <value>直接起動できる .exe のみ対応</value>
+    <value>.exe、および .exe を指す .lnk ショートカットに対応</value>
   </data>
   <data name="ApplicationsAddAnotherTitle" xml:space="preserve">
     <value>別のプログラムを追加</value>
@@ -488,7 +488,7 @@
     <value>アプリがまだ設定されていません。「アプリを追加」から始めてください。</value>
   </data>
   <data name="ApplicationsExecutableHint" xml:space="preserve">
-    <value>ランチャーはコマンドインタープリターを介さず、このファイルを直接実行します。</value>
+    <value>.exe、またはそれを指す .lnk を選べます。保存されるのは常に解決後のプログラムパスです。</value>
   </data>
   <data name="ApplicationsInjectProxyServerDescription" xml:space="preserve">
     <value>オンにすると起動時に現在のプロキシから Chromium 形式の引数（例: --proxy-server=host:port）を追加します。上の起動引数テキストは書き換えません。</value>
@@ -868,6 +868,21 @@
   <data name="ProxyAddressValidFormat" xml:space="preserve">
     <value>形式は有効</value>
   </data>
+  <data name="ProxyProbeButton" xml:space="preserve">
+    <value>可用性を確認</value>
+  </data>
+  <data name="ProxyProbeChecking" xml:space="preserve">
+    <value>確認中…</value>
+  </data>
+  <data name="ProxyProbeReachable" xml:space="preserve">
+    <value>プロキシのポートに接続できました</value>
+  </data>
+  <data name="ProxyProbeUnreachable" xml:space="preserve">
+    <value>プロキシのポートに接続できません</value>
+  </data>
+  <data name="ProxyProbeNeedValidAddress" xml:space="preserve">
+    <value>先に有効なプロキシアドレスを入力してください</value>
+  </data>
   <data name="ProxyConnectionSectionDescription" xml:space="preserve">
     <value>保存した値はコマンドのコピーとアプリ起動に使われ、ここでシステムプロキシが切り替わることはありません。</value>
   </data>
@@ -1070,13 +1085,13 @@
     <value>未保存の変更</value>
   </data>
   <data name="ApplicationsDropIgnored" xml:space="preserve">
-    <value>一部のファイルは追加できませんでした。直接起動できる .exe ファイルのみ対応しています。</value>
+    <value>一部の項目をスキップしました。.exe、または .exe を指す .lnk ショートカットのみ追加できます。</value>
   </data>
   <data name="ApplicationsDropDuplicate" xml:space="preserve">
     <value>このプログラムは既に一覧にあるため、追加しませんでした。</value>
   </data>
   <data name="ApplicationsDropHint" xml:space="preserve">
-    <value>.exe ファイルをここにドラッグすると自動で設定できます。</value>
+    <value>.exe、またはプログラムを指す .lnk ショートカットをここにドラッグすると自動で設定できます。</value>
   </data>
   <data name="ApplicationsEmptyTitle" xml:space="preserve">
     <value>まだ何も登録されていません</value>

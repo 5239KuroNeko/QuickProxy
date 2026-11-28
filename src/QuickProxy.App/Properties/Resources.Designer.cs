@@ -2537,6 +2537,51 @@ namespace QuickProxy.App.Properties {
         }
 
         /// <summary>
+        ///   Looks up a localized string similar to 检测可用性.
+        /// </summary>
+        public static string ProxyProbeButton {
+            get {
+                return ResourceManager.GetString("ProxyProbeButton", resourceCulture)!;
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to 正在检测….
+        /// </summary>
+        public static string ProxyProbeChecking {
+            get {
+                return ResourceManager.GetString("ProxyProbeChecking", resourceCulture)!;
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to 代理端口可连接.
+        /// </summary>
+        public static string ProxyProbeReachable {
+            get {
+                return ResourceManager.GetString("ProxyProbeReachable", resourceCulture)!;
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to 无法连接代理端口.
+        /// </summary>
+        public static string ProxyProbeUnreachable {
+            get {
+                return ResourceManager.GetString("ProxyProbeUnreachable", resourceCulture)!;
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to 请先输入有效的代理地址.
+        /// </summary>
+        public static string ProxyProbeNeedValidAddress {
+            get {
+                return ResourceManager.GetString("ProxyProbeNeedValidAddress", resourceCulture)!;
+            }
+        }
+
+        /// <summary>
         ///   Looks up a localized string similar to 保存后会用于复制命令与启动软件，不会在这里自动切换系统代理。.
         /// </summary>
         public static string ProxyConnectionSectionDescription {
