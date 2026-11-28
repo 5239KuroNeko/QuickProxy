@@ -20,8 +20,9 @@ public partial class ConfirmWindow : FluentWindow
     /// <summary>
     /// Configures the dialog. <paramref name="primaryText"/> is the affirmative
     /// action and carries the primary styling; <paramref name="secondaryText"/> is
-    /// the explicit alternative. Cancelling (the third button, Esc, or the close
-    /// box) is always the no-change path.
+    /// the explicit alternative. When secondary matches cancel (or is empty), the
+    /// dialog collapses to a two-button confirm so Cancel is not shown twice.
+    /// Cancelling (Esc or the close box) is always the no-change path.
     /// </summary>
     public void Configure(
         string heading,
@@ -30,13 +31,17 @@ public partial class ConfirmWindow : FluentWindow
         string secondaryText,
         string cancelText = "")
     {
-        HeadingText.Text = heading;
         BodyText.Text = body;
         PrimaryButton.Content = primaryText;
-        SecondaryButton.Content = secondaryText;
 
         var cancel = string.IsNullOrEmpty(cancelText) ? UiResources.PromptCancelButton : cancelText;
         CancelButton.Content = cancel;
+
+        var showSecondary = !string.IsNullOrWhiteSpace(secondaryText) &&
+            !string.Equals(secondaryText.Trim(), cancel.Trim(), StringComparison.Ordinal);
+        SecondaryButton.Content = secondaryText;
+        SecondaryButton.Visibility = showSecondary ? Visibility.Visible : Visibility.Collapsed;
+
         Title = heading;
         TitleBar.Title = heading;
     }
