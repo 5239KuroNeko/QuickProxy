@@ -192,8 +192,7 @@ public sealed class ProxyPromptCoordinatorTests
         views[0].RaiseChoice(ProxyChoice.KeepCurrent);
         Assert.Equal(ProxyChoice.KeepCurrent, await first);
 
-        var winner = await Task.WhenAny(secondShown.Task, Task.Delay(TimeSpan.FromSeconds(2)));
-        Assert.Same(secondShown.Task, winner);
+        await secondShown.Task.WaitAsync(TimeSpan.FromSeconds(2));
         views[1].RaiseChoice(ProxyChoice.Cancel);
         Assert.Equal(ProxyChoice.Cancel, await second);
         Assert.Equal(2, factoryCalls);

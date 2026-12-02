@@ -4,7 +4,7 @@ QuickProxy 便携包包含以下第三方组件。本文件随包分发，完整
 
 ## .NET 10 运行时
 
-- 组件：`Microsoft.NETCore.App` 与 `Microsoft.WindowsDesktop.App`（自包含发布，版本随 SDK 10.0.401 还原的运行时补丁而定）
+- 组件：`Microsoft.NETCore.App` 与 `Microsoft.WindowsDesktop.App`（自包含发布，版本随本机已安装的最新 .NET 10 SDK 还原的运行时补丁而定）
 - 版权：Copyright (c) .NET Foundation and Contributors
 - 许可：Microsoft .NET Library License
 - 包内文件：

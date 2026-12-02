@@ -819,7 +819,7 @@ public sealed class ProxyCoordinatorTests
         harness.System.Snapshot = new ProxySnapshot(true, OtherServer, false);
         harness.Monitor.RaiseChanged();
         var monitorRefresh = harness.Coordinator.PendingMonitorRefresh!;
-        await Task.WhenAny(monitorRefresh, Task.Delay(TimeSpan.FromSeconds(2)));
+        await monitorRefresh.WaitAsync(TimeSpan.FromSeconds(2));
 
         Assert.True(monitorRefresh.IsCompleted, "monitor refresh must stay suppressed after a successful exit");
         Assert.Equal(0, harness.Prompter.PromptCount);

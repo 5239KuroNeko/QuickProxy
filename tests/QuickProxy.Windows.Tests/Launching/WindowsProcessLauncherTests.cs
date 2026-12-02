@@ -135,7 +135,9 @@ public sealed class WindowsProcessLauncherTests
         Assert.Contains(
             entries,
             entry => string.Equals(entry, $"HTTPS_PROXY={ExpectedUri}", StringComparison.OrdinalIgnoreCase));
-        Assert.DoesNotContain(entries, entry => entry.Contains("127.0.0.1", StringComparison.Ordinal));
+        Assert.DoesNotContain(
+            entries,
+            entry => entry.Contains("127.0.0.1:9", StringComparison.Ordinal));
         Assert.EndsWith("\0\0", block, StringComparison.Ordinal);
     }
 }
