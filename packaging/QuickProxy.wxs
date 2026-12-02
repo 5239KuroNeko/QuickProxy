@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Per-user MSI: installs under LocalAppData\Programs\QuickProxy so the
+  portable config-beside-exe layout remains writable without elevation.
+-->
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs">
+  <Package
+      Name="QuickProxy"
+      Manufacturer="QuickProxy"
+      Version="1.0.0"
+      UpgradeCode="A7C3E2B1-4F59-4D8A-9C21-8E6B0F1D2A33"
+      Scope="perUser"
+      Language="1033">
+    <MajorUpgrade
+        DowngradeErrorMessage="A newer version of QuickProxy is already installed."
+        Schedule="afterInstallInitialize" />
+    <MediaTemplate EmbedCab="yes" CompressionLevel="high" />
+    <Icon Id="AppIcon" SourceFile="..\src\QuickProxy.App\Assets\quickproxy-enabled.ico" />
+    <Property Id="ARPPRODUCTICON" Value="AppIcon" />
+    <Property Id="ARPNOREPAIR" Value="yes" Secure="yes" />
+    <Feature Id="Main" Title="QuickProxy" Level="1">
+      <ComponentGroupRef Id="AppFiles" />
+      <ComponentRef Id="StartMenuShortcut" />
+    </Feature>
+
+    <StandardDirectory Id="LocalAppDataFolder">
+      <Directory Id="ProgramsFolder" Name="Programs">
+        <Directory Id="INSTALLFOLDER" Name="QuickProxy" />
+      </Directory>
+    </StandardDirectory>
+
+    <StandardDirectory Id="ProgramMenuFolder">
+      <Directory Id="AppProgramMenuFolder" Name="QuickProxy" />
+    </StandardDirectory>
+
+    <ComponentGroup Id="AppFiles" Directory="INSTALLFOLDER">
+      <Component Id="AppExe" Guid="B1C2D3E4-5F67-489A-9B0C-1D2E3F4A5B6C">
+        <File Id="QuickProxyExe" Source="..\artifacts\singlefile\QuickProxy.App.exe" KeyPath="yes" />
+      </Component>
+      <Component Id="AppReadme" Guid="C2D3E4F5-6789-4A0B-9C1D-2E3F4A5B6C7D">
+        <File Id="ReadmeFile" Source="..\artifacts\singlefile\README.md" KeyPath="yes" />
+      </Component>
+      <Component Id="AppNotices" Guid="D3E4F5A6-7890-4B1C-9D2E-3F4A5B6C7D8E">
+        <File Id="NoticesFile" Source="..\artifacts\singlefile\THIRD-PARTY-NOTICES.md" KeyPath="yes" />
+      </Component>
+    </ComponentGroup>
+
+    <Component Id="StartMenuShortcut" Directory="AppProgramMenuFolder" Guid="E4F5A6B7-8901-4C2D-9E3F-4A5B6C7D8E9F">
+      <Shortcut
+          Id="StartMenuShortcutLink"
+          Name="QuickProxy"
+          Target="[INSTALLFOLDER]QuickProxy.App.exe"
+          WorkingDirectory="INSTALLFOLDER"
+          Icon="AppIcon" />
+      <RemoveFolder Id="RemoveAppProgramMenuFolder" Directory="AppProgramMenuFolder" On="uninstall" />
+      <RegistryValue
+          Root="HKCU"
+          Key="Software\QuickProxy"
+          Name="Installed"
+          Type="integer"
+          Value="1"
+          KeyPath="yes" />
+    </Component>
+  </Package>
+</Wix>
