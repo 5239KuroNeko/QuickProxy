@@ -222,6 +222,9 @@ public partial class SettingsWindow : FluentWindow
 
     private void SyncNavHighlight(SettingsPage page)
     {
+        // Programmatic selection must not re-enter HandleNavigationIntent: clearing
+        // the footer first fires SelectionChanged while this list still has a stale
+        // SelectedItem, which previously left tray "管理常用软件" stuck on Overview.
         _syncingNavigation = true;
         try
         {
@@ -232,8 +235,8 @@ public partial class SettingsWindow : FluentWindow
             }
             else
             {
-                NavigationFooterList.SelectedItem = null;
                 NavigationList.SelectedItem = PageItem(page);
+                NavigationFooterList.SelectedItem = null;
             }
         }
         finally
@@ -248,6 +251,8 @@ public partial class SettingsWindow : FluentWindow
         _currentPage = page;
         SyncNavHighlight(page);
 
+        // Always flip visibility from the requested page — do not infer it from
+        // ListBox selection, which can fail to update when the target is already selected.
         OverviewPage.Visibility = page == SettingsPage.Overview ? Visibility.Visible : Visibility.Collapsed;
         ProxyPage.Visibility = page == SettingsPage.Proxy ? Visibility.Visible : Visibility.Collapsed;
         ApplicationsPage.Visibility = page == SettingsPage.Applications ? Visibility.Visible : Visibility.Collapsed;

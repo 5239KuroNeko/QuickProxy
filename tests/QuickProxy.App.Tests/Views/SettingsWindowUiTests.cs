@@ -109,18 +109,28 @@ public sealed class SettingsWindowUiTests
 
             var overview = WpfVisualTree.RequireNamed<ScrollViewer>(window, "OverviewPage");
             var proxy = WpfVisualTree.RequireNamed<ScrollViewer>(window, "ProxyPage");
+            var applications = WpfVisualTree.RequireNamed<Grid>(window, "ApplicationsPage");
             var startup = WpfVisualTree.RequireNamed<ScrollViewer>(window, "StartupPage");
             var navigation = WpfVisualTree.RequireNamed<ListBox>(window, "NavigationList");
             var footer = WpfVisualTree.RequireNamed<ListBox>(window, "NavigationFooterList");
 
             Assert.Equal(Visibility.Visible, overview.Visibility);
             Assert.Equal(Visibility.Collapsed, proxy.Visibility);
+            Assert.Equal(Visibility.Collapsed, applications.Visibility);
 
             navigation.SelectedIndex = 1;
             _host.Pump();
 
             Assert.Equal(Visibility.Collapsed, overview.Visibility);
             Assert.Equal(Visibility.Visible, proxy.Visibility);
+
+            // Tray "管理常用软件" uses NavigateTo(Applications); must leave Overview.
+            window.NavigateTo(SettingsPage.Applications);
+            _host.Pump();
+
+            Assert.Equal(Visibility.Collapsed, overview.Visibility);
+            Assert.Equal(Visibility.Collapsed, proxy.Visibility);
+            Assert.Equal(Visibility.Visible, applications.Visibility);
 
             footer.SelectedIndex = 0;
             _host.Pump();

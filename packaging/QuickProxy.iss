@@ -2,7 +2,7 @@
 ; Default install dir is under LocalAppData so quickproxy.json stays writable.
 
 #define MyAppName "QuickProxy"
-#define MyAppVersion "1.0.0"
+#define MyAppVersion "1.0.1"
 #define MyAppPublisher "QuickProxy"
 #define MyAppExeName "QuickProxy.App.exe"
 #ifndef SourceDir
