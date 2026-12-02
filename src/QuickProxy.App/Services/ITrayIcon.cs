@@ -7,10 +7,8 @@ namespace QuickProxy.App.Services;
 /// Commands hosted by the tray presenter; all implementations are safe to call async-void.
 /// </summary>
 /// <remarks>
-/// Opening any surface (the quick panel, the settings window) is presentation
-/// only. The single state-changing command that must never be reached by an
-/// accidental click is <see cref="ToggleProxyAsync"/>: the tray icon's left click
-/// opens the quick panel instead of calling it.
+/// Left-click on the tray icon calls <see cref="ToggleProxyAsync"/>. The quick
+/// panel remains available from the right-click menu via <see cref="ShowQuickPanel"/>.
 /// </remarks>
 public interface ITrayCommandHost
 {
@@ -25,7 +23,7 @@ public interface ITrayCommandHost
     /// <summary>Opens the settings shell, defaulting to the overview page.</summary>
     void ShowSettings(SettingsPage page = SettingsPage.Overview);
 
-    /// <summary>Opens the tray quick panel (the left-click surface).</summary>
+    /// <summary>Opens the tray quick panel (right-click menu entry).</summary>
     void ShowQuickPanel();
 
     /// <summary>
@@ -53,9 +51,8 @@ public interface ITrayIcon : IDisposable
     void ShowBalloon(string message, UserNotificationKind kind);
 
     /// <summary>
-    /// Shows or hides the quick panel anchored above the notification area.
-    /// Left-clicking the tray icon opens this instead of toggling the proxy, so a
-    /// stray click can no longer change the machine's network state.
+    /// Shows or hides the quick panel. Invoked from the right-click menu, not
+    /// from a tray left-click (left-click toggles the system proxy).
     /// </summary>
     void ToggleQuickPanel();
 

@@ -1,5 +1,6 @@
 using System.Diagnostics;
 using System.IO;
+using System.Windows.Threading;
 using QuickProxy.App.Models;
 using QuickProxy.App.ViewModels;
 using QuickProxy.App.Views;
@@ -18,14 +19,12 @@ namespace QuickProxy.App.Services;
 /// onto the WPF dispatcher before UI or controller commands run.
 /// </summary>
 /// <remarks>
-/// Click semantics follow the redesign:
+/// Click semantics:
 /// <list type="bullet">
-///   <item>left click opens the quick panel (it does NOT toggle the proxy),</item>
-///   <item>double click opens the settings window,</item>
-///   <item>right click keeps the compact menu with the explicit on/off item.</item>
+///   <item>single left click (after a short delay) toggles the system proxy,</item>
+///   <item>two left clicks within the delay open the settings window,</item>
+///   <item>right click keeps the compact menu (panel remains reachable from there).</item>
 /// </list>
-/// The only ways to change the system proxy are the menu item and the panel's
-/// explicitly labelled button.
 /// </remarks>
 public sealed class TrayIcon : ITrayIcon
 {
@@ -36,15 +35,15 @@ public sealed class TrayIcon : ITrayIcon
     private readonly Forms.NotifyIcon _notifyIcon;
     private readonly Dictionary<ProxyMenuState, Drawing.Icon> _icons = [];
     private readonly FluentTrayMenu _menu;
+    private readonly DispatcherTimer _clickDelayTimer;
     private ITrayCommandHost? _host;
     private QuickPanelWindow? _panel;
     private TrayMenuViewModel? _pendingPanelMenu;
     private bool _disposed;
 
-    // The notification area raises MouseUp twice for one double click. A short
-    // timer collapses the first click's panel open so a double click does not
-    // flash the panel before opening settings.
-    private readonly Forms.Timer _singleClickTimer;
+    // Counts left clicks inside the delay window. Decision runs only when the
+    // DispatcherTimer elapses (or immediately on the second click).
+    private int _leftClickCount;
 
     public TrayIcon(IUiDispatcher dispatcher)
     {
@@ -57,8 +56,17 @@ public sealed class TrayIcon : ITrayIcon
 
         _menu = new FluentTrayMenu(new TrayMenuPlatform());
 
-        _singleClickTimer = new Forms.Timer { Interval = SystemInformation.DoubleClickTime };
-        _singleClickTimer.Tick += OnSingleClickElapsed;
+        // WPF DispatcherTimer (not Forms.Timer): this process has no WinForms
+        // message pump, so Forms.Timer ticks are unreliable and caused double
+        // clicks to still fire the deferred proxy toggle.
+        _clickDelayTimer = new DispatcherTimer(
+            DispatcherPriority.Input,
+            System.Windows.Application.Current?.Dispatcher ?? Dispatcher.CurrentDispatcher)
+        {
+            Interval = TimeSpan.FromMilliseconds(
+                Math.Clamp(SystemInformation.DoubleClickTime, 400, 800)),
+        };
+        _clickDelayTimer.Tick += OnClickDelayElapsed;
 
         _notifyIcon = new Forms.NotifyIcon
         {
@@ -66,10 +74,7 @@ public sealed class TrayIcon : ITrayIcon
             Icon = _icons[ProxyMenuState.Unknown],
             Text = UiResources.TrayRestoringStatus,
         };
-        // MouseUp (not MouseClick) so left and right releases are handled
-        // symmetrically and the double-click timer can swallow the first click.
         _notifyIcon.MouseUp += OnMouseUp;
-        _notifyIcon.DoubleClick += OnDoubleClick;
     }
 
     public void AttachCommands(ITrayCommandHost host)
@@ -139,13 +144,11 @@ public sealed class TrayIcon : ITrayIcon
         }
 
         _disposed = true;
-        _singleClickTimer.Stop();
-        _singleClickTimer.Tick -= OnSingleClickElapsed;
-        _singleClickTimer.Dispose();
+        _clickDelayTimer.Stop();
+        _clickDelayTimer.Tick -= OnClickDelayElapsed;
 
         _notifyIcon.Visible = false;
         _notifyIcon.MouseUp -= OnMouseUp;
-        _notifyIcon.DoubleClick -= OnDoubleClick;
         _menu.Dispose();
         ClosePanel();
         _notifyIcon.Dispose();
@@ -164,34 +167,69 @@ public sealed class TrayIcon : ITrayIcon
                 break;
 
             case Forms.MouseButtons.Left:
-                // Defer: a second click within the double-click window means the
-                // user wanted settings, not the panel.
-                _singleClickTimer.Stop();
-                _singleClickTimer.Start();
+                // NotifyIcon raises this off the WPF thread; decide on the UI
+                // dispatcher so the delay timer and click count stay coherent.
+                _dispatcher.Post(HandleLeftClick);
                 break;
         }
     }
 
-    private void OnDoubleClick(object? sender, EventArgs e)
+    private void HandleLeftClick()
     {
-        // Cancel the pending single click, then open settings.
-        _singleClickTimer.Stop();
-        _dispatcher.Post(() =>
+        if (_disposed)
         {
-            if (_disposed || _host is null)
-            {
-                return;
-            }
+            return;
+        }
 
-            ClosePanel();
-            _host.ShowSettings(SettingsPage.Overview);
-        });
+        _leftClickCount++;
+        if (_leftClickCount >= 2)
+        {
+            // Second click arrived before the delay elapsed → settings only.
+            _clickDelayTimer.Stop();
+            _leftClickCount = 0;
+            OpenSettingsFromTray();
+            return;
+        }
+
+        // First click: wait; if nothing else arrives, treat as single click.
+        _clickDelayTimer.Stop();
+        _clickDelayTimer.Start();
     }
 
-    private void OnSingleClickElapsed(object? sender, EventArgs e)
+    private void OnClickDelayElapsed(object? sender, EventArgs e)
     {
-        _singleClickTimer.Stop();
-        _dispatcher.Post(ToggleQuickPanelFromTray);
+        _clickDelayTimer.Stop();
+        var clicks = _leftClickCount;
+        _leftClickCount = 0;
+        if (_disposed || clicks != 1)
+        {
+            return;
+        }
+
+        ToggleProxyFromTray();
+    }
+
+    private void ToggleProxyFromTray()
+    {
+        if (_disposed || _host is null)
+        {
+            return;
+        }
+
+        ClosePanel();
+        _menu.CloseMenu();
+        _ = _host.ToggleProxyAsync();
+    }
+
+    private void OpenSettingsFromTray()
+    {
+        if (_disposed || _host is null)
+        {
+            return;
+        }
+
+        ClosePanel();
+        _host.ShowSettings(SettingsPage.Overview);
     }
 
     private void ToggleQuickPanelFromTray()
