@@ -24,11 +24,9 @@ Windows のトレイ常駐ツールです。**現在のユーザー**のシス�
 
 [Releases](https://github.com/5239KuroNeko/QuickProxy/releases) から用途に合わせて選んでください。
 
-| パッケージ | 説明 |
-| --- | --- |
-| **ポータブル版** `QuickProxy-*-win-x64-portable.zip` / `QuickProxy.App.exe` | **書き込み可能な**任意のフォルダーに展開またはコピーして実行 |
-| **Setup.exe** `QuickProxy-Setup-*.exe` | `%LOCALAPPDATA%\Programs\QuickProxy` にインストール（管理者権限不要） |
-| **MSI** `QuickProxy-*-x64.msi` | 同上。一括 / 企業向け配布向け |
+- **ポータブル版** `QuickProxy-*-win-x64-portable.zip` / `QuickProxy.App.exe`
+- **Setup.exe** `QuickProxy-Setup-*.exe`
+- **MSI** `QuickProxy-*-x64.msi`
 
 win-x64 自己完結型。.NET の別途インストールは不要です。
 

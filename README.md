@@ -24,11 +24,9 @@ Windows 托盘小工具：一键开关**当前用户**的系统 HTTP 代理，�
 
 到 [Releases](https://github.com/5239KuroNeko/QuickProxy/releases) 按需要选择：
 
-| 包 | 说明 |
-| --- | --- |
-| **绿色版** `QuickProxy-*-win-x64-portable.zip` / `QuickProxy.App.exe` | 解压或拷贝到任意**可写**目录即可运行 |
-| **Setup.exe** `QuickProxy-Setup-*.exe` | 安装到 `%LOCALAPPDATA%\Programs\QuickProxy`（无需管理员） |
-| **MSI** `QuickProxy-*-x64.msi` | 同上，适合批量 / 企业部署 |
+- **绿色版** `QuickProxy-*-win-x64-portable.zip` / `QuickProxy.App.exe`
+- **Setup.exe** `QuickProxy-Setup-*.exe`
+- **MSI** `QuickProxy-*-x64.msi`
 
 自包含 win-x64，无需预装 .NET。
 

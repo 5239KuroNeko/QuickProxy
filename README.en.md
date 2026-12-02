@@ -24,11 +24,9 @@ It does **not** run a proxy service or hijack global traffic — it only flips t
 
 Pick what you need from [Releases](https://github.com/5239KuroNeko/QuickProxy/releases):
 
-| Package | Notes |
-| --- | --- |
-| **Portable** `QuickProxy-*-win-x64-portable.zip` / `QuickProxy.App.exe` | Unpack or copy into any **writable** folder |
-| **Setup.exe** `QuickProxy-Setup-*.exe` | Installs to `%LOCALAPPDATA%\Programs\QuickProxy` (no admin) |
-| **MSI** `QuickProxy-*-x64.msi` | Same target; suited to fleet / enterprise deploy |
+- **Portable** `QuickProxy-*-win-x64-portable.zip` / `QuickProxy.App.exe`
+- **Setup.exe** `QuickProxy-Setup-*.exe`
+- **MSI** `QuickProxy-*-x64.msi`
 
 Self-contained win-x64; no separate .NET install required.
 
