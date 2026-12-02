@@ -45,7 +45,7 @@
                 <ui:ImageIcon Source="pack://application:,,,/QuickProxy.App;component/Assets/quickproxy-enabled.png" />
             </ui:TitleBar.Icon>
             <ui:TitleBar.Header>
-                <TextBlock Text="{x:Static p:Resources.AppTitle}"
+                <TextBlock x:Name="TitleBrandText"
                            FontSize="16"
                            FontWeight="SemiBold"
                            VerticalAlignment="Center"

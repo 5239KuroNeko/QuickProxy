@@ -6,6 +6,7 @@ using Brush = System.Windows.Media.Brush;
 using UiResources = QuickProxy.App.Properties.Resources;
 using QuickProxy.App.Services;
 using QuickProxy.App.ViewModels;
+using ProductVersion = QuickProxy.App.Services.ProductVersion;
 using QuickProxy.Core.Contracts;
 using Wpf.Ui.Controls;
 using KeyEventArgs = System.Windows.Input.KeyEventArgs;
@@ -42,6 +43,8 @@ public partial class SettingsWindow : FluentWindow
     public SettingsWindow()
     {
         InitializeComponent();
+        TitleBrandText.Text = $"{UiResources.AppTitle} v{ProductVersion.Current}";
+        Title = TitleBrandText.Text;
         Loaded += OnLoaded;
         Closing += OnClosing;
         DataContextChanged += OnDataContextChanged;

@@ -7,7 +7,7 @@
   <Package
       Name="QuickProxy"
       Manufacturer="QuickProxy"
-      Version="1.0.1"
+      Version="1.0.2"
       UpgradeCode="A7C3E2B1-4F59-4D8A-9C21-8E6B0F1D2A33"
       Scope="perUser"
       Language="1033">

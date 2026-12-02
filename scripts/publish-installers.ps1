@@ -6,8 +6,8 @@
 .DESCRIPTION
     Expects artifacts/singlefile/QuickProxy.App.exe (run publish-singlefile.ps1
     first). Produces:
-      artifacts/setup/QuickProxy-Setup-1.0.1.exe
-      artifacts/msi/QuickProxy-1.0.1-x64.msi
+      artifacts/setup/QuickProxy-Setup-1.0.2.exe
+      artifacts/msi/QuickProxy-1.0.2-x64.msi
     Installs default to %LOCALAPPDATA%\Programs\QuickProxy so config stays writable.
 
 .EXAMPLE
@@ -16,7 +16,7 @@
 #>
 [CmdletBinding()]
 param(
-    [string]$Version = '1.0.1',
+    [string]$Version = '1.0.2',
     [string]$SingleFileDirectory = 'artifacts/singlefile',
     [string]$SetupOutputDirectory = 'artifacts/setup',
     [string]$MsiOutputDirectory = 'artifacts/msi'

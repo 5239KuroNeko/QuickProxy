@@ -562,7 +562,7 @@ internal sealed class FakeSingleInstanceGate : ISingleInstanceGate
     public void Dispose() => Disposed = true;
 }
 
-internal sealed class FakeSettingsWindow : ISettingsWindow
+internal sealed class FakeSettingsWindow : ISettingsWindowSurface
 {
     public event EventHandler<System.ComponentModel.CancelEventArgs>? Closing;
 
@@ -575,6 +575,8 @@ internal sealed class FakeSettingsWindow : ISettingsWindow
     public int HideCount { get; private set; }
 
     public int ActivateCount { get; private set; }
+
+    public List<SettingsPage> Navigations { get; } = [];
 
     public void Show()
     {
@@ -589,6 +591,8 @@ internal sealed class FakeSettingsWindow : ISettingsWindow
     }
 
     public void Activate() => ActivateCount++;
+
+    public void NavigateTo(SettingsPage page) => Navigations.Add(page);
 
     public bool RaiseClosing()
     {

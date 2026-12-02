@@ -65,4 +65,23 @@ public sealed class SettingsWindowLifetimeTests
         Assert.True(window.RaiseClosing());
         Assert.Equal(1, window.HideCount);
     }
+
+    [Fact]
+    public void SettingsWindowServiceNavigatesSurfaceToRequestedPage()
+    {
+        var dispatcher = new ImmediateDispatcher();
+        var window = new FakeSettingsWindow();
+        var service = new SettingsWindowService(dispatcher, () => window);
+        var viewModel = new SettingsViewModel(
+            AppConfig.Default,
+            new RecordingConfigStore(),
+            (_, _) => Task.CompletedTask,
+            new RecordingNotifier());
+
+        service.ShowSettings(viewModel, SettingsPage.Applications);
+        service.ShowSettings(viewModel, SettingsPage.Startup);
+
+        Assert.Equal([SettingsPage.Applications, SettingsPage.Startup], window.Navigations);
+        Assert.Equal(2, window.ShowCount);
+    }
 }
