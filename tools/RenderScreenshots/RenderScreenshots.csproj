@@ -1,15 +1,13 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
   <!--
-    Development aid: renders the redesigned WPF surfaces to PNG so the layout can
-    be reviewed against docs/ui-redesign/mockups. Not referenced by the product
-    or the test suite, and not part of the publish output.
+    Development aid: renders the WPF settings surfaces to PNG for layout review.
+    Not referenced by the product or the test suite, and not part of publish.
   -->
   <PropertyGroup>
     <OutputType>WinExe</OutputType>
     <TargetFramework>net10.0-windows</TargetFramework>
     <UseWPF>true</UseWPF>
-    <UseWindowsForms>true</UseWindowsForms>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <RootNamespace>RenderScreenshots</RootNamespace>

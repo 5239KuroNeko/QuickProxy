@@ -1,47 +1,36 @@
+using System.ComponentModel;
 using System.Windows;
-using UiResources = QuickProxy.App.Properties.Resources;
 using Wpf.Ui.Controls;
 
 namespace QuickProxy.App.Views;
 
 /// <summary>
-/// Minimal modal confirmation used by the settings shell for destructive or
-/// unsaved-work decisions. It is a FluentWindow so it shares the same title bar
-/// and backdrop as the rest of the shell, and it never performs an action
-/// itself: it only reports which button the user chose.
+/// Minimal modal confirmation used by the settings shell for unsaved-work
+/// decisions. Fluent so it matches the shell chrome. It only reports which of
+/// the two explicit actions the user chose — there is no cancel/close path.
 /// </summary>
 public partial class ConfirmWindow : FluentWindow
 {
     public ConfirmWindow()
     {
         InitializeComponent();
+        Closing += OnClosing;
     }
 
     /// <summary>
     /// Configures the dialog. <paramref name="primaryText"/> is the affirmative
-    /// action and carries the primary styling; <paramref name="secondaryText"/> is
-    /// the explicit alternative. When secondary matches cancel (or is empty), the
-    /// dialog collapses to a two-button confirm so Cancel is not shown twice.
-    /// Cancelling (Esc or the close box) is always the no-change path.
+    /// action (primary styling); <paramref name="secondaryText"/> is the explicit
+    /// alternative (for example discard). Esc / Alt+F4 cannot dismiss it.
     /// </summary>
     public void Configure(
         string heading,
         string body,
         string primaryText,
-        string secondaryText,
-        string cancelText = "")
+        string secondaryText)
     {
         BodyText.Text = body;
         PrimaryButton.Content = primaryText;
-
-        var cancel = string.IsNullOrEmpty(cancelText) ? UiResources.PromptCancelButton : cancelText;
-        CancelButton.Content = cancel;
-
-        var showSecondary = !string.IsNullOrWhiteSpace(secondaryText) &&
-            !string.Equals(secondaryText.Trim(), cancel.Trim(), StringComparison.Ordinal);
         SecondaryButton.Content = secondaryText;
-        SecondaryButton.Visibility = showSecondary ? Visibility.Visible : Visibility.Collapsed;
-
         Title = heading;
         TitleBar.Title = heading;
     }
@@ -53,13 +42,20 @@ public partial class ConfirmWindow : FluentWindow
 
     private void SecondaryButton_Click(object sender, RoutedEventArgs e) => Close(ConfirmOutcome.Secondary);
 
-    private void CancelButton_Click(object sender, RoutedEventArgs e) => Close(ConfirmOutcome.Cancel);
-
     private void Close(ConfirmOutcome outcome)
     {
         Outcome = outcome;
-        DialogResult = outcome != ConfirmOutcome.Cancel;
+        DialogResult = true;
         Close();
+    }
+
+    private void OnClosing(object? sender, CancelEventArgs e)
+    {
+        // Block system close (Esc / Alt+F4) until Save or Discard is chosen.
+        if (Outcome is null)
+        {
+            e.Cancel = true;
+        }
     }
 }
 
@@ -69,6 +65,4 @@ internal enum ConfirmOutcome
     Primary,
 
     Secondary,
-
-    Cancel,
 }

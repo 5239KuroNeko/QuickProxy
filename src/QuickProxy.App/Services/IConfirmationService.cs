@@ -11,9 +11,10 @@ namespace QuickProxy.App.Services;
 public interface IConfirmationService
 {
     /// <summary>
-    /// Shows a confirmation with an affirmative action, an explicit alternative,
-    /// and a cancel path. Returns <see cref="ConfirmationOutcome.Cancel"/> when
-    /// the user closes the prompt any other way.
+    /// Shows a confirmation with an affirmative action and an explicit
+    /// alternative (for example save vs discard). There is no cancel control on
+    /// the real dialog; <see cref="ConfirmationOutcome.Cancel"/> is reserved for
+    /// test stubs that need a "stay put" path.
     /// </summary>
     ConfirmationOutcome Confirm(
         string heading,
@@ -31,6 +32,6 @@ public enum ConfirmationOutcome
     /// <summary>The explicit alternative (for example "discard changes").</summary>
     Secondary,
 
-    /// <summary>Nothing happens; the caller must keep its current state.</summary>
+    /// <summary>Stay put. Used by test stubs; the real dialog has no cancel control.</summary>
     Cancel,
 }

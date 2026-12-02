@@ -21,8 +21,6 @@ public sealed class LocalizationResourceTests
     private static readonly string[] ProperNouns =
     [
         "AppTitle",
-        "ProxyAddressPlaceholder",
-        "NoProxyPlaceholder",
         "ExecutablePlaceholder",
         "LanguageChineseOption",
         "LanguageEnglishOption",
@@ -114,12 +112,6 @@ public sealed class LocalizationResourceTests
 
         throw new FileNotFoundException($"{name} was not found above {AppContext.BaseDirectory}.");
     }
-
-    private static string[] KeyNames(ResourceSet set) =>
-        set.Cast<System.Collections.DictionaryEntry>()
-            .Select(entry => (string)entry.Key)
-            .Order(StringComparer.Ordinal)
-            .ToArray();
 
     // Explicit culture: the same lookup the application's Resources.Key
     // properties perform with CurrentUICulture.

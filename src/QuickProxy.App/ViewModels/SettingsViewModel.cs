@@ -44,6 +44,7 @@ public sealed class SettingsViewModel : INotifyPropertyChanged
     private readonly IApplicationIconProvider? _iconProvider;
     private readonly IProxyReachabilityProbe _reachabilityProbe;
     private readonly IShortcutResolver _shortcutResolver;
+    private readonly IAppShortcutService _appShortcutService;
 
     private string _proxyAddress;
     private string? _language;
@@ -51,6 +52,8 @@ public sealed class SettingsViewModel : INotifyPropertyChanged
     private int _autoStartDelay;
     private WindowThemePreference _theme;
     private AppEntryEditor? _selectedApplication;
+    private bool? _desktopShortcutSucceeded;
+    private bool? _startMenuShortcutSucceeded;
     private string? _errorMessage;
     private string? _successMessage;
     private bool _isSaving;
@@ -73,7 +76,8 @@ public sealed class SettingsViewModel : INotifyPropertyChanged
         IFileSystem? fileSystem = null,
         IApplicationIconProvider? iconProvider = null,
         IProxyReachabilityProbe? reachabilityProbe = null,
-        IShortcutResolver? shortcutResolver = null)
+        IShortcutResolver? shortcutResolver = null,
+        IAppShortcutService? appShortcutService = null)
     {
         ArgumentNullException.ThrowIfNull(config);
         ArgumentNullException.ThrowIfNull(store);
@@ -93,6 +97,7 @@ public sealed class SettingsViewModel : INotifyPropertyChanged
         _iconProvider = iconProvider ?? new ExecutableIconProvider();
         _reachabilityProbe = reachabilityProbe ?? new TcpProxyReachabilityProbe();
         _shortcutResolver = shortcutResolver ?? new WindowsShortcutResolver();
+        _appShortcutService = appShortcutService ?? new WindowsAppShortcutService();
         _proxyAddress = config.ProxyAddress;
         _language = config.Language;
         _theme = config.Theme;
@@ -104,7 +109,9 @@ public sealed class SettingsViewModel : INotifyPropertyChanged
 
         foreach (var application in config.Applications)
         {
-            Applications.Add(FromEntry(application, _fileSystem, _iconProvider));
+            var editor = FromEntry(application, _fileSystem, _iconProvider);
+            editor.PropertyChanged += OnApplicationEdited;
+            Applications.Add(editor);
         }
 
         foreach (var host in SplitNoProxy(config.NoProxy))
@@ -301,12 +308,43 @@ public sealed class SettingsViewModel : INotifyPropertyChanged
             if (SetField(ref _selectedApplication, value))
             {
                 OnPropertyChanged(nameof(HasSelection));
+                ClearShortcutActionResults();
             }
         }
     }
 
     /// <summary>Drives row-dependent editor/actions so they never look usable when idle.</summary>
     public bool HasSelection => _selectedApplication is not null;
+
+    /// <summary>Null until the user creates a Desktop shortcut; then true/false for button chrome.</summary>
+    public bool? DesktopShortcutSucceeded
+    {
+        get => _desktopShortcutSucceeded;
+        private set
+        {
+            if (SetField(ref _desktopShortcutSucceeded, value))
+            {
+                OnPropertyChanged(nameof(HasDesktopShortcutResult));
+            }
+        }
+    }
+
+    public bool HasDesktopShortcutResult => _desktopShortcutSucceeded.HasValue;
+
+    /// <summary>Null until the user creates a Start Menu shortcut; then true/false for button chrome.</summary>
+    public bool? StartMenuShortcutSucceeded
+    {
+        get => _startMenuShortcutSucceeded;
+        private set
+        {
+            if (SetField(ref _startMenuShortcutSucceeded, value))
+            {
+                OnPropertyChanged(nameof(HasStartMenuShortcutResult));
+            }
+        }
+    }
+
+    public bool HasStartMenuShortcutResult => _startMenuShortcutSucceeded.HasValue;
 
     /// <summary>Whether the editor holds changes that are not in the saved document.</summary>
     public bool IsDirty => _suppressDirty || !DraftMatchesSaved();
@@ -892,6 +930,57 @@ public sealed class SettingsViewModel : INotifyPropertyChanged
     /// <summary>Verifies the selected row's executable on disk.</summary>
     public void VerifySelectedExecutable() => SelectedApplication?.VerifyExecutable();
 
+    /// <summary>Creates a Desktop shortcut that relaunches this app through QuickProxy.</summary>
+    public bool CreateDesktopShortcut() => CreateShortcut(AppShortcutLocation.Desktop);
+
+    /// <summary>Creates a Start Menu shortcut under Programs\QuickProxy.</summary>
+    public bool CreateStartMenuShortcut() => CreateShortcut(AppShortcutLocation.StartMenu);
+
+    private bool CreateShortcut(AppShortcutLocation location)
+    {
+        if (SelectedApplication is not { } selected || !selected.IsConfigured)
+        {
+            ErrorMessage = Resources.SelectApplicationFirstExecutable;
+            SuccessMessage = null;
+            SetShortcutResult(location, succeeded: false);
+            return false;
+        }
+
+        try
+        {
+            var path = _appShortcutService.Create(selected.ToEntry(), location);
+            ErrorMessage = null;
+            SuccessMessage = Resources.ApplicationsShortcutCreated.Replace("{0}", path, StringComparison.Ordinal);
+            SetShortcutResult(location, succeeded: true);
+            return true;
+        }
+        catch (Exception exception)
+        {
+            SuccessMessage = null;
+            ErrorMessage = Resources.ApplicationsShortcutFailed.Replace("{0}", exception.Message, StringComparison.Ordinal);
+            SetShortcutResult(location, succeeded: false);
+            return false;
+        }
+    }
+
+    private void SetShortcutResult(AppShortcutLocation location, bool succeeded)
+    {
+        if (location == AppShortcutLocation.Desktop)
+        {
+            DesktopShortcutSucceeded = succeeded;
+        }
+        else
+        {
+            StartMenuShortcutSucceeded = succeeded;
+        }
+    }
+
+    private void ClearShortcutActionResults()
+    {
+        DesktopShortcutSucceeded = null;
+        StartMenuShortcutSucceeded = null;
+    }
+
     /// <summary>
     /// Restores the editor to the saved document. Language and theme are part of
     /// the draft, so reverting must reset them too, not just the text fields.
@@ -915,7 +1004,10 @@ public sealed class SettingsViewModel : INotifyPropertyChanged
             Applications.Clear();
             foreach (var application in _savedConfig.Applications)
             {
-                var editor = FromEntry(application);
+                // Same wiring as the initial load: omit the icon provider and
+                // reverted rows silently fall back to monograms forever.
+                var editor = FromEntry(application, _fileSystem, _iconProvider);
+                editor.PropertyChanged += OnApplicationEdited;
                 Applications.Add(editor);
             }
 

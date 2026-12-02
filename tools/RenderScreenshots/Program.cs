@@ -1,5 +1,4 @@
-// Renders the redesigned QuickProxy surfaces to PNG files so the layout can be
-// reviewed against docs/ui-redesign/mockups without launching the tray app.
+// Renders QuickProxy settings surfaces to PNG without launching the tray app.
 //
 // This is a development aid, not part of the product or the test suite.
 // Run:  dotnet run --project tools/RenderScreenshots -c Debug
@@ -131,7 +130,6 @@ internal static class Program
             (SettingsPage.Proxy, "settings-proxy"),
             (SettingsPage.Applications, "settings-applications"),
             (SettingsPage.Startup, "settings-startup"),
-            (SettingsPage.Help, "settings-help"),
         })
         {
             window.NavigateTo(page);

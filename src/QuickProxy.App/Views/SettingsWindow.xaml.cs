@@ -64,16 +64,7 @@ public partial class SettingsWindow : FluentWindow
     /// <summary>Opens a specific page; used by in-page cross links and the shell.</summary>
     public void NavigateTo(SettingsPage page) => ApplyNavigationSelection(page, raiseEvent: false);
 
-    private void OnLoaded(object sender, RoutedEventArgs e)
-    {
-        ConfigPathText.Text = System.IO.Path.Combine(
-            QuickProxy.App.Configuration.ConfigDirectoryResolver.Resolve(),
-            "quickproxy.json");
-        ConfigPathText.ToolTip = ConfigPathText.Text;
-        ConfigBackupText.Text = "quickproxy.json.bak";
-        ConfigBackupText.ToolTip = ConfigBackupText.Text;
-        SyncPages();
-    }
+    private void OnLoaded(object sender, RoutedEventArgs e) => SyncPages();
 
     private void OnDataContextChanged(object sender, DependencyPropertyChangedEventArgs e)
     {
@@ -154,7 +145,6 @@ public partial class SettingsWindow : FluentWindow
             "Proxy" => SettingsPage.Proxy,
             "Applications" => SettingsPage.Applications,
             "Startup" => SettingsPage.Startup,
-            "Help" => SettingsPage.Help,
             _ => SettingsPage.Overview,
         };
 
@@ -190,7 +180,9 @@ public partial class SettingsWindow : FluentWindow
                 return;
             }
 
-            // Discard: fall through and switch, the draft is intentionally lost.
+            // Discard: restore the last saved document before leaving the page.
+            ViewModel.RevertChanges();
+            SyncPages();
         }
 
         ApplyNavigationSelection(page, raiseEvent: false);
@@ -229,7 +221,6 @@ public partial class SettingsWindow : FluentWindow
         SettingsPage.Proxy => NavProxyItem,
         SettingsPage.Applications => NavApplicationsItem,
         SettingsPage.Startup => NavStartupItem,
-        SettingsPage.Help => NavHelpItem,
         _ => NavOverviewItem,
     };
 
@@ -246,7 +237,6 @@ public partial class SettingsWindow : FluentWindow
                 SettingsPage.Proxy => NavProxyItem,
                 SettingsPage.Applications => NavApplicationsItem,
                 SettingsPage.Startup => NavStartupItem,
-                SettingsPage.Help => NavHelpItem,
                 _ => NavOverviewItem,
             };
 
@@ -261,10 +251,6 @@ public partial class SettingsWindow : FluentWindow
         ProxyPage.Visibility = page == SettingsPage.Proxy ? Visibility.Visible : Visibility.Collapsed;
         ApplicationsPage.Visibility = page == SettingsPage.Applications ? Visibility.Visible : Visibility.Collapsed;
         StartupPage.Visibility = page == SettingsPage.Startup ? Visibility.Visible : Visibility.Collapsed;
-        HelpPage.Visibility = page == SettingsPage.Help ? Visibility.Visible : Visibility.Collapsed;
-
-        // Help is read-only; showing a save bar there would imply it needs saving.
-        ActionBar.Visibility = page == SettingsPage.Help ? Visibility.Collapsed : Visibility.Visible;
 
         // "Add program" only means something on the page that lists programs.
         AddApplicationActionButton.Visibility = page == SettingsPage.Applications
@@ -574,27 +560,16 @@ public partial class SettingsWindow : FluentWindow
         }
     }
 
-    private async void RemoveApplicationButton_Click(object sender, RoutedEventArgs e)
+    private void RemoveApplicationButton_Click(object sender, RoutedEventArgs e)
     {
         if (ViewModel is not { } viewModel || viewModel.SelectedApplication is not { } selected)
         {
             return;
         }
 
-        var outcome = Confirmation.Confirm(
-            UiResources.ApplicationsRemoveConfirmTitle,
-            UiResources.ApplicationsRemoveConfirmBody.Replace("{0}", selected.DisplayName, StringComparison.Ordinal),
-            UiResources.ApplicationsRemoveButton,
-            UiResources.PromptCancelButton);
-
-        if (outcome == ConfirmationOutcome.Primary)
-        {
-            viewModel.RemoveApplication(selected);
-            SyncQuickLaunch();
-            SyncBypassList();
-        }
-
-        await Task.CompletedTask;
+        viewModel.RemoveApplication(selected);
+        SyncQuickLaunch();
+        SyncBypassList();
     }
 
     private void BrowseExecutableButton_Click(object sender, RoutedEventArgs e) => ViewModel?.BrowseExecutable(this);
@@ -603,6 +578,12 @@ public partial class SettingsWindow : FluentWindow
         ViewModel?.BrowseWorkingDirectory(this);
 
     private void VerifyPathButton_Click(object sender, RoutedEventArgs e) => ViewModel?.VerifySelectedExecutable();
+
+    private void CreateDesktopShortcut_Click(object sender, RoutedEventArgs e) =>
+        ViewModel?.CreateDesktopShortcut();
+
+    private void CreateStartMenuShortcut_Click(object sender, RoutedEventArgs e) =>
+        ViewModel?.CreateStartMenuShortcut();
 
     private void MoveUpButton_Click(object sender, RoutedEventArgs e) => ViewModel?.MoveSelectedUp();
 
@@ -617,8 +598,8 @@ public partial class SettingsWindow : FluentWindow
             return;
         }
 
-        // Unsaved work must not vanish silently: ask once, and let the user save,
-        // discard, or stay. Cancelling the close is always the no-change path.
+        // Unsaved work must not vanish silently: save or discard. Cancel is only
+        // reachable from test stubs; the real dialog has no cancel control.
         if (ViewModel is { IsDirty: true } viewModel)
         {
             var outcome = Confirmation.Confirm(
@@ -640,6 +621,10 @@ public partial class SettingsWindow : FluentWindow
                 _ = SaveAndCloseAsync(viewModel);
                 return;
             }
+
+            // Discard: restore saved state so reopening the window is clean.
+            viewModel.RevertChanges();
+            SyncPages();
         }
 
         e.Cancel = true;

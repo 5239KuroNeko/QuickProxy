@@ -67,50 +67,21 @@
   <data name="SettingsWindowTitle" xml:space="preserve">
     <value>QuickProxy 設定</value>
   </data>
-  <data name="SettingsProxySectionTitle" xml:space="preserve">
-    <value>プロキシ設定</value>
-  </data>
-  <data name="SettingsProxySectionDescription" xml:space="preserve">
-    <value>保存したアドレスは環境変数コマンドと起動するソフトに使われます。システムプロキシの切り替えは本ツールでのみ個別に確認します。</value>
-  </data>
   <data name="ProxyAddressLabel" xml:space="preserve">
     <value>HTTP プロキシアドレス</value>
   </data>
-  <data name="ProxyAddressPlaceholder" xml:space="preserve">
-    <value>http://127.0.0.1:7890</value>
-  </data>
+  
   <data name="ProxyAddressHint" xml:space="preserve">
     <value>認証情報やパスのない HTTP アドレスまたは host:port のみ受け付けます。HTTPS 接続もこの HTTP プロキシを使用します。</value>
   </data>
-  <data name="NoProxyLabel" xml:space="preserve">
-    <value>直接接続アドレス一覧</value>
-  </data>
-  <data name="NoProxyPlaceholder" xml:space="preserve">
-    <value>localhost,127.0.0.1,::1</value>
-  </data>
-  <data name="NoProxyHint" xml:space="preserve">
-    <value>プロキシを迂回するカンマ区切りのアドレスです。既定で localhost、127.0.0.1、::1 が含まれます。</value>
-  </data>
-  <data name="ApplicationsSectionTitle" xml:space="preserve">
-    <value>よく使うソフト</value>
-  </data>
-  <data name="ApplicationsSectionDescription" xml:space="preserve">
-    <value>環境変数を読み込むプログラムのみ対応しています。システムプロキシ方式のソフトには対応しません。</value>
-  </data>
-  <data name="AddButton" xml:space="preserve">
-    <value>追加</value>
-  </data>
-  <data name="DeleteButton" xml:space="preserve">
-    <value>削除</value>
-  </data>
+  
+  
+  
   <data name="MoveUpButton" xml:space="preserve">
     <value>上へ</value>
   </data>
   <data name="MoveDownButton" xml:space="preserve">
     <value>下へ</value>
-  </data>
-  <data name="BrowseButton" xml:space="preserve">
-    <value>参照...</value>
   </data>
   <data name="NoApplicationSelected" xml:space="preserve">
     <value>ソフトが選択されていません。「追加」で新規作成するか、左の一覧から項目を選んでから編集してください。</value>
@@ -130,53 +101,12 @@
   <data name="ArgumentsLabel" xml:space="preserve">
     <value>起動引数（CMD を経由しない Windows の生の文字列）</value>
   </data>
-  <data name="ArgumentsPlaceholder" xml:space="preserve">
-    <value>空でも可</value>
-  </data>
+  
   <data name="WorkingDirectoryLabel" xml:space="preserve">
     <value>作業ディレクトリ（空欄可、既定はプログラムのあるフォルダー）</value>
   </data>
-  <data name="OptionalPlaceholder" xml:space="preserve">
-    <value>空でも可</value>
-  </data>
   <data name="SaveButton" xml:space="preserve">
     <value>設定を保存</value>
-  </data>
-  <data name="FirstUseSectionTitle" xml:space="preserve">
-    <value>初回利用と制限事項</value>
-  </data>
-  <data name="FirstUseSingleInstance" xml:space="preserve">
-    <value>• 単一インスタンス：二重起動は既存の設定ウィンドウを表示するだけで、2 つ目のトレイアイコンは作成せず、終了時にプロキシを二重に無効化しません。</value>
-  </data>
-  <data name="FirstUseEnvironmentVariables" xml:space="preserve">
-    <value>• 環境変数コマンドと起動するソフトは保存済みアドレスを使い、システムプロキシのオン／オフとは独立しています。本ツールはグローバル環境変数を変更せず、継承した ALL_PROXY/NO_PROXY を消去しません。</value>
-  </data>
-  <data name="FirstUseLaunchInjection" xml:space="preserve">
-    <value>• ソフトの起動時は HTTP_PROXY/HTTPS_PROXY/NO_PROXY 環境変数のみを注入します。起動中のソフトは古いプロセスを再利用して新しい環境変数を無視する場合があります。</value>
-  </data>
-  <data name="FirstUseExitVerification" xml:space="preserve">
-    <value>• 正常終了時は現在のユーザーのシステムプロキシの無効化を確認し、失敗した場合は再試行できるようツールを残します。強制終了、クラッシュ、停電時のお片付けは保証できません。</value>
-  </data>
-  <data name="FirstUseManualProxyOnly" xml:space="preserve">
-    <value>• 手動プロキシ（ProxyEnable/ProxyServer）のみを管理します。PAC、自動検出、WinHTTP、接続ごとの設定は対象外であり、このスイッチはすべての通信がこのプロキシを通ることを意味しません。</value>
-  </data>
-  <data name="FirstUseConfigurationRecovery" xml:space="preserve">
-    <value>• 設定が破損しても黙ってリセットしません。最新バックアップの復元、明示的なリセット（破損した原本はコピーを保持）、またはキャンセルして終了を選択できます。書き込めない場合は別の場所に黙って保存しません。</value>
-  </data>
-  <data name="WindowThemeLabel" xml:space="preserve">
-    <value>ウィンドウのテーマ</value>
-  </data>
-  <data name="ThemeSystemOption" xml:space="preserve">
-    <value>現在のシステムテーマを使用</value>
-  </data>
-  <data name="ThemeLightOption" xml:space="preserve">
-    <value>ライト</value>
-  </data>
-  <data name="ThemeDarkOption" xml:space="preserve">
-    <value>ダーク</value>
-  </data>
-  <data name="LanguageLabel" xml:space="preserve">
-    <value>表示言語</value>
   </data>
   <data name="LanguageSystemOption" xml:space="preserve">
     <value>システムに従う</value>
@@ -190,14 +120,9 @@
   <data name="LanguageJapaneseOption" xml:space="preserve">
     <value>日本語</value>
   </data>
-  <data name="LanguageRestartHint" xml:space="preserve">
-    <value>言語の変更は QuickProxy の再起動後に反映されます。</value>
-  </data>
+  
   <data name="SavedLanguageRestartRequired" xml:space="preserve">
     <value>表示言語を変更しました。QuickProxy の再起動後に反映されます。</value>
-  </data>
-  <data name="SettingsFooter" xml:space="preserve">
-    <value>QuickProxy · ポータブルなトレイツール · 設定はプログラムフォルダーに保存されます</value>
   </data>
   <data name="UnnamedApplication" xml:space="preserve">
     <value>新しいソフト（名前未設定）</value>
@@ -313,9 +238,6 @@
   <data name="MenuManageApplications" xml:space="preserve">
     <value>よく使うソフトを管理</value>
   </data>
-  <data name="MenuProxySettings" xml:space="preserve">
-    <value>プロキシ設定</value>
-  </data>
   <data name="MenuExit" xml:space="preserve">
     <value>終了</value>
   </data>
@@ -418,23 +340,11 @@
   <data name="PromptExplanationEnable" xml:space="preserve">
     <value>保存済みアドレスに切り替えて有効にするか、現在の外部アドレスのまま有効にできます。キャンセルするとシステムプロキシは変更されません。</value>
   </data>
-  <data name="PromptUseSavedEnableButton" xml:space="preserve">
-    <value>ツールのアドレスで有効にする</value>
-  </data>
   <data name="PromptHeadingEnabled" xml:space="preserve">
     <value>システムプロキシは有効ですが、アドレスが保存済みアドレスと異なります</value>
   </data>
   <data name="PromptExplanationEnabled" xml:space="preserve">
     <value>保存済みアドレスに戻す（有効状態は変えません）か、現在の外部アドレスを保持できます。保持してもツールの設定は変更されません。</value>
-  </data>
-  <data name="PromptUseSavedButton" xml:space="preserve">
-    <value>ツールのアドレスに戻す</value>
-  </data>
-  <data name="PromptObservedLabel" xml:space="preserve">
-    <value>システムの実際のアドレス</value>
-  </data>
-  <data name="PromptDesiredLabel" xml:space="preserve">
-    <value>ツールの保存アドレス</value>
   </data>
   <data name="PromptEmptyAddress" xml:space="preserve">
     <value>(empty)</value>
@@ -442,20 +352,9 @@
   <data name="PromptCancelButton" xml:space="preserve">
     <value>キャンセル</value>
   </data>
-  <data name="PromptFootnote" xml:space="preserve">
-    <value>明示的に選択した場合のみシステムプロキシに書き込みます。このウィンドウを閉じるか Esc を押すとキャンセルとなり、アドレスは戻りません。</value>
-  </data>
+  
   <data name="MenuAutoStart" xml:space="preserve">
     <value>Windows 起動時に開始</value>
-  </data>
-  <data name="AutoStartLabel" xml:space="preserve">
-    <value>Windows 起動時に開始</value>
-  </data>
-  <data name="AutoStartDelayLabel" xml:space="preserve">
-    <value>遅延</value>
-  </data>
-  <data name="AutoStartDelayUnit" xml:space="preserve">
-    <value>秒</value>
   </data>
   <data name="AutoStartEnabled" xml:space="preserve">
     <value>自動起動を有効にしました。</value>
@@ -469,23 +368,29 @@
   <data name="ApplicationsAddAnotherHint" xml:space="preserve">
     <value>.exe、および .exe を指す .lnk ショートカットに対応</value>
   </data>
-  <data name="ApplicationsAddAnotherTitle" xml:space="preserve">
-    <value>別のプログラムを追加</value>
-  </data>
   <data name="ApplicationsAddButton" xml:space="preserve">
     <value>アプリを追加</value>
+  </data>
+  <data name="ApplicationsShortcutFailed" xml:space="preserve">
+    <value>ショートカットを作成できませんでした: {0}</value>
+  </data>
+  <data name="ApplicationsCreateDesktopShortcut" xml:space="preserve">
+    <value>デスクトップにショートカットを作成</value>
+  </data>
+  <data name="LaunchAppNotFound" xml:space="preserve">
+    <value>設定にアプリ {0} が見つかりません。QuickProxy からショートカットを作り直してください。</value>
+  </data>
+  <data name="ApplicationsShortcutCreated" xml:space="preserve">
+    <value>ショートカットを作成しました: {0}</value>
+  </data>
+  <data name="ApplicationsCreateStartMenuShortcut" xml:space="preserve">
+    <value>スタートメニューにショートカットを作成</value>
   </data>
   <data name="ApplicationsArgumentsPlaceholder" xml:space="preserve">
     <value>任意。Windows の生の引数として渡されます</value>
   </data>
-  <data name="ApplicationsCountFormat" xml:space="preserve">
-    <value>{0} 件</value>
-  </data>
   <data name="ApplicationsDetailSubtitle" xml:space="preserve">
     <value>起動方法とプロキシ環境を編集します</value>
-  </data>
-  <data name="ApplicationsEmptyList" xml:space="preserve">
-    <value>アプリがまだ設定されていません。「アプリを追加」から始めてください。</value>
   </data>
   <data name="ApplicationsExecutableHint" xml:space="preserve">
     <value>.exe、またはそれを指す .lnk を選べます。保存されるのは常に解決後のプログラムパスです。</value>
@@ -508,12 +413,6 @@
   <data name="ApplicationsRemoveButton" xml:space="preserve">
     <value>削除</value>
   </data>
-  <data name="ApplicationsRemoveConfirmBody" xml:space="preserve">
-    <value>「{0}」を削除しますか？保存すると反映されます。</value>
-  </data>
-  <data name="ApplicationsRemoveConfirmTitle" xml:space="preserve">
-    <value>アプリを削除</value>
-  </data>
   <data name="ApplicationsStatusConfigured" xml:space="preserve">
     <value>設定済み</value>
   </data>
@@ -521,10 +420,16 @@
     <value>要確認</value>
   </data>
   <data name="ApplicationsVerifyMissing" xml:space="preserve">
-    <value>この実行ファイルが見つかりません。パスを選び直してください。</value>
+    <value>確認失敗</value>
   </data>
   <data name="ApplicationsVerifyOk" xml:space="preserve">
-    <value>パスは有効で、起動できます。</value>
+    <value>確認成功</value>
+  </data>
+  <data name="ApplicationsShortcutOk" xml:space="preserve">
+    <value>作成成功</value>
+  </data>
+  <data name="ApplicationsShortcutFail" xml:space="preserve">
+    <value>作成失敗</value>
   </data>
   <data name="ApplicationsVerifyPathButton" xml:space="preserve">
     <value>パスを確認</value>
@@ -537,117 +442,6 @@
   </data>
   <data name="BrowseExecutableButton" xml:space="preserve">
     <value>参照</value>
-  </data>
-  <data name="HelpBannerBody" xml:space="preserve">
-    <value>システムプロキシを有効にしても、すべての通信がそこを通るわけではありません。PAC、WinHTTP、実行中のプロセスも考慮してください。</value>
-  </data>
-  <data name="HelpBannerTitle" xml:space="preserve">
-    <value>QuickProxy は手動 HTTP プロキシの状態だけを管理します</value>
-  </data>
-  <data name="HelpConfigBackupLabel" xml:space="preserve">
-    <value>バックアップ</value>
-  </data>
-  <data name="HelpConfigDescription" xml:space="preserve">
-    <value>書き込み可能な設定フォルダーに保存され、他の場所へは移しません</value>
-  </data>
-  <data name="HelpConfigPathLabel" xml:space="preserve">
-    <value>パス</value>
-  </data>
-  <data name="HelpConfigSensitiveLabel" xml:space="preserve">
-    <value>機密情報</value>
-  </data>
-  <data name="HelpConfigSensitiveValue" xml:space="preserve">
-    <value>パスワードは保存しません</value>
-  </data>
-  <data name="HelpConfigTitle" xml:space="preserve">
-    <value>設定ファイル</value>
-  </data>
-  <data name="HelpConfigUnwritableHint" xml:space="preserve">
-    <value>書き込めない場合でも別の場所に保存し直すことはありません。ポータブルフォルダーは現在のユーザーが書き込める場所に置いてください。</value>
-  </data>
-  <data name="HelpConfigVersionLabel" xml:space="preserve">
-    <value>バージョン</value>
-  </data>
-  <data name="HelpConfigWriteLabel" xml:space="preserve">
-    <value>書き込み方法</value>
-  </data>
-  <data name="HelpConfigWriteValue" xml:space="preserve">
-    <value>一時ファイルとアトミック置換</value>
-  </data>
-  <data name="HelpFaqDescription" xml:space="preserve">
-    <value>よくある質問の詳しい説明</value>
-  </data>
-  <data name="HelpFaqEnvironmentTitle" xml:space="preserve">
-    <value>環境変数コマンドはグローバル設定を変更しますか？</value>
-  </data>
-  <data name="HelpFaqExitTitle" xml:space="preserve">
-    <value>QuickProxy の終了時には何が行われますか？</value>
-  </data>
-  <data name="HelpFaqRunningTitle" xml:space="preserve">
-    <value>起動したアプリがプロキシ設定を無視するのはなぜですか？</value>
-  </data>
-  <data name="HelpFaqSingleTitle" xml:space="preserve">
-    <value>QuickProxy を二重に起動するとどうなりますか？</value>
-  </data>
-  <data name="HelpFaqTitle" xml:space="preserve">
-    <value>よくある質問</value>
-  </data>
-  <data name="HelpFaqTrafficTitle" xml:space="preserve">
-    <value>システムプロキシを有効にしても一部の通信が経由しないのはなぜですか？</value>
-  </data>
-  <data name="HelpLimitExitBody" xml:space="preserve">
-    <value>通常の終了ではプロキシが無効になったことを確認しますが、強制終了・クラッシュ・停電では保証できません。</value>
-  </data>
-  <data name="HelpLimitExitTitle" xml:space="preserve">
-    <value>終了と後片付け</value>
-  </data>
-  <data name="HelpLimitManualBody" xml:space="preserve">
-    <value>PAC、自動検出、WinHTTP、接続ごとのプロキシは管理しません。</value>
-  </data>
-  <data name="HelpLimitManualTitle" xml:space="preserve">
-    <value>手動プロキシの範囲</value>
-  </data>
-  <data name="HelpLimitRunningBody" xml:space="preserve">
-    <value>単一インスタンスのプログラムは既存プロセスを再利用し、新しく設定した環境変数を無視することがあります。</value>
-  </data>
-  <data name="HelpLimitRunningTitle" xml:space="preserve">
-    <value>実行中のアプリ</value>
-  </data>
-  <data name="HelpLimitTerminalBody" xml:space="preserve">
-    <value>貼り付けたターミナルとその子プロセスだけに作用します。</value>
-  </data>
-  <data name="HelpLimitTerminalTitle" xml:space="preserve">
-    <value>ターミナル環境</value>
-  </data>
-  <data name="HelpLimitsDescription" xml:space="preserve">
-    <value>ここには要点だけを示します。質問を展開すると詳しい説明が表示されます。</value>
-  </data>
-  <data name="HelpLimitsTitle" xml:space="preserve">
-    <value>既知の制限</value>
-  </data>
-  <data name="HelpPageSubtitle" xml:space="preserve">
-    <value>QuickProxy が管理する設定と、ご自身で対応が必要な状況を説明します。</value>
-  </data>
-  <data name="HelpPageTitle" xml:space="preserve">
-    <value>ヘルプと制限</value>
-  </data>
-  <data name="HelpRecoveryDescription" xml:space="preserve">
-    <value>設定が壊れても黙ってリセットしません</value>
-  </data>
-  <data name="HelpRecoveryStep1" xml:space="preserve">
-    <value>まず直近の有効なバックアップを復元します。</value>
-  </data>
-  <data name="HelpRecoveryStep2" xml:space="preserve">
-    <value>リセットの前に、破損したファイルの独立したコピーを保持します。</value>
-  </data>
-  <data name="HelpRecoveryStep3" xml:space="preserve">
-    <value>復旧できない場合は中止し、既存のファイルをそのまま残せます。</value>
-  </data>
-  <data name="HelpRecoveryTitle" xml:space="preserve">
-    <value>復旧の方針</value>
-  </data>
-  <data name="LanguageCurrentLabel" xml:space="preserve">
-    <value>現在の選択</value>
   </data>
   <data name="LanguageDisplayLabel" xml:space="preserve">
     <value>表示言語</value>
@@ -669,9 +463,6 @@
   </data>
   <data name="NavApplications" xml:space="preserve">
     <value>よく使うアプリ</value>
-  </data>
-  <data name="NavHelp" xml:space="preserve">
-    <value>ヘルプと制限</value>
   </data>
   <data name="NavOverview" xml:space="preserve">
     <value>概要</value>
@@ -730,9 +521,6 @@
   <data name="OverviewNoApplicationsHint" xml:space="preserve">
     <value>アプリがまだ設定されていません。追加すると、ここやトレイパネルから起動できます。</value>
   </data>
-  <data name="OverviewNoProxyCountFormat" xml:space="preserve">
-    <value>{0} 件</value>
-  </data>
   <data name="OverviewNoProxyHint" xml:space="preserve">
     <value>これらの宛先は保存済み HTTP プロキシを使用しません。</value>
   </data>
@@ -744,9 +532,6 @@
   </data>
   <data name="OverviewProxyModeLabel" xml:space="preserve">
     <value>プロキシ方式</value>
-  </data>
-  <data name="OverviewProxyModeManual" xml:space="preserve">
-    <value>手動 HTTP</value>
   </data>
   <data name="OverviewQuickLaunchTitle" xml:space="preserve">
     <value>クイック起動</value>
@@ -768,9 +553,6 @@
   </data>
   <data name="PageEyebrowConfig" xml:space="preserve">
     <value>設定</value>
-  </data>
-  <data name="PageEyebrowHelp" xml:space="preserve">
-    <value>説明</value>
   </data>
   <data name="PageEyebrowOverview" xml:space="preserve">
     <value>QUICKPROXY</value>
@@ -802,14 +584,8 @@
   <data name="PanelManageButton" xml:space="preserve">
     <value>管理する</value>
   </data>
-  <data name="PanelMoreTooltip" xml:space="preserve">
-    <value>その他の操作</value>
-  </data>
   <data name="PanelNoApplicationsHint" xml:space="preserve">
     <value>アプリがまだ設定されていません。設定から追加できます。</value>
-  </data>
-  <data name="PanelOpenSettingsTooltip" xml:space="preserve">
-    <value>設定ウィンドウを開く</value>
   </data>
   <data name="PanelPacNotice" xml:space="preserve">
     <value>自動構成/PAC を検出しました。手動プロキシの切り替えはすべての通信を対象にしません。</value>
@@ -820,14 +596,8 @@
   <data name="PanelSubtitleMac" xml:space="preserve">
     <value>システムプロキシ · 実行中</value>
   </data>
-  <data name="PromptExplanationTwoAddresses" xml:space="preserve">
-    <value>システムプロキシと QuickProxy が保存したアドレスが一致しません。どちらを使うかを選ぶとシステムプロキシが有効になります。</value>
-  </data>
   <data name="PromptFootnoteTwoAddresses" xml:space="preserve">
     <value>選択するまでシステム設定には書き込みません。ウィンドウを閉じるか Esc を押すとキャンセルになります。</value>
-  </data>
-  <data name="PromptHeadingTwoAddresses" xml:space="preserve">
-    <value>異なるプロキシアドレスが 2 つ検出されました</value>
   </data>
   <data name="PromptKeepCurrentChoiceBody" xml:space="preserve">
     <value>既存のアドレスはそのままにし、システムプロキシだけを有効にします。QuickProxy の保存設定は変更されません。</value>
@@ -875,10 +645,10 @@
     <value>確認中…</value>
   </data>
   <data name="ProxyProbeReachable" xml:space="preserve">
-    <value>プロキシのポートに接続できました</value>
+    <value>利用可能</value>
   </data>
   <data name="ProxyProbeUnreachable" xml:space="preserve">
-    <value>プロキシのポートに接続できません</value>
+    <value>利用不可</value>
   </data>
   <data name="ProxyProbeNeedValidAddress" xml:space="preserve">
     <value>先に有効なプロキシアドレスを入力してください</value>
@@ -928,9 +698,6 @@
   <data name="ProxyRemoveAddressTooltip" xml:space="preserve">
     <value>このバイパスアドレスを削除</value>
   </data>
-  <data name="ProxyRequiredBadge" xml:space="preserve">
-    <value>必須</value>
-  </data>
   <data name="ProxySystemCurrentSubtitle" xml:space="preserve">
     <value>直近の実測値に基づきます</value>
   </data>
@@ -953,13 +720,7 @@
     <value>未保存の変更を破棄しますか？</value>
   </data>
   <data name="SaveBarRevertButton" xml:space="preserve">
-    <value>変更を元に戻す</value>
-  </data>
-  <data name="SaveBarSaveButton" xml:space="preserve">
-    <value>設定を保存</value>
-  </data>
-  <data name="SaveBarSaved" xml:space="preserve">
-    <value>設定を保存しました</value>
+    <value>変更を破棄</value>
   </data>
   <data name="SaveBarSaving" xml:space="preserve">
     <value>設定を保存しています…</value>

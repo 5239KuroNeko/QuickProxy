@@ -1,4 +1,3 @@
-using QuickProxy.App.Properties;
 using QuickProxy.App.Services;
 
 namespace QuickProxy.App.Views;
@@ -34,22 +33,17 @@ public sealed class ConfirmWindowService : IConfirmationService
             window.WindowStartupLocation = System.Windows.WindowStartupLocation.CenterScreen;
         }
 
-        window.Configure(
-            heading,
-            body,
-            primaryText,
-            secondaryText,
-            QuickProxy.App.Properties.Resources.PromptCancelButton);
+        window.Configure(heading, body, primaryText, secondaryText);
 
-        return window.ShowDialog() switch
+        // The window only closes via Save/Discard, so a false DialogResult is a
+        // defensive fallback rather than a user-facing cancel path.
+        if (window.ShowDialog() != true)
         {
-            true => Blocker(window),
-            _ => ConfirmationOutcome.Cancel,
-        };
+            return ConfirmationOutcome.Cancel;
+        }
 
-        static ConfirmationOutcome Blocker(ConfirmWindow window) =>
-            window.Outcome == ConfirmOutcome.Primary
-                ? ConfirmationOutcome.Primary
-                : ConfirmationOutcome.Secondary;
+        return window.Outcome == ConfirmOutcome.Primary
+            ? ConfirmationOutcome.Primary
+            : ConfirmationOutcome.Secondary;
     }
 }

@@ -21,10 +21,12 @@
             <RowDefinition Height="Auto" />
         </Grid.RowDefinitions>
 
+        <!-- Close is disabled: unsaved prompts require an explicit Save or Discard. -->
         <ui:TitleBar x:Name="TitleBar"
                      Grid.Row="0"
                      ShowMaximize="False"
-                     ShowMinimize="False" />
+                     ShowMinimize="False"
+                     ShowClose="False" />
 
         <!-- Title lives in the TitleBar; body is the only content block. -->
         <TextBlock x:Name="BodyText"
@@ -38,12 +40,6 @@
                     Orientation="Horizontal"
                     HorizontalAlignment="Right"
                     Margin="20,16,20,16">
-            <Button x:Name="CancelButton"
-                    Style="{StaticResource Qp.SubtleButton}"
-                    Click="CancelButton_Click"
-                    Margin="0,0,8,0"
-                    MinHeight="32"
-                    Padding="12,6" />
             <Button x:Name="SecondaryButton"
                     Style="{StaticResource Qp.SecondaryButton}"
                     Click="SecondaryButton_Click"

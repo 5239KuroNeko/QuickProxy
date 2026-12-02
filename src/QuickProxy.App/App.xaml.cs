@@ -22,9 +22,16 @@ public partial class App : System.Windows.Application
     {
         base.OnStartup(e);
 
-        // Parse startup arguments before any UI is created so that --minimized
-        // and --delay are honoured even on the very first window.
+        // Parse startup arguments before any UI is created so that --minimized,
+        // --delay and --launch-app are honoured even on the very first window.
         var startupArgs = StartupArgs.Parse(e.Args);
+
+        // Shortcut launches must not take the tray single-instance mutex.
+        if (startupArgs.LaunchAppId is { } launchAppId)
+        {
+            Shutdown(HeadlessApplicationLauncher.Run(launchAppId));
+            return;
+        }
 
         try
         {
@@ -130,31 +137,6 @@ public partial class App : System.Windows.Application
             // Same rationale as the language: the recovery prompt owns the
             // failure, and a theme is never a reason to block startup.
             return WindowThemePreference.System;
-        }
-    }
-
-    /// <summary>Startup arguments passed on the command line by the auto-start shortcut.</summary>
-    private sealed record StartupArgs(bool Minimized, int DelaySeconds)
-    {
-        public static StartupArgs Parse(string[] args)
-        {
-            var minimized = false;
-            var delay = 0;
-            foreach (var arg in args)
-            {
-                if (string.Equals(arg, "--minimized", StringComparison.OrdinalIgnoreCase))
-                {
-                    minimized = true;
-                }
-                else if (arg.StartsWith("--delay=", StringComparison.OrdinalIgnoreCase) &&
-                         int.TryParse(arg["--delay=".Length..], out var parsed) &&
-                         parsed is >= 0 and <= 300)
-                {
-                    delay = parsed;
-                }
-            }
-
-            return new StartupArgs(minimized, delay);
         }
     }
 

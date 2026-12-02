@@ -59,14 +59,13 @@ public sealed class SettingsWindowUiTests
                     : item.Content as string ?? string.Empty)
                 .ToArray();
 
-            Assert.Equal(5, labels.Length);
+            Assert.Equal(4, labels.Length);
             Assert.Equal(
                 [
                     Resources.NavOverview,
                     Resources.NavProxy,
                     Resources.NavApplications,
                     Resources.NavStartup,
-                    Resources.NavHelp,
                 ],
                 labels);
 
@@ -93,7 +92,7 @@ public sealed class SettingsWindowUiTests
     }
 
     [Fact]
-    public void NavigatingSwitchesTheVisiblePageAndHidesTheHelpActionBar()
+    public void NavigatingSwitchesTheVisiblePage()
     {
         _host.Run(() =>
         {
@@ -103,13 +102,10 @@ public sealed class SettingsWindowUiTests
             var overview = WpfVisualTree.RequireNamed<ScrollViewer>(window, "OverviewPage");
             var proxy = WpfVisualTree.RequireNamed<ScrollViewer>(window, "ProxyPage");
             var startup = WpfVisualTree.RequireNamed<ScrollViewer>(window, "StartupPage");
-            var help = WpfVisualTree.RequireNamed<ScrollViewer>(window, "HelpPage");
-            var actionBar = WpfVisualTree.RequireNamed<Border>(window, "ActionBar");
             var navigation = WpfVisualTree.RequireNamed<ListBox>(window, "NavigationList");
 
             Assert.Equal(Visibility.Visible, overview.Visibility);
             Assert.Equal(Visibility.Collapsed, proxy.Visibility);
-            Assert.Equal(Visibility.Visible, actionBar.Visibility);
 
             navigation.SelectedIndex = 1;
             _host.Pump();
@@ -120,12 +116,6 @@ public sealed class SettingsWindowUiTests
             navigation.SelectedIndex = 3;
             _host.Pump();
             Assert.Equal(Visibility.Visible, startup.Visibility);
-
-            // The help page is read-only: a save bar there would imply it needs saving.
-            navigation.SelectedIndex = 4;
-            _host.Pump();
-            Assert.Equal(Visibility.Visible, help.Visibility);
-            Assert.Equal(Visibility.Collapsed, actionBar.Visibility);
         });
     }
 
@@ -425,28 +415,12 @@ public sealed class SettingsWindowUiTests
             Assert.Equal(First.Id, viewModel.SelectedApplication!.Id);
             Assert.Equal(1, list.SelectedIndex);
 
-            // Removal is confirmed through the injectable surface, not a modal dialog.
-            editor.Confirmation.Outcome = ConfirmationOutcome.Primary;
             Click(editor.Window, Resources.ApplicationsRemoveButton);
 
             Assert.Single(viewModel.Applications);
             Assert.Equal(Second.Id, viewModel.SelectedApplication!.Id);
             Assert.Equal(0, list.SelectedIndex);
-        });
-    }
-
-    [Fact]
-    public void RemoveIsCancellableAndLeavesTheListUntouched()
-    {
-        _host.Run(() =>
-        {
-            using var editor = ShowEditor(ConfigWith(First, Second), SettingsPage.Applications);
-
-            editor.Confirmation.Outcome = ConfirmationOutcome.Cancel;
-            Click(editor.Window, Resources.ApplicationsRemoveButton);
-
-            Assert.Equal(2, editor.ViewModel.Applications.Count);
-            Assert.Single(editor.Confirmation.Requests);
+            Assert.Empty(editor.Confirmation.Requests);
         });
     }
 
@@ -547,67 +521,6 @@ public sealed class SettingsWindowUiTests
     }
 
     [Fact]
-    public void HelpPageKeepsEveryLimitAndTheRecoveryPromises()
-    {
-        _host.Run(() =>
-        {
-            using var editor = ShowEditor(AppConfig.Default, SettingsPage.Help);
-            var texts = WpfVisualTree.VisibleTexts(editor.Window);
-
-            Assert.Contains(Resources.HelpBannerTitle, texts);
-            Assert.Contains(Resources.HelpLimitManualTitle, texts);
-            Assert.Contains(Resources.HelpLimitTerminalTitle, texts);
-            Assert.Contains(Resources.HelpLimitRunningTitle, texts);
-            Assert.Contains(Resources.HelpLimitExitTitle, texts);
-            Assert.Contains(Resources.HelpRecoveryStep1, texts);
-            Assert.Contains(Resources.HelpRecoveryStep2, texts);
-            Assert.Contains(Resources.HelpRecoveryStep3, texts);
-            Assert.Contains(Resources.HelpConfigSensitiveValue, texts);
-            Assert.Contains(Resources.HelpConfigVersionLabel, texts);
-            Assert.Contains(editor.ViewModel.AppVersion, texts);
-            Assert.Equal(
-                Resources.ShellVersionFormat.Replace("{0}", editor.ViewModel.AppVersion, StringComparison.Ordinal),
-                editor.ViewModel.AppVersionCaption);
-        });
-    }
-
-    [Fact]
-    public void HelpFaqExpandsToTheOriginalFirstUseExplanations()
-    {
-        _host.Run(() =>
-        {
-            using var editor = ShowEditor(AppConfig.Default, SettingsPage.Help);
-            var expanders = WpfVisualTree.Descendants<Expander>(editor.Window).ToArray();
-
-            Assert.Equal(5, expanders.Length);
-
-            // Collapsed by default so the page stays scannable.
-            Assert.All(expanders.Skip(1), expander => Assert.False(expander.IsExpanded));
-
-            foreach (var expander in expanders)
-            {
-                expander.IsExpanded = true;
-            }
-
-            _host.Pump();
-
-            var texts = WpfVisualTree.VisibleTexts(editor.Window);
-            Assert.Contains(
-                texts,
-                text => text.Contains(Resources.FirstUseEnvironmentVariables, StringComparison.Ordinal));
-            Assert.Contains(
-                texts,
-                text => text.Contains(Resources.FirstUseLaunchInjection, StringComparison.Ordinal));
-            Assert.Contains(
-                texts,
-                text => text.Contains(Resources.FirstUseExitVerification, StringComparison.Ordinal));
-            Assert.Contains(
-                texts,
-                text => text.Contains(Resources.FirstUseSingleInstance, StringComparison.Ordinal));
-        });
-    }
-
-    [Fact]
     public void QuickLaunchCapsAtThreeRowsAndPointsAtManagement()
     {
         _host.Run(() =>
@@ -647,7 +560,7 @@ public sealed class SettingsWindowUiTests
 
             // Attempt to switch via the sidebar, as a real user would.
             var navigation = WpfVisualTree.RequireNamed<ListBox>(editor.Window, "NavigationList");
-            navigation.SelectedItem = WpfVisualTree.RequireNamed<ListBoxItem>(editor.Window, "NavHelpItem");
+            navigation.SelectedItem = WpfVisualTree.RequireNamed<ListBoxItem>(editor.Window, "NavStartupItem");
             _host.Pump();
 
             Assert.Single(editor.Confirmation.Requests);
@@ -657,7 +570,7 @@ public sealed class SettingsWindowUiTests
                 WpfVisualTree.RequireNamed<ScrollViewer>(editor.Window, "ProxyPage").Visibility);
             Assert.Equal(
                 Visibility.Collapsed,
-                WpfVisualTree.RequireNamed<ScrollViewer>(editor.Window, "HelpPage").Visibility);
+                WpfVisualTree.RequireNamed<ScrollViewer>(editor.Window, "StartupPage").Visibility);
         });
     }
 
@@ -674,7 +587,7 @@ public sealed class SettingsWindowUiTests
             editor.ViewModel.ProxyAddress = "http://10.0.0.1:9999";
 
             var navigation = WpfVisualTree.RequireNamed<ListBox>(editor.Window, "NavigationList");
-            navigation.SelectedItem = WpfVisualTree.RequireNamed<ListBoxItem>(editor.Window, "NavHelpItem");
+            navigation.SelectedItem = WpfVisualTree.RequireNamed<ListBoxItem>(editor.Window, "NavStartupItem");
             _host.Pump();
             _host.Pump();
             _host.Pump();
@@ -683,21 +596,34 @@ public sealed class SettingsWindowUiTests
             // Save succeeded, so the navigation completed.
             Assert.Equal(
                 Visibility.Visible,
-                WpfVisualTree.RequireNamed<ScrollViewer>(editor.Window, "HelpPage").Visibility);
+                WpfVisualTree.RequireNamed<ScrollViewer>(editor.Window, "StartupPage").Visibility);
             Assert.False(editor.ViewModel.IsDirty);
         });
     }
 
     [Fact]
-    public void ConfigPathShowsFullPathInTooltipWhenTextIsTrimmed()
+    public void DiscardingUnsavedChangesOnNavigateRestoresTheSavedDraft()
     {
         _host.Run(() =>
         {
-            using var editor = ShowEditor(AppConfig.Default, SettingsPage.Help);
-            var text = editor.Window.FindName("ConfigPathText") as TextBlock;
-            Assert.NotNull(text);
-            Assert.Equal(TextTrimming.CharacterEllipsis, text.TextTrimming);
-            Assert.Equal(text.Text, text.ToolTip as string);
+            using var editor = ShowEditor(AppConfig.Default);
+            editor.Confirmation.Outcome = ConfirmationOutcome.Secondary;
+
+            editor.Window.NavigateTo(SettingsPage.Proxy);
+            _host.Pump();
+            editor.ViewModel.ProxyAddress = "http://10.0.0.1:9999";
+            Assert.True(editor.ViewModel.IsDirty);
+
+            var navigation = WpfVisualTree.RequireNamed<ListBox>(editor.Window, "NavigationList");
+            navigation.SelectedItem = WpfVisualTree.RequireNamed<ListBoxItem>(editor.Window, "NavStartupItem");
+            _host.Pump();
+
+            Assert.Single(editor.Confirmation.Requests);
+            Assert.Equal(
+                Visibility.Visible,
+                WpfVisualTree.RequireNamed<ScrollViewer>(editor.Window, "StartupPage").Visibility);
+            Assert.Equal(AppConfig.Default.ProxyAddress, editor.ViewModel.ProxyAddress);
+            Assert.False(editor.ViewModel.IsDirty);
         });
     }
 
@@ -804,7 +730,6 @@ public sealed class SettingsWindowUiTests
                 SettingsPage.Overview,
                 SettingsPage.Proxy,
                 SettingsPage.Startup,
-                SettingsPage.Help,
             })
             {
                 editor.Window.NavigateTo(page);

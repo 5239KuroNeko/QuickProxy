@@ -57,6 +57,4 @@ public enum SettingsPage
     Applications,
 
     Startup,
-
-    Help,
 }

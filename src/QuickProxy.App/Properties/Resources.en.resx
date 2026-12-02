@@ -67,50 +67,21 @@
   <data name="SettingsWindowTitle" xml:space="preserve">
     <value>QuickProxy Settings</value>
   </data>
-  <data name="SettingsProxySectionTitle" xml:space="preserve">
-    <value>Proxy settings</value>
-  </data>
-  <data name="SettingsProxySectionDescription" xml:space="preserve">
-    <value>The saved address is used for environment variable commands and launched apps; the system proxy switch is confirmed separately in this tool.</value>
-  </data>
   <data name="ProxyAddressLabel" xml:space="preserve">
     <value>HTTP proxy address</value>
   </data>
-  <data name="ProxyAddressPlaceholder" xml:space="preserve">
-    <value>http://127.0.0.1:7890</value>
-  </data>
+  
   <data name="ProxyAddressHint" xml:space="preserve">
     <value>Only credential-free HTTP addresses or host:port without a path are accepted; HTTPS targets also use this HTTP proxy.</value>
   </data>
-  <data name="NoProxyLabel" xml:space="preserve">
-    <value>Bypass list</value>
-  </data>
-  <data name="NoProxyPlaceholder" xml:space="preserve">
-    <value>localhost,127.0.0.1,::1</value>
-  </data>
-  <data name="NoProxyHint" xml:space="preserve">
-    <value>Comma-separated addresses that bypass the proxy; localhost, 127.0.0.1 and ::1 are included by default.</value>
-  </data>
-  <data name="ApplicationsSectionTitle" xml:space="preserve">
-    <value>Common apps</value>
-  </data>
-  <data name="ApplicationsSectionDescription" xml:space="preserve">
-    <value>Only apps that read environment variables are supported; system-proxy apps are not.</value>
-  </data>
-  <data name="AddButton" xml:space="preserve">
-    <value>Add</value>
-  </data>
-  <data name="DeleteButton" xml:space="preserve">
-    <value>Delete</value>
-  </data>
+  
+  
+  
   <data name="MoveUpButton" xml:space="preserve">
     <value>Move up</value>
   </data>
   <data name="MoveDownButton" xml:space="preserve">
     <value>Move down</value>
-  </data>
-  <data name="BrowseButton" xml:space="preserve">
-    <value>Browse...</value>
   </data>
   <data name="NoApplicationSelected" xml:space="preserve">
     <value>No app selected: click "Add" to create one, or select an item in the list on the left before editing.</value>
@@ -130,53 +101,12 @@
   <data name="ArgumentsLabel" xml:space="preserve">
     <value>Arguments (raw Windows string, not passed through CMD)</value>
   </data>
-  <data name="ArgumentsPlaceholder" xml:space="preserve">
-    <value>Optional</value>
-  </data>
+  
   <data name="WorkingDirectoryLabel" xml:space="preserve">
     <value>Working directory (optional, defaults to the program folder)</value>
   </data>
-  <data name="OptionalPlaceholder" xml:space="preserve">
-    <value>Optional</value>
-  </data>
   <data name="SaveButton" xml:space="preserve">
     <value>Save configuration</value>
-  </data>
-  <data name="FirstUseSectionTitle" xml:space="preserve">
-    <value>First use and limitations</value>
-  </data>
-  <data name="FirstUseSingleInstance" xml:space="preserve">
-    <value>• Single instance: launching again only brings up the existing settings window; it creates no second tray icon and does not disable the proxy twice on exit.</value>
-  </data>
-  <data name="FirstUseEnvironmentVariables" xml:space="preserve">
-    <value>• Environment variable commands and launched apps use the saved address, independently of the system proxy switch; this tool does not modify global environment variables and does not clear inherited ALL_PROXY/NO_PROXY.</value>
-  </data>
-  <data name="FirstUseLaunchInjection" xml:space="preserve">
-    <value>• Launching an app only injects the HTTP_PROXY/HTTPS_PROXY/NO_PROXY environment variables; an app that is already running may reuse its old process and ignore the new variables.</value>
-  </data>
-  <data name="FirstUseExitVerification" xml:space="preserve">
-    <value>• A normal exit first verifies that the system proxy is disabled for the current user and keeps the tool running for a retry if that fails; force-kill, crashes or power loss cannot be guaranteed to clean up.</value>
-  </data>
-  <data name="FirstUseManualProxyOnly" xml:space="preserve">
-    <value>• Only the manual proxy (ProxyEnable/ProxyServer) is managed; PAC, auto-detect, WinHTTP and per-connection settings are out of scope, so the switch does not mean all system traffic uses this proxy.</value>
-  </data>
-  <data name="FirstUseConfigurationRecovery" xml:space="preserve">
-    <value>• A damaged configuration is never silently reset: you can restore the latest backup, reset explicitly (the damaged copy is kept) or cancel and exit; if the file is not writable it is never quietly moved elsewhere.</value>
-  </data>
-  <data name="WindowThemeLabel" xml:space="preserve">
-    <value>Window theme</value>
-  </data>
-  <data name="ThemeSystemOption" xml:space="preserve">
-    <value>Use current system theme</value>
-  </data>
-  <data name="ThemeLightOption" xml:space="preserve">
-    <value>Light</value>
-  </data>
-  <data name="ThemeDarkOption" xml:space="preserve">
-    <value>Dark</value>
-  </data>
-  <data name="LanguageLabel" xml:space="preserve">
-    <value>Language</value>
   </data>
   <data name="LanguageSystemOption" xml:space="preserve">
     <value>Follow system</value>
@@ -190,14 +120,9 @@
   <data name="LanguageJapaneseOption" xml:space="preserve">
     <value>日本語</value>
   </data>
-  <data name="LanguageRestartHint" xml:space="preserve">
-    <value>Restart QuickProxy for a language change to take effect.</value>
-  </data>
+  
   <data name="SavedLanguageRestartRequired" xml:space="preserve">
     <value>Interface language changed; restart QuickProxy to apply it.</value>
-  </data>
-  <data name="SettingsFooter" xml:space="preserve">
-    <value>QuickProxy · portable tray tool · configuration is stored in the program folder</value>
   </data>
   <data name="UnnamedApplication" xml:space="preserve">
     <value>New app (unnamed)</value>
@@ -313,9 +238,6 @@
   <data name="MenuManageApplications" xml:space="preserve">
     <value>Manage common apps</value>
   </data>
-  <data name="MenuProxySettings" xml:space="preserve">
-    <value>Proxy settings</value>
-  </data>
   <data name="MenuExit" xml:space="preserve">
     <value>Exit</value>
   </data>
@@ -418,23 +340,11 @@
   <data name="PromptExplanationEnable" xml:space="preserve">
     <value>You can enable the proxy with the saved address instead, or keep the current external address and enable it. Cancel leaves the system proxy untouched.</value>
   </data>
-  <data name="PromptUseSavedEnableButton" xml:space="preserve">
-    <value>Use saved address and enable</value>
-  </data>
   <data name="PromptHeadingEnabled" xml:space="preserve">
     <value>The system proxy is enabled, but the address differs from the saved one</value>
   </data>
   <data name="PromptExplanationEnabled" xml:space="preserve">
     <value>You can restore the saved address (without changing the enabled state), or keep the current external address. Keeping does not modify the tool configuration.</value>
-  </data>
-  <data name="PromptUseSavedButton" xml:space="preserve">
-    <value>Restore saved address</value>
-  </data>
-  <data name="PromptObservedLabel" xml:space="preserve">
-    <value>Current system address</value>
-  </data>
-  <data name="PromptDesiredLabel" xml:space="preserve">
-    <value>Saved tool address</value>
   </data>
   <data name="PromptEmptyAddress" xml:space="preserve">
     <value>(empty)</value>
@@ -442,20 +352,9 @@
   <data name="PromptCancelButton" xml:space="preserve">
     <value>Cancel</value>
   </data>
-  <data name="PromptFootnote" xml:space="preserve">
-    <value>The system proxy is written only after an explicit choice; closing this window or pressing Esc cancels and does not restore the address.</value>
-  </data>
+  
   <data name="MenuAutoStart" xml:space="preserve">
     <value>Start with Windows</value>
-  </data>
-  <data name="AutoStartLabel" xml:space="preserve">
-    <value>Start with Windows</value>
-  </data>
-  <data name="AutoStartDelayLabel" xml:space="preserve">
-    <value>Delay</value>
-  </data>
-  <data name="AutoStartDelayUnit" xml:space="preserve">
-    <value>seconds</value>
   </data>
   <data name="AutoStartEnabled" xml:space="preserve">
     <value>Auto-start enabled.</value>
@@ -469,23 +368,29 @@
   <data name="ApplicationsAddAnotherHint" xml:space="preserve">
     <value>Supports .exe files and .lnk shortcuts that point to an .exe</value>
   </data>
-  <data name="ApplicationsAddAnotherTitle" xml:space="preserve">
-    <value>Add another program</value>
-  </data>
   <data name="ApplicationsAddButton" xml:space="preserve">
     <value>Add application</value>
+  </data>
+  <data name="ApplicationsShortcutFailed" xml:space="preserve">
+    <value>Could not create shortcut: {0}</value>
+  </data>
+  <data name="ApplicationsCreateDesktopShortcut" xml:space="preserve">
+    <value>Create desktop shortcut</value>
+  </data>
+  <data name="LaunchAppNotFound" xml:space="preserve">
+    <value>Application {0} was not found in the configuration. Recreate the shortcut from QuickProxy.</value>
+  </data>
+  <data name="ApplicationsShortcutCreated" xml:space="preserve">
+    <value>Shortcut created: {0}</value>
+  </data>
+  <data name="ApplicationsCreateStartMenuShortcut" xml:space="preserve">
+    <value>Create Start Menu shortcut</value>
   </data>
   <data name="ApplicationsArgumentsPlaceholder" xml:space="preserve">
     <value>Optional, passed through as raw Windows arguments</value>
   </data>
-  <data name="ApplicationsCountFormat" xml:space="preserve">
-    <value>{0}</value>
-  </data>
   <data name="ApplicationsDetailSubtitle" xml:space="preserve">
     <value>Edit how it starts and which proxy environment it gets</value>
-  </data>
-  <data name="ApplicationsEmptyList" xml:space="preserve">
-    <value>No applications configured yet. Choose Add application to begin.</value>
   </data>
   <data name="ApplicationsExecutableHint" xml:space="preserve">
     <value>Pick an .exe or a .lnk that points to one; the saved path is always the resolved program.</value>
@@ -508,12 +413,6 @@
   <data name="ApplicationsRemoveButton" xml:space="preserve">
     <value>Remove</value>
   </data>
-  <data name="ApplicationsRemoveConfirmBody" xml:space="preserve">
-    <value>Remove “{0}”? This takes effect after you save.</value>
-  </data>
-  <data name="ApplicationsRemoveConfirmTitle" xml:space="preserve">
-    <value>Remove application</value>
-  </data>
   <data name="ApplicationsStatusConfigured" xml:space="preserve">
     <value>Configured</value>
   </data>
@@ -521,10 +420,16 @@
     <value>Check</value>
   </data>
   <data name="ApplicationsVerifyMissing" xml:space="preserve">
-    <value>This executable was not found. Choose the path again.</value>
+    <value>Verification failed</value>
   </data>
   <data name="ApplicationsVerifyOk" xml:space="preserve">
-    <value>The path is valid and the application can be launched.</value>
+    <value>Verified</value>
+  </data>
+  <data name="ApplicationsShortcutOk" xml:space="preserve">
+    <value>Created</value>
+  </data>
+  <data name="ApplicationsShortcutFail" xml:space="preserve">
+    <value>Failed</value>
   </data>
   <data name="ApplicationsVerifyPathButton" xml:space="preserve">
     <value>Verify path</value>
@@ -537,117 +442,6 @@
   </data>
   <data name="BrowseExecutableButton" xml:space="preserve">
     <value>Browse</value>
-  </data>
-  <data name="HelpBannerBody" xml:space="preserve">
-    <value>Enabling the system proxy does not route every request through it. Consider PAC, WinHTTP and already-running processes.</value>
-  </data>
-  <data name="HelpBannerTitle" xml:space="preserve">
-    <value>QuickProxy manages manual HTTP proxy state only</value>
-  </data>
-  <data name="HelpConfigBackupLabel" xml:space="preserve">
-    <value>Backup file</value>
-  </data>
-  <data name="HelpConfigDescription" xml:space="preserve">
-    <value>Stored in the writable configuration folder, never relocated elsewhere</value>
-  </data>
-  <data name="HelpConfigPathLabel" xml:space="preserve">
-    <value>Path</value>
-  </data>
-  <data name="HelpConfigSensitiveLabel" xml:space="preserve">
-    <value>Secrets</value>
-  </data>
-  <data name="HelpConfigSensitiveValue" xml:space="preserve">
-    <value>No passwords stored</value>
-  </data>
-  <data name="HelpConfigTitle" xml:space="preserve">
-    <value>Configuration file</value>
-  </data>
-  <data name="HelpConfigUnwritableHint" xml:space="preserve">
-    <value>An unwritable configuration is never relocated. Keep the portable folder somewhere the current user can write.</value>
-  </data>
-  <data name="HelpConfigVersionLabel" xml:space="preserve">
-    <value>Version</value>
-  </data>
-  <data name="HelpConfigWriteLabel" xml:space="preserve">
-    <value>Write method</value>
-  </data>
-  <data name="HelpConfigWriteValue" xml:space="preserve">
-    <value>Temporary file plus atomic replace</value>
-  </data>
-  <data name="HelpFaqDescription" xml:space="preserve">
-    <value>Full explanations for the frequent questions</value>
-  </data>
-  <data name="HelpFaqEnvironmentTitle" xml:space="preserve">
-    <value>Do the environment commands change global settings?</value>
-  </data>
-  <data name="HelpFaqExitTitle" xml:space="preserve">
-    <value>What happens when QuickProxy exits?</value>
-  </data>
-  <data name="HelpFaqRunningTitle" xml:space="preserve">
-    <value>Why does a launched application ignore the proxy settings?</value>
-  </data>
-  <data name="HelpFaqSingleTitle" xml:space="preserve">
-    <value>What happens if I start QuickProxy twice?</value>
-  </data>
-  <data name="HelpFaqTitle" xml:space="preserve">
-    <value>Common questions</value>
-  </data>
-  <data name="HelpFaqTrafficTitle" xml:space="preserve">
-    <value>Why does some traffic still bypass the system proxy?</value>
-  </data>
-  <data name="HelpLimitExitBody" xml:space="preserve">
-    <value>A normal exit verifies the proxy is off; a force-kill, crash or power loss cannot be cleaned up.</value>
-  </data>
-  <data name="HelpLimitExitTitle" xml:space="preserve">
-    <value>Exit and cleanup</value>
-  </data>
-  <data name="HelpLimitManualBody" xml:space="preserve">
-    <value>PAC, auto-detection, WinHTTP and per-connection proxies are not managed.</value>
-  </data>
-  <data name="HelpLimitManualTitle" xml:space="preserve">
-    <value>Manual proxy scope</value>
-  </data>
-  <data name="HelpLimitRunningBody" xml:space="preserve">
-    <value>Single-instance programs can reuse an existing process and ignore newly injected variables.</value>
-  </data>
-  <data name="HelpLimitRunningTitle" xml:space="preserve">
-    <value>Running applications</value>
-  </data>
-  <data name="HelpLimitTerminalBody" xml:space="preserve">
-    <value>Only the terminal you pasted into and its child processes are affected.</value>
-  </data>
-  <data name="HelpLimitTerminalTitle" xml:space="preserve">
-    <value>Terminal environment</value>
-  </data>
-  <data name="HelpLimitsDescription" xml:space="preserve">
-    <value>Only the essential conclusions appear here; expand a question for the full explanation.</value>
-  </data>
-  <data name="HelpLimitsTitle" xml:space="preserve">
-    <value>Known limits</value>
-  </data>
-  <data name="HelpPageSubtitle" xml:space="preserve">
-    <value>Learn which settings QuickProxy manages, and which situations you still handle yourself.</value>
-  </data>
-  <data name="HelpPageTitle" xml:space="preserve">
-    <value>Help &amp; limits</value>
-  </data>
-  <data name="HelpRecoveryDescription" xml:space="preserve">
-    <value>A damaged configuration is never reset silently</value>
-  </data>
-  <data name="HelpRecoveryStep1" xml:space="preserve">
-    <value>Restore the most recent valid backup first.</value>
-  </data>
-  <data name="HelpRecoveryStep2" xml:space="preserve">
-    <value>Before resetting, keep an independent copy of the damaged file.</value>
-  </data>
-  <data name="HelpRecoveryStep3" xml:space="preserve">
-    <value>If recovery fails you can cancel and keep the existing files.</value>
-  </data>
-  <data name="HelpRecoveryTitle" xml:space="preserve">
-    <value>Recovery policy</value>
-  </data>
-  <data name="LanguageCurrentLabel" xml:space="preserve">
-    <value>Current choice</value>
   </data>
   <data name="LanguageDisplayLabel" xml:space="preserve">
     <value>Display language</value>
@@ -669,9 +463,6 @@
   </data>
   <data name="NavApplications" xml:space="preserve">
     <value>Applications</value>
-  </data>
-  <data name="NavHelp" xml:space="preserve">
-    <value>Help &amp; limits</value>
   </data>
   <data name="NavOverview" xml:space="preserve">
     <value>Overview</value>
@@ -730,9 +521,6 @@
   <data name="OverviewNoApplicationsHint" xml:space="preserve">
     <value>No applications configured yet. Add one to launch it from here and from the tray panel.</value>
   </data>
-  <data name="OverviewNoProxyCountFormat" xml:space="preserve">
-    <value>{0} entries</value>
-  </data>
   <data name="OverviewNoProxyHint" xml:space="preserve">
     <value>These targets never use the saved HTTP proxy.</value>
   </data>
@@ -744,9 +532,6 @@
   </data>
   <data name="OverviewProxyModeLabel" xml:space="preserve">
     <value>Proxy mode</value>
-  </data>
-  <data name="OverviewProxyModeManual" xml:space="preserve">
-    <value>Manual HTTP</value>
   </data>
   <data name="OverviewQuickLaunchTitle" xml:space="preserve">
     <value>Quick launch</value>
@@ -768,9 +553,6 @@
   </data>
   <data name="PageEyebrowConfig" xml:space="preserve">
     <value>Configuration</value>
-  </data>
-  <data name="PageEyebrowHelp" xml:space="preserve">
-    <value>Reference</value>
   </data>
   <data name="PageEyebrowOverview" xml:space="preserve">
     <value>QUICKPROXY</value>
@@ -802,14 +584,8 @@
   <data name="PanelManageButton" xml:space="preserve">
     <value>Manage</value>
   </data>
-  <data name="PanelMoreTooltip" xml:space="preserve">
-    <value>More actions</value>
-  </data>
   <data name="PanelNoApplicationsHint" xml:space="preserve">
     <value>No applications configured yet. Add them in settings.</value>
-  </data>
-  <data name="PanelOpenSettingsTooltip" xml:space="preserve">
-    <value>Open the settings window</value>
   </data>
   <data name="PanelPacNotice" xml:space="preserve">
     <value>Auto configuration/PAC detected; the manual proxy switch does not cover all traffic.</value>
@@ -820,14 +596,8 @@
   <data name="PanelSubtitleMac" xml:space="preserve">
     <value>System proxy · running</value>
   </data>
-  <data name="PromptExplanationTwoAddresses" xml:space="preserve">
-    <value>Your system proxy and the address QuickProxy saved do not match. Choose one to enable the system proxy.</value>
-  </data>
   <data name="PromptFootnoteTwoAddresses" xml:space="preserve">
     <value>Nothing is written to system settings until you choose. Closing the window or pressing Esc cancels.</value>
-  </data>
-  <data name="PromptHeadingTwoAddresses" xml:space="preserve">
-    <value>Two different proxy addresses detected</value>
   </data>
   <data name="PromptKeepCurrentChoiceBody" xml:space="preserve">
     <value>Leaves the existing address as is and only enables the system proxy. QuickProxy's saved configuration is unchanged.</value>
@@ -875,10 +645,10 @@
     <value>Checking…</value>
   </data>
   <data name="ProxyProbeReachable" xml:space="preserve">
-    <value>Proxy port is reachable</value>
+    <value>Available</value>
   </data>
   <data name="ProxyProbeUnreachable" xml:space="preserve">
-    <value>Cannot reach proxy port</value>
+    <value>Unavailable</value>
   </data>
   <data name="ProxyProbeNeedValidAddress" xml:space="preserve">
     <value>Enter a valid proxy address first</value>
@@ -928,9 +698,6 @@
   <data name="ProxyRemoveAddressTooltip" xml:space="preserve">
     <value>Remove this bypass address</value>
   </data>
-  <data name="ProxyRequiredBadge" xml:space="preserve">
-    <value>Required</value>
-  </data>
   <data name="ProxySystemCurrentSubtitle" xml:space="preserve">
     <value>From the most recent actual read</value>
   </data>
@@ -953,13 +720,7 @@
     <value>Discard unsaved changes?</value>
   </data>
   <data name="SaveBarRevertButton" xml:space="preserve">
-    <value>Revert</value>
-  </data>
-  <data name="SaveBarSaveButton" xml:space="preserve">
-    <value>Save configuration</value>
-  </data>
-  <data name="SaveBarSaved" xml:space="preserve">
-    <value>Configuration saved</value>
+    <value>Discard changes</value>
   </data>
   <data name="SaveBarSaving" xml:space="preserve">
     <value>Saving…</value>

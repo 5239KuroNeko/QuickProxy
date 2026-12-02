@@ -264,6 +264,12 @@
         </Setter>
     </Style>
 
+    <!-- Tighter single-line fields for dense editors (application detail). -->
+    <Style x:Key="Qp.CompactTextBox" TargetType="TextBox" BasedOn="{StaticResource Qp.TextBox}">
+        <Setter Property="Padding" Value="10,4" />
+        <Setter Property="MinHeight" Value="30" />
+    </Style>
+
     <Style x:Key="Qp.MonoTextBox" TargetType="TextBox" BasedOn="{StaticResource Qp.TextBox}">
         <Setter Property="FontFamily" Value="{DynamicResource QuickProxy.MonoFont}" />
         <Setter Property="FontSize" Value="14" />
@@ -604,78 +610,6 @@
                     <ScrollViewer Focusable="False" Padding="0">
                         <ItemsPresenter />
                     </ScrollViewer>
-                </ControlTemplate>
-            </Setter.Value>
-        </Setter>
-    </Style>
-
-    <!--  ======================= Expander (FAQ) ============================  -->
-
-    <Style x:Key="Qp.FaqExpander" TargetType="Expander">
-        <Setter Property="FontFamily" Value="{DynamicResource QuickProxy.UiFont}" />
-        <Setter Property="Background" Value="{DynamicResource QuickProxy.SurfaceSoftBrush}" />
-        <Setter Property="Foreground" Value="{DynamicResource QuickProxy.TextBrush}" />
-        <Setter Property="Margin" Value="0,0,0,8" />
-        <Setter Property="Template">
-            <Setter.Value>
-                <ControlTemplate TargetType="Expander">
-                    <Border Background="{TemplateBinding Background}"
-                            BorderBrush="{DynamicResource QuickProxy.DividerBrush}"
-                            BorderThickness="1"
-                            CornerRadius="{DynamicResource QuickProxy.ControlCornerRadius}">
-                        <StackPanel>
-                            <ToggleButton x:Name="Header"
-                                          Background="Transparent"
-                                          BorderThickness="0"
-                                          HorizontalContentAlignment="Stretch"
-                                          Cursor="Hand"
-                                          Focusable="True"
-                                          IsChecked="{Binding IsExpanded, RelativeSource={RelativeSource TemplatedParent}, Mode=TwoWay}">
-                                <ToggleButton.Template>
-                                    <ControlTemplate TargetType="ToggleButton">
-                                        <Border Background="Transparent" Padding="14,12">
-                                            <Grid>
-                                                <Grid.ColumnDefinitions>
-                                                    <ColumnDefinition Width="*" />
-                                                    <ColumnDefinition Width="Auto" />
-                                                </Grid.ColumnDefinitions>
-                                                <ContentPresenter Grid.Column="0"
-                                                                  Content="{TemplateBinding Content}"
-                                                                  ContentTemplate="{TemplateBinding ContentTemplate}"
-                                                                  VerticalAlignment="Center" />
-                                                <TextBlock x:Name="Glyph"
-                                                           Grid.Column="1"
-                                                           Text="&#xE70D;"
-                                                           FontFamily="Segoe MDL2 Assets"
-                                                           FontSize="10"
-                                                           VerticalAlignment="Center"
-                                                           Margin="12,0,0,0"
-                                                           Foreground="{DynamicResource QuickProxy.TextTertiaryBrush}" />
-                                            </Grid>
-                                        </Border>
-                                        <ControlTemplate.Triggers>
-                                            <Trigger Property="IsChecked" Value="True">
-                                                <Setter TargetName="Glyph" Property="Text" Value="&#xE70E;" />
-                                            </Trigger>
-                                            <Trigger Property="IsMouseOver" Value="True">
-                                                <Setter TargetName="Glyph" Property="Foreground"
-                                                        Value="{DynamicResource QuickProxy.AccentBrush}" />
-                                            </Trigger>
-                                        </ControlTemplate.Triggers>
-                                    </ControlTemplate>
-                                </ToggleButton.Template>
-                                <ContentPresenter ContentSource="Header" />
-                            </ToggleButton>
-                            <ContentPresenter x:Name="Body"
-                                              Visibility="Collapsed"
-                                              Margin="14,0,14,14" />
-                        </StackPanel>
-                    </Border>
-                    <ControlTemplate.Triggers>
-                        <Trigger Property="IsExpanded" Value="True">
-                            <Setter TargetName="Body" Property="Visibility" Value="Visible" />
-                        </Trigger>
-                    </ControlTemplate.Triggers>
                 </ControlTemplate>
             </Setter.Value>
         </Setter>
