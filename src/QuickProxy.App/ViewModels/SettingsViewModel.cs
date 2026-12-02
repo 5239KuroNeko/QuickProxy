@@ -349,15 +349,6 @@ public sealed class SettingsViewModel : INotifyPropertyChanged
     /// <summary>Whether the editor holds changes that are not in the saved document.</summary>
     public bool IsDirty => _suppressDirty || !DraftMatchesSaved();
 
-    private readonly string _appVersion = ApplicationVersion.Current;
-
-    /// <summary>Product version shown in the shell footer and Help page.</summary>
-    public string AppVersion => _appVersion;
-
-    /// <summary>Sidebar caption, e.g. <c>v1.0.0</c>.</summary>
-    public string AppVersionCaption =>
-        Resources.ShellVersionFormat.Replace("{0}", _appVersion, StringComparison.Ordinal);
-
     public string? ErrorMessage
     {
         get => _errorMessage;

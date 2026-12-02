@@ -11,15 +11,22 @@
                  ShowInTaskbar="False"
                  Topmost="True"
                  ExtendsContentIntoTitleBar="True"
-                 WindowBackdropType="Mica"
-                 WindowCornerPreference="Round">
+                 WindowBackdropType="None"
+                 WindowCornerPreference="Round"
+                 Background="{DynamicResource QuickProxy.WindowBrush}"
+                 Foreground="{DynamicResource QuickProxy.TextBrush}">
     <Grid>
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto" />
             <RowDefinition Height="Auto" />
         </Grid.RowDefinitions>
 
-        <ui:TitleBar Grid.Row="0" Title="{x:Static p:Resources.RecoveryWindowTitle}" ShowMaximize="False" ShowMinimize="False" />
+        <ui:TitleBar Grid.Row="0"
+                     Title="{x:Static p:Resources.RecoveryWindowTitle}"
+                     ShowMaximize="False"
+                     ShowMinimize="False"
+                     Background="{DynamicResource QuickProxy.WindowBrush}"
+                     ButtonsForeground="{DynamicResource QuickProxy.TextBrush}" />
 
         <StackPanel Grid.Row="1" Margin="26,8,26,24">
             <TextBlock x:Name="HeadingText"

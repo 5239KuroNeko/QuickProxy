@@ -473,9 +473,6 @@
   <data name="NavStartup" xml:space="preserve">
     <value>Startup &amp; look</value>
   </data>
-  <data name="OverviewAddApplicationButton" xml:space="preserve">
-    <value>Add an application</value>
-  </data>
   <data name="OverviewAddressMismatchHint" xml:space="preserve">
     <value>The system proxy address differs from the saved one.</value>
   </data>
@@ -496,9 +493,6 @@
   </data>
   <data name="OverviewBadgeUnknown" xml:space="preserve">
     <value>Unknown</value>
-  </data>
-  <data name="OverviewCommandHint" xml:space="preserve">
-    <value>A command only affects the terminal you paste it into and processes it starts; global environment variables are left alone.</value>
   </data>
   <data name="OverviewCommandsTitle" xml:space="preserve">
     <value>Proxy commands</value>
@@ -725,26 +719,11 @@
   <data name="SaveBarSaving" xml:space="preserve">
     <value>Saving…</value>
   </data>
-  <data name="ShellBrandSubtitle" xml:space="preserve">
-    <value>System proxy console</value>
-  </data>
-  <data name="ShellFooterHint" xml:space="preserve">
-    <value>Tray utility · configuration is stored in a writable folder</value>
-  </data>
-  <data name="ShellRunning" xml:space="preserve">
-    <value>QuickProxy is running</value>
-  </data>
-  <data name="ShellVersionFormat" xml:space="preserve">
-    <value>v{0}</value>
-  </data>
   <data name="StartupAutoStartDescription" xml:space="preserve">
     <value>Stays in the notification area and never writes the system proxy at startup.</value>
   </data>
   <data name="StartupAutoStartTitle" xml:space="preserve">
     <value>Start automatically after sign-in</value>
-  </data>
-  <data name="StartupCloseHint" xml:space="preserve">
-    <value>Closing settings only hides the window. To end QuickProxy, use Exit in the tray menu.</value>
   </data>
   <data name="StartupDelayDescription" xml:space="preserve">
     <value>Gives the tray and sign-in items time to initialize.</value>

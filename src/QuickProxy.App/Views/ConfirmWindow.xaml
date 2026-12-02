@@ -9,7 +9,7 @@
         WindowStartupLocation="CenterOwner"
         ShowInTaskbar="False"
         ExtendsContentIntoTitleBar="True"
-        WindowBackdropType="Mica"
+        WindowBackdropType="None"
         WindowCornerPreference="Round"
         Background="{DynamicResource QuickProxy.WindowBrush}"
         Foreground="{DynamicResource QuickProxy.TextBrush}"
@@ -26,7 +26,9 @@
                      Grid.Row="0"
                      ShowMaximize="False"
                      ShowMinimize="False"
-                     ShowClose="False" />
+                     ShowClose="False"
+                     Background="{DynamicResource QuickProxy.WindowBrush}"
+                     ButtonsForeground="{DynamicResource QuickProxy.TextBrush}" />
 
         <!-- Title lives in the TitleBar; body is the only content block. -->
         <TextBlock x:Name="BodyText"

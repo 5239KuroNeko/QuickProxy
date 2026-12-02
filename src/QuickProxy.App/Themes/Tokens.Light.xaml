@@ -17,7 +17,7 @@
     <Color x:Key="QuickProxy.WindowColor">#EDF1F1</Color>
     <Color x:Key="QuickProxy.SurfaceColor">#FFFFFF</Color>
     <Color x:Key="QuickProxy.SurfaceSoftColor">#F7F9F9</Color>
-    <Color x:Key="QuickProxy.SidebarColor">#F2F6F5</Color>
+    <Color x:Key="QuickProxy.SidebarColor">#EDF1F1</Color>
     <Color x:Key="QuickProxy.TextColor">#182020</Color>
     <Color x:Key="QuickProxy.TextSecondaryColor">#465252</Color>
     <Color x:Key="QuickProxy.TextTertiaryColor">#718080</Color>
@@ -32,7 +32,8 @@
     <SolidColorBrush x:Key="QuickProxy.WindowBrush" Color="{StaticResource QuickProxy.WindowColor}" />
     <SolidColorBrush x:Key="QuickProxy.SurfaceBrush" Color="{StaticResource QuickProxy.SurfaceColor}" />
     <SolidColorBrush x:Key="QuickProxy.SurfaceSoftBrush" Color="{StaticResource QuickProxy.SurfaceSoftColor}" />
-    <SolidColorBrush x:Key="QuickProxy.SidebarBrush" Color="{StaticResource QuickProxy.SidebarColor}" />
+    <!-- Alias of Window so title bar + sidebar stay one chrome surface. -->
+    <SolidColorBrush x:Key="QuickProxy.SidebarBrush" Color="{StaticResource QuickProxy.WindowColor}" />
     <SolidColorBrush x:Key="QuickProxy.TextBrush" Color="{StaticResource QuickProxy.TextColor}" />
     <SolidColorBrush x:Key="QuickProxy.TextSecondaryBrush" Color="{StaticResource QuickProxy.TextSecondaryColor}" />
     <SolidColorBrush x:Key="QuickProxy.TextTertiaryBrush" Color="{StaticResource QuickProxy.TextTertiaryColor}" />

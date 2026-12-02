@@ -34,9 +34,6 @@ public sealed class LocalizationResourceTests
         // translatable prose; the design spec keeps it as "QUICKPROXY" in every
         // language.
         "PageEyebrowOverview",
-        // Version caption template stays "v{0}" in every language; translating
-        // the letter would make a Japanese or English build look inconsistent.
-        "ShellVersionFormat",
     ];
 
     [Fact]

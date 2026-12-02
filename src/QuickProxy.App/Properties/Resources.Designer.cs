@@ -1286,15 +1286,6 @@ namespace QuickProxy.App.Properties {
         }
 
         /// <summary>
-        ///   Looks up a localized string similar to 添加常用软件.
-        /// </summary>
-        public static string OverviewAddApplicationButton {
-            get {
-                return ResourceManager.GetString("OverviewAddApplicationButton", resourceCulture)!;
-            }
-        }
-
-        /// <summary>
         ///   Looks up a localized string similar to 系统代理的实际地址与保存地址不同。.
         /// </summary>
         public static string OverviewAddressMismatchHint {
@@ -1354,15 +1345,6 @@ namespace QuickProxy.App.Properties {
         public static string OverviewBadgeUnknown {
             get {
                 return ResourceManager.GetString("OverviewBadgeUnknown", resourceCulture)!;
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to 命令只影响粘贴它的终端及新启动进程，不修改全局环境变量。.
-        /// </summary>
-        public static string OverviewCommandHint {
-            get {
-                return ResourceManager.GetString("OverviewCommandHint", resourceCulture)!;
             }
         }
 
@@ -2042,42 +2024,6 @@ namespace QuickProxy.App.Properties {
         }
 
         /// <summary>
-        ///   Looks up a localized string similar to 系统代理控制台.
-        /// </summary>
-        public static string ShellBrandSubtitle {
-            get {
-                return ResourceManager.GetString("ShellBrandSubtitle", resourceCulture)!;
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to 托盘工具 · 配置保存在可写目录.
-        /// </summary>
-        public static string ShellFooterHint {
-            get {
-                return ResourceManager.GetString("ShellFooterHint", resourceCulture)!;
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to QuickProxy 正在运行.
-        /// </summary>
-        public static string ShellRunning {
-            get {
-                return ResourceManager.GetString("ShellRunning", resourceCulture)!;
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to v{0}.
-        /// </summary>
-        public static string ShellVersionFormat {
-            get {
-                return ResourceManager.GetString("ShellVersionFormat", resourceCulture)!;
-            }
-        }
-
-        /// <summary>
         ///   Looks up a localized string similar to 在通知区域常驻，不在启动时写入系统代理。.
         /// </summary>
         public static string StartupAutoStartDescription {
@@ -2092,15 +2038,6 @@ namespace QuickProxy.App.Properties {
         public static string StartupAutoStartTitle {
             get {
                 return ResourceManager.GetString("StartupAutoStartTitle", resourceCulture)!;
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to 关闭设置窗口只会隐藏它。需要终止 QuickProxy 时，请使用托盘菜单中的“退出”。.
-        /// </summary>
-        public static string StartupCloseHint {
-            get {
-                return ResourceManager.GetString("StartupCloseHint", resourceCulture)!;
             }
         }
 

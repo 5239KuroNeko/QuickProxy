@@ -135,19 +135,26 @@ public partial class SettingsWindow : FluentWindow
 
     private void NavigationList_SelectionChanged(object sender, SelectionChangedEventArgs e)
     {
-        if (_syncingNavigation)
+        if (_syncingNavigation || NavigationList.SelectedItem is not ListBoxItem item)
         {
             return;
         }
 
-        var page = (NavigationList.SelectedItem as ListBoxItem)?.Tag switch
-        {
-            "Proxy" => SettingsPage.Proxy,
-            "Applications" => SettingsPage.Applications,
-            "Startup" => SettingsPage.Startup,
-            _ => SettingsPage.Overview,
-        };
+        HandleNavigationIntent(PageFromTag(item.Tag));
+    }
 
+    private void NavigationFooterList_SelectionChanged(object sender, SelectionChangedEventArgs e)
+    {
+        if (_syncingNavigation || NavigationFooterList.SelectedItem is null)
+        {
+            return;
+        }
+
+        HandleNavigationIntent(SettingsPage.Startup);
+    }
+
+    private void HandleNavigationIntent(SettingsPage page)
+    {
         // Switching pages with unsaved edits must not silently drop the draft:
         // the spec asks for the same save/discard choice as closing the window.
         if (ViewModel is { IsDirty: true } && _currentPage != page)
@@ -160,17 +167,7 @@ public partial class SettingsWindow : FluentWindow
 
             if (outcome == ConfirmationOutcome.Cancel)
             {
-                // Put the selection back on the page the user is actually on.
-                _syncingNavigation = true;
-                try
-                {
-                    NavigationList.SelectedItem = PageItem(_currentPage);
-                }
-                finally
-                {
-                    _syncingNavigation = false;
-                }
-
+                SyncNavHighlight(_currentPage);
                 return;
             }
 
@@ -200,21 +197,20 @@ public partial class SettingsWindow : FluentWindow
         if (viewModel.HasError)
         {
             // Save failed; keep the user on the current page so they can fix it.
-            _syncingNavigation = true;
-            try
-            {
-                NavigationList.SelectedItem = PageItem(_currentPage);
-            }
-            finally
-            {
-                _syncingNavigation = false;
-            }
-
+            SyncNavHighlight(_currentPage);
             return;
         }
 
         ApplyNavigationSelection(targetPage, raiseEvent: false);
     }
+
+    private static SettingsPage PageFromTag(object? tag) => tag switch
+    {
+        "Proxy" => SettingsPage.Proxy,
+        "Applications" => SettingsPage.Applications,
+        "Startup" => SettingsPage.Startup,
+        _ => SettingsPage.Overview,
+    };
 
     private ListBoxItem PageItem(SettingsPage page) => page switch
     {
@@ -224,28 +220,33 @@ public partial class SettingsWindow : FluentWindow
         _ => NavOverviewItem,
     };
 
-    private void ApplyNavigationSelection(SettingsPage page, bool raiseEvent)
+    private void SyncNavHighlight(SettingsPage page)
     {
-        _ = raiseEvent;
-        _currentPage = page;
-
         _syncingNavigation = true;
         try
         {
-            var item = page switch
+            if (page == SettingsPage.Startup)
             {
-                SettingsPage.Proxy => NavProxyItem,
-                SettingsPage.Applications => NavApplicationsItem,
-                SettingsPage.Startup => NavStartupItem,
-                _ => NavOverviewItem,
-            };
-
-            NavigationList.SelectedItem = item;
+                NavigationList.SelectedItem = null;
+                NavigationFooterList.SelectedItem = NavStartupItem;
+            }
+            else
+            {
+                NavigationFooterList.SelectedItem = null;
+                NavigationList.SelectedItem = PageItem(page);
+            }
         }
         finally
         {
             _syncingNavigation = false;
         }
+    }
+
+    private void ApplyNavigationSelection(SettingsPage page, bool raiseEvent)
+    {
+        _ = raiseEvent;
+        _currentPage = page;
+        SyncNavHighlight(page);
 
         OverviewPage.Visibility = page == SettingsPage.Overview ? Visibility.Visible : Visibility.Collapsed;
         ProxyPage.Visibility = page == SettingsPage.Proxy ? Visibility.Visible : Visibility.Collapsed;

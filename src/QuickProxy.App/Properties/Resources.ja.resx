@@ -473,9 +473,6 @@
   <data name="NavStartup" xml:space="preserve">
     <value>起動と外観</value>
   </data>
-  <data name="OverviewAddApplicationButton" xml:space="preserve">
-    <value>アプリを追加</value>
-  </data>
   <data name="OverviewAddressMismatchHint" xml:space="preserve">
     <value>システムプロキシの実際のアドレスが保存されたアドレスと異なります。</value>
   </data>
@@ -496,9 +493,6 @@
   </data>
   <data name="OverviewBadgeUnknown" xml:space="preserve">
     <value>状態不明</value>
-  </data>
-  <data name="OverviewCommandHint" xml:space="preserve">
-    <value>コマンドは貼り付けたターミナルとそこから起動するプロセスにだけ作用し、全体の環境変数は変更しません。</value>
   </data>
   <data name="OverviewCommandsTitle" xml:space="preserve">
     <value>プロキシコマンド</value>
@@ -725,26 +719,11 @@
   <data name="SaveBarSaving" xml:space="preserve">
     <value>設定を保存しています…</value>
   </data>
-  <data name="ShellBrandSubtitle" xml:space="preserve">
-    <value>システムプロキシコンソール</value>
-  </data>
-  <data name="ShellFooterHint" xml:space="preserve">
-    <value>トレイツール · 設定は書き込み可能なフォルダーに保存されます</value>
-  </data>
-  <data name="ShellRunning" xml:space="preserve">
-    <value>QuickProxy は実行中です</value>
-  </data>
-  <data name="ShellVersionFormat" xml:space="preserve">
-    <value>v{0}</value>
-  </data>
   <data name="StartupAutoStartDescription" xml:space="preserve">
     <value>通知領域に常駐し、起動時にシステムプロキシを書き込みません。</value>
   </data>
   <data name="StartupAutoStartTitle" xml:space="preserve">
     <value>サインイン後に自動起動</value>
-  </data>
-  <data name="StartupCloseHint" xml:space="preserve">
-    <value>設定ウィンドウを閉じても非表示になるだけです。QuickProxy を終了するにはトレイメニューの「終了」を使います。</value>
   </data>
   <data name="StartupDelayDescription" xml:space="preserve">
     <value>タスクトレイとサインイン項目の初期化時間を確保します。</value>

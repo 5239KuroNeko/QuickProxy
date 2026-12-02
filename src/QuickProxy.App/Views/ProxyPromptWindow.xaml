@@ -11,7 +11,7 @@
                  ShowInTaskbar="False"
                  Topmost="True"
                  ExtendsContentIntoTitleBar="True"
-                 WindowBackdropType="Mica"
+                 WindowBackdropType="None"
                  WindowCornerPreference="Round"
                  Background="{DynamicResource QuickProxy.WindowBrush}"
                  Foreground="{DynamicResource QuickProxy.TextBrush}"
@@ -35,7 +35,9 @@
         <ui:TitleBar Grid.Row="0"
                      Title="{x:Static p:Resources.PromptWindowTitle}"
                      ShowMaximize="False"
-                     ShowMinimize="False" />
+                     ShowMinimize="False"
+                     Background="{DynamicResource QuickProxy.WindowBrush}"
+                     ButtonsForeground="{DynamicResource QuickProxy.TextBrush}" />
 
         <StackPanel Grid.Row="1" Margin="28,8,28,0">
             <!--  Heading with a warning glyph  -->

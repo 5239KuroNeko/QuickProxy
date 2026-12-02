@@ -416,12 +416,6 @@
 
     <!--  ========================== Status accents ==========================  -->
 
-    <Style x:Key="Qp.StatusDot" TargetType="Ellipse">
-        <Setter Property="Width" Value="8" />
-        <Setter Property="Height" Value="8" />
-        <Setter Property="VerticalAlignment" Value="Center" />
-    </Style>
-
     <!--  Rounded pill used for read-only state labels on cards.  -->
     <Style x:Key="Qp.Pill" TargetType="Border">
         <Setter Property="CornerRadius" Value="{DynamicResource QuickProxy.PillCornerRadius}" />

@@ -473,9 +473,6 @@
   <data name="NavStartup" xml:space="preserve">
     <value>启动与外观</value>
   </data>
-  <data name="OverviewAddApplicationButton" xml:space="preserve">
-    <value>添加常用软件</value>
-  </data>
   <data name="OverviewAddressMismatchHint" xml:space="preserve">
     <value>系统代理的实际地址与保存地址不同。</value>
   </data>
@@ -496,9 +493,6 @@
   </data>
   <data name="OverviewBadgeUnknown" xml:space="preserve">
     <value>状态未知</value>
-  </data>
-  <data name="OverviewCommandHint" xml:space="preserve">
-    <value>命令只影响粘贴它的终端及新启动进程，不修改全局环境变量。</value>
   </data>
   <data name="OverviewCommandsTitle" xml:space="preserve">
     <value>代理命令</value>
@@ -725,26 +719,11 @@
   <data name="SaveBarSaving" xml:space="preserve">
     <value>正在保存配置…</value>
   </data>
-  <data name="ShellBrandSubtitle" xml:space="preserve">
-    <value>系统代理控制台</value>
-  </data>
-  <data name="ShellFooterHint" xml:space="preserve">
-    <value>托盘工具 · 配置保存在可写目录</value>
-  </data>
-  <data name="ShellRunning" xml:space="preserve">
-    <value>QuickProxy 正在运行</value>
-  </data>
-  <data name="ShellVersionFormat" xml:space="preserve">
-    <value>v{0}</value>
-  </data>
   <data name="StartupAutoStartDescription" xml:space="preserve">
     <value>在通知区域常驻，不在启动时写入系统代理。</value>
   </data>
   <data name="StartupAutoStartTitle" xml:space="preserve">
     <value>登录 Windows 后自动启动</value>
-  </data>
-  <data name="StartupCloseHint" xml:space="preserve">
-    <value>关闭设置窗口只会隐藏它。需要终止 QuickProxy 时，请使用托盘菜单中的“退出”。</value>
   </data>
   <data name="StartupDelayDescription" xml:space="preserve">
     <value>给系统托盘和登录项留出初始化时间。</value>

@@ -51,12 +51,16 @@ public sealed class SettingsWindowUiTests
             using var editor = ShowEditor(AppConfig.Default);
 
             var navigation = WpfVisualTree.RequireNamed<ListBox>(editor.Window, "NavigationList");
+            var footer = WpfVisualTree.RequireNamed<ListBox>(editor.Window, "NavigationFooterList");
             // Each item pairs a SymbolIcon with its label, so the text lives in
             // the Content StackPanel's TextBlock rather than on Content itself.
-            var labels = navigation.Items.Cast<ListBoxItem>()
-                .Select(item => item.Content is StackPanel panel
+            static string LabelOf(ListBoxItem item) =>
+                item.Content is StackPanel panel
                     ? panel.Children.OfType<TextBlock>().FirstOrDefault()?.Text ?? string.Empty
-                    : item.Content as string ?? string.Empty)
+                    : item.Content as string ?? string.Empty;
+
+            var labels = navigation.Items.Cast<ListBoxItem>().Select(LabelOf)
+                .Concat(footer.Items.Cast<ListBoxItem>().Select(LabelOf))
                 .ToArray();
 
             Assert.Equal(4, labels.Length);
@@ -68,6 +72,9 @@ public sealed class SettingsWindowUiTests
                     Resources.NavStartup,
                 ],
                 labels);
+
+            // Startup is pinned to the footer list at the bottom of the sidebar.
+            Assert.Equal(Resources.NavStartup, LabelOf(Assert.IsType<ListBoxItem>(Assert.Single(footer.Items))));
 
             // The shell opens on the status-first overview.
             Assert.Same(navigation.Items[0], navigation.SelectedItem);
@@ -82,12 +89,13 @@ public sealed class SettingsWindowUiTests
             using var editor = ShowEditor(AppConfig.Default);
 
             var navigation = WpfVisualTree.RequireNamed<ListBox>(editor.Window, "NavigationList");
-            // The sidebar used to print a "工作区" caption above the list. It was
-            // pure decoration, so the list must now be the only child of its
-            // container; a reintroduced caption would break this.
-            var container = Assert.IsType<StackPanel>(navigation.Parent);
+            var footer = WpfVisualTree.RequireNamed<ListBox>(editor.Window, "NavigationFooterList");
+            // Primary + footer lists share a Grid; no decorative caption above them.
+            var container = Assert.IsType<Grid>(navigation.Parent);
 
-            Assert.Same(navigation, Assert.Single(container.Children));
+            Assert.Same(container, footer.Parent);
+            Assert.Equal(2, container.Children.Count);
+            Assert.DoesNotContain(container.Children.OfType<TextBlock>(), _ => true);
         });
     }
 
@@ -103,6 +111,7 @@ public sealed class SettingsWindowUiTests
             var proxy = WpfVisualTree.RequireNamed<ScrollViewer>(window, "ProxyPage");
             var startup = WpfVisualTree.RequireNamed<ScrollViewer>(window, "StartupPage");
             var navigation = WpfVisualTree.RequireNamed<ListBox>(window, "NavigationList");
+            var footer = WpfVisualTree.RequireNamed<ListBox>(window, "NavigationFooterList");
 
             Assert.Equal(Visibility.Visible, overview.Visibility);
             Assert.Equal(Visibility.Collapsed, proxy.Visibility);
@@ -113,7 +122,7 @@ public sealed class SettingsWindowUiTests
             Assert.Equal(Visibility.Collapsed, overview.Visibility);
             Assert.Equal(Visibility.Visible, proxy.Visibility);
 
-            navigation.SelectedIndex = 3;
+            footer.SelectedIndex = 0;
             _host.Pump();
             Assert.Equal(Visibility.Visible, startup.Visibility);
         });
@@ -558,9 +567,9 @@ public sealed class SettingsWindowUiTests
             _host.Pump();
             editor.ViewModel.ProxyAddress = "http://10.0.0.1:9999";
 
-            // Attempt to switch via the sidebar, as a real user would.
-            var navigation = WpfVisualTree.RequireNamed<ListBox>(editor.Window, "NavigationList");
-            navigation.SelectedItem = WpfVisualTree.RequireNamed<ListBoxItem>(editor.Window, "NavStartupItem");
+            // Attempt to switch via the sidebar footer, as a real user would.
+            var footer = WpfVisualTree.RequireNamed<ListBox>(editor.Window, "NavigationFooterList");
+            footer.SelectedItem = WpfVisualTree.RequireNamed<ListBoxItem>(editor.Window, "NavStartupItem");
             _host.Pump();
 
             Assert.Single(editor.Confirmation.Requests);
@@ -586,8 +595,8 @@ public sealed class SettingsWindowUiTests
             _host.Pump();
             editor.ViewModel.ProxyAddress = "http://10.0.0.1:9999";
 
-            var navigation = WpfVisualTree.RequireNamed<ListBox>(editor.Window, "NavigationList");
-            navigation.SelectedItem = WpfVisualTree.RequireNamed<ListBoxItem>(editor.Window, "NavStartupItem");
+            var footer = WpfVisualTree.RequireNamed<ListBox>(editor.Window, "NavigationFooterList");
+            footer.SelectedItem = WpfVisualTree.RequireNamed<ListBoxItem>(editor.Window, "NavStartupItem");
             _host.Pump();
             _host.Pump();
             _host.Pump();
@@ -614,8 +623,8 @@ public sealed class SettingsWindowUiTests
             editor.ViewModel.ProxyAddress = "http://10.0.0.1:9999";
             Assert.True(editor.ViewModel.IsDirty);
 
-            var navigation = WpfVisualTree.RequireNamed<ListBox>(editor.Window, "NavigationList");
-            navigation.SelectedItem = WpfVisualTree.RequireNamed<ListBoxItem>(editor.Window, "NavStartupItem");
+            var footer = WpfVisualTree.RequireNamed<ListBox>(editor.Window, "NavigationFooterList");
+            footer.SelectedItem = WpfVisualTree.RequireNamed<ListBoxItem>(editor.Window, "NavStartupItem");
             _host.Pump();
 
             Assert.Single(editor.Confirmation.Requests);
